@@ -1009,3 +1009,8 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   #nav .notch > .nb[data-k="studio"]{grid-area:1 / 2 / 2 / 4}
   #nav .notch > .nb[data-k="info"]{grid-area:1 / 3 / 2 / 5}
 }
+/* 1 Dec: Avg, Joe and the notch words on desktop are the size of Featured Work / View all */
+@media (min-width:761px){
+  #logo-avg,#logo-joe{font-size:1.1rem}
+  #nav .nb{font-size:1.1rem}
+}
