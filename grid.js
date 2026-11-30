@@ -1,5 +1,5 @@
 /* Site grid (2 Dec, Joe): 6 equal columns (pairs make the 3 main ones). Rows are not used for alignment (Joe, 2 Dec).
-   The sizes live in style.css as --cols, --col, --rows, --row. Press G (or add ?grid to the address) to see the grid over any page; ?nogrid hides it. */
+   The sizes live in style.css as --gcols, --gcol, --gmain. Press G (or add ?grid to the address) to see the grid over any page; ?nogrid hides it. */
 (() => {
   const K = 'avgGrid', q = location.search;
   try { if (/[?&]grid\b/.test(q)) sessionStorage[K] = 1; if (/[?&]nogrid\b/.test(q)) sessionStorage.removeItem(K); } catch (e) {}
@@ -7,7 +7,7 @@
   const draw = () => {
     if (el) return;
     el = document.createElement('div'); el.className = 'grid-ov'; el.setAttribute('aria-hidden', 'true');
-    const cs = getComputedStyle(document.documentElement), cols = parseInt(cs.getPropertyValue('--cols')) || 6, rows = parseInt(cs.getPropertyValue('--rows')) || 8;
+    const cs = getComputedStyle(document.documentElement), cols = parseInt(cs.getPropertyValue('--gcols')) || 6, rows = parseInt(cs.getPropertyValue('--rows')) || 8;
     for (let i = 1; i < cols; i++) { const l = document.createElement('i'); l.className = 'gv' + (i % 2 ? '' : ' gv-main'); l.style.left = (i * 100 / cols) + '%'; el.appendChild(l); }
     document.body.appendChild(el);
   };

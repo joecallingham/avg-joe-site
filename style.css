@@ -1048,10 +1048,9 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   #nav .notch > .nb[data-k="work"]{justify-self:start}
   #nav .notch > .nb[data-k="info"]{justify-self:end}
 }
-/* Site grid (2 Dec, Joe): 6 equal columns (pairs make the 3 main ones) and equal rows, 8 to a screen height. Phones: 4 columns (2 main). Use these for layout. */
-:root{--cols:6;--col:calc(100vw / var(--cols));--main:calc(var(--col) * 2);--rows:8;--row:calc(100vh / var(--rows))}
-@supports (height:100svh){:root{--row:calc(100svh / var(--rows))}}
-@media (max-width:760px){:root{--cols:4}}
+/* Site grid (2 Dec, Joe): 6 equal columns (pairs make the 3 main ones) and equal rows, 8 to a screen height. Phones: 4 columns (2 main). Use --gcols / --gcol / --gmain for layout. */
+:root{--gcols:6;--gcol:calc(100vw / var(--gcols));--gmain:calc(var(--gcol) * 2)}   /* own names: --cols already drives the older 12-column layout grid */
+@media (max-width:760px){:root{--gcols:4}}
 .grid-ov{position:fixed;inset:0;z-index:9999;pointer-events:none}
 .grid-ov i{position:absolute;display:block;background:rgba(255,0,140,.28)}
 .grid-ov .gv{top:0;bottom:0;width:1px}
