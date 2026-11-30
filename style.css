@@ -1042,8 +1042,8 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 @media (min-width:761px){
   .cs4-head,.cs4-body{grid-template-columns:2fr 1fr}
   .cs4-lead .fwp-in{width:150%}
-  .cs4-no{top:7rem}
-  .cs4-txt h2{top:10.6rem;font-size:2.15rem;line-height:1.14}
+  .cs4-no{top:4.4rem}
+  .cs4-txt h2{top:6.8rem;font-size:min(2.15rem,4.2vh);line-height:1.14}   /* higher, and a touch smaller on short screens, so it never reaches View more */
   #nav .notch,html.navtop #nav .notch{padding-left:10.333vw!important;padding-right:10.333vw!important}
   #nav .notch > .nb[data-k="work"]{justify-self:start}
   #nav .notch > .nb[data-k="info"]{justify-self:end}
