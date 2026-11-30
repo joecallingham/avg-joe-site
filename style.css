@@ -1035,3 +1035,5 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 /* View more has its own held row laid over the title's, so only it inverts against what's behind it (white over the film, dark over cream) */
 .cs4-head2{margin-top:calc(-1 * var(--fwt,3rem));mix-blend-mode:difference}
 .cs4-head2 .cs4-more{grid-column:2}
+/* 1 Dec: Case Studies parallax: every picture carries 30vh of spare picture above its frame; main.js slides it down slower than the scroll */
+.cs4-pic img,.cs4-lead video{height:calc(100% + 30vh);height:calc(100% + 30svh);margin-top:-30vh;margin-top:-30svh;will-change:transform}

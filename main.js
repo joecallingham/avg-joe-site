@@ -781,7 +781,7 @@
 // picture reaches the middle (up going forwards, down going back), the list lights the current study and View more's link follows
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
-  const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'),
+  const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
     pics = [...sec.querySelectorAll('.cs4-pic')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1;
@@ -810,6 +810,11 @@
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 4), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
     more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
     title.classList.toggle('on-cream', !pics.some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));
+    // parallax: each picture's content moves slower than its frame (it carries 30vh of spare picture above), so the pictures pass with depth
+    pics.forEach(el => { const r = (el === lead ? film : el).getBoundingClientRect(), m = el === lead ? fm : el.querySelector('img');
+      if (!m || r.bottom < -50 || r.top > H + 50) return;
+      const y = el === lead ? Math.min(H, Math.max(0, -r.top)) * 0.3 : Math.min(2 * H, Math.max(0, H - r.top)) * 0.15;
+      m.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; });
     let idx = 0; pics.forEach((el, i) => { const r = (el === lead ? film : el).getBoundingClientRect(); if (r.top <= H / 2) idx = i; });   // the picture at the middle of the screen
     if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx;
       navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
