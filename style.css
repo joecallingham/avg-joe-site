@@ -892,3 +892,5 @@ html.cases-off #s-cases > :not(.cases-tail){pointer-events:auto}
 .cp-img video{width:100%;height:100%;object-fit:cover;display:block}   /* a film can sit in a case panel like a still */
 /* the notch's words and icons at 100% white, all of them (Joe, 30 Nov) */
 #nav .nb,#nav .nb-ic,#nav .nb.on,#nav .nb:hover,#nav .nb-ic:hover,html.intro-dark #nav .nb,html.intro-dark #nav .nb-ic{color:#fff}
+/* Work (30 Nov): no filter column; the projects run the full width of the screen */
+.wk-fw .fw-body{grid-template-columns:1fr}
