@@ -243,7 +243,7 @@
     const base = n => { const m = document.createElement('i'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(m); const y = m.offsetTop; m.remove(); return y; };
     const jy = base(el.avg) - base(el.joe);
     const phone = matchMedia('(max-width:760px)').matches;
-    const mid = (vs - h) / 2, low = phone ? pad * 0.95 : vh - pad * 0.95 - h;   // phones: Avg Joe live at the top, not the bottom
+    const mid = (vs - h) / 2, low = pad * 0.95;   // Avg Joe live at the top on every screen (desktop too since 30 Nov); logos.js takes them to the bottom for the footer
     const ax0 = (vw - (wa + gap + wj)) / 2;
     return {
       vh, vw, wa, wj, gap, r, full: vw - 2 * fr, fullH: vh - 2 * fr,
@@ -262,7 +262,7 @@
     const lines = $$('.big .ln');
     // starting state
     gsap.set(el.avg, P.avg[0]); gsap.set(el.joe, P.joe[0]); gsap.set(el.hero, P.hero[0]);
-    gsap.set(el.line, { x: 0, y: 0, scale: 1, autoAlpha: 1, color: '#0b0b0b' });
+    gsap.set(el.line, { x: 0, y: 0, scale: 1, autoAlpha: 1, color: '#ffffff' });   // white from the start now Home's top is dark
     gsap.set(el.slot1, { '--w': 1 });   // the sentence starts in its final position
     gsap.set(el.big, { autoAlpha: 0, y: 0 });
     gsap.set(lines, { autoAlpha: 0, y: P.bigFs * 0.45 });
@@ -280,7 +280,7 @@
     // 1 → 2: the image opens to fill the frame while the sentence closes up over it;
     //        then Avg (leading) and Joe drop to the bottom
     ft(el.hero, P.hero[1], P.hero[2], 1, { duration: EXPAND });
-    ft(el.line, { color: '#0b0b0b' }, { color: '#ffffff' }, 1.1, { duration: 0.25 });
+    ft(el.line, { color: '#ffffff' }, { color: '#ffffff' }, 1.1, { duration: 0.25 });
     const dropDur = 0.96 - (EXPAND + 0.02);                          // the rest of the section after the image opens
     ft(el.avg, P.avg[1], P.avg[2], 1 + EXPAND + 0.02, { duration: dropDur });    // only once the image is fully open; linear, so it moves 1:1 with the scroll
     ft(el.joe, P.joe[1], P.joe[2], 1 + EXPAND + 0.05, { duration: dropDur - 0.01 });
@@ -303,10 +303,11 @@
     ft(more, { autoAlpha: 0 }, { autoAlpha: 1 }, 2.55, { duration: 0.35 });
 
     // 3 → 4: everything but the logo and nav moves up, the wheel comes in spinning
-    ft(el.big, { y: 0 }, { y: -vh }, 3);
+    const LAG = 0.09;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
+    lines.forEach((ln, i) => ft(ln, { y: 0 }, { y: -vh }, 3 + i * LAG));
     ft(more, { y: 0 }, { y: -vh * 0.55 }, 3);                         // trails behind the sentence on the way out (the gap opens up)...
     ft(more, { autoAlpha: 1 }, { autoAlpha: 0 }, 3.12, { duration: 0.3 });   // ...and fades before the wheel settles in
-    ft(el.hero, P.hero[3], P.hero[4], 3);
+    ft(el.hero, P.hero[3], P.hero[4], 3 + LAG);                     // the picture sits in the second line, so it leaves with it
     ft(el.wheel, { autoAlpha: 0 }, { autoAlpha: 1 }, 3, { duration: 0.3 });   // the wheel doesn't slide in: it's in place and just rotates in
     ft(wp, { v: -SPIN }, { v: 0 }, 3);                               // spins in at the same speed
     ft(el.wbg, { opacity: 0 }, { opacity: 1 }, 3.2, { duration: 0.8 });
@@ -388,7 +389,8 @@
   // Loops until you scroll; then they close up and the scroll sequence takes over. Back at the top, it starts again.
   const introItems = $$('#intro > *');
   const gapState = { s: 0 };          // how far each of Avg / Joe is pushed out (px); separate from the scroll timeline
-  const applyGap = () => { el.avg.style.translate = `${(-gapState.s).toFixed(2)}px 0`; el.joe.style.translate = `${gapState.s.toFixed(2)}px 0`; };
+  const yOf = n => (n.style.translate || '0px 0px').split(' ')[1] || '0px';   // keep logos.js's footer move (translate y) intact
+  const applyGap = () => { el.avg.style.translate = `${(-gapState.s).toFixed(2)}px ${yOf(el.avg)}`; el.joe.style.translate = `${gapState.s.toFixed(2)}px ${yOf(el.joe)}`; };
   let introTl = null, introWait = 0;
   /* the open/close ease measured from Joe's AVG_JOE.mp4: cubic-bezier(.35,.05,.1,1) over 1s (fits the video within ~1px);
      closing is the same curve played backwards */

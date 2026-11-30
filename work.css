@@ -1204,3 +1204,4 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .cs-brief .copy,.cs-brief .copy p,.ab-sec .cs-brief .copy{font-size:var(--fs-title);line-height:1.25}
 }
 .sec-title,.sec-title span,.lab,.cap,.hint,dt,dd,.info-label span,.clp-bar,.clp-bar *,.hv-lab,.hv-mine-say,.wd-desc,.wd-count,.wd-count span,.fader-count,.cs-did .steps4 .st-no,.cs-did .steps4 .st-word,.wk-fl button,.wd .wd-desc,figcaption{line-height:1.4}
+@media (min-width:761px){.page .logo{top:calc(var(--frame) + .5rem)!important;bottom:auto!important}}
