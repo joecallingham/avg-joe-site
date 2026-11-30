@@ -845,7 +845,7 @@
     // between studies (Joe, 2 Dec): the study's colour sweeps up over the copy, the copy changes underneath, then the colour pulls away upwards while the
     // next study's colour rises from below to the middle. Scrubbed by the next picture coming up the screen
     let k = 0, q = 0;
-    for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.95 - t) / (H * 0.7))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
+    for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.55 - t) / (H * 0.55))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
     const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, a = sm(q / 0.45), b = sm((q - 0.45) / 0.45), c = sm((q - 0.5) / 0.5);
     cols.forEach((l, i) => { let top = 100, bot = 0;
       if (i === k) { top = 50 * (1 - a); bot = 100 * b; } else if (i === k + 1 && q > 0) { top = 100 - 50 * c; }
@@ -854,7 +854,22 @@
     if (idx !== cur) { txts.forEach((t, i) => { t.classList.remove('out-up', 'out-down'); t.classList.toggle('in', i === idx); }); cur = idx;
       navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  // a gentle lock (Joe, 2 Dec): when the scroll comes to rest near a study's picture, glide it into place full screen
+  let idleT = 0, snapping = false;
+  const snap = () => {
+    const L = window.__avg && __avg.lenis; if (!L || snapping || PH.matches) return;
+    if (Math.abs(L.velocity || 0) > 1.2) return;
+    const H = innerHeight; let best = null;
+    pics.forEach(el => { if (el === lead && film.style.width) return; const r = (el === lead ? lead : el).getBoundingClientRect(), top = el === lead ? r.bottom - H : r.top;
+      if (Math.abs(top) < H * 0.42 && Math.abs(top) > 2 && (!best || Math.abs(top) < Math.abs(best))) best = top; });
+    if (best === null) return;
+    snapping = true; L.scrollTo(L.scroll + best, { duration: 0.75, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { snapping = false; } });
+    setTimeout(() => { snapping = false; }, 1000);
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick);
+    if (snapping || !window.__avg) return;
+    const v = Math.abs(__avg.lenis.velocity || 0);   // the smooth scroll trails on with tiny moves for a while, so act once it has slowed right down
+    if (v > 1.2) { clearTimeout(idleT); idleT = 0; } else if (!idleT) idleT = setTimeout(() => { idleT = 0; snap(); }, 90); };
   addEventListener('scroll', ask, { passive: true });
   scroller && scroller.addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', pin); document.fonts && document.fonts.ready.then(pin);
