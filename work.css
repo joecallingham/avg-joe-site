@@ -1205,3 +1205,27 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 }
 .sec-title,.sec-title span,.lab,.cap,.hint,dt,dd,.info-label span,.clp-bar,.clp-bar *,.hv-lab,.hv-mine-say,.wd-desc,.wd-count,.wd-count span,.fader-count,.cs-did .steps4 .st-no,.cs-did .steps4 .st-word,.wk-fl button,.wd .wd-desc,figcaption{line-height:1.4}
 @media (min-width:761px){.page .logo{top:calc(var(--frame) + .5rem)!important;bottom:auto!important}}
+/* ---- Information first screen (30 Nov): film across the top, then Made by Hand with the intro beside it ---- */
+.ii{display:flex;flex-direction:column;height:100vh;height:100svh;padding:calc(var(--hdr,3.3rem) + .4rem) var(--margin) 0;background:var(--cream)}
+.ii-film{flex:0 0 auto;height:62%}
+.ii-film .shot{display:block;position:relative;height:100%;overflow:hidden;border-radius:.25rem;background:#d9d4c8}
+.ii-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ii-row{flex:1 1 auto;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);align-items:end;padding-bottom:var(--s2)}
+.ii .ii-mark{grid-column:1/span 9;margin:0;display:flex;gap:.28em;align-items:baseline;white-space:nowrap;font-size:7.2vw;line-height:1;font-weight:600;letter-spacing:-.055em;justify-content:flex-start}
+.ii .ii-mark .fm-joe{font-weight:300;letter-spacing:-.03em}
+.ii-copy{grid-column:10/-1;align-self:end;padding-bottom:.6vw}
+.ii-copy p{margin:0 0 1em;font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.03em}
+.ii-copy p:last-child{margin-bottom:0}
+@media (max-width:760px){
+  .ii{height:auto;padding:calc(3.4rem + .4rem) var(--margin) var(--s3)}
+  .ii-film{height:auto;aspect-ratio:4/5}
+  .ii-row{display:block;padding:var(--s2) 0 0}
+  .ii .ii-mark{font-size:12.4vw;white-space:normal;flex-wrap:wrap}
+  .ii-copy{margin-top:var(--s2)}
+  .ii-copy p{font-size:var(--fs-title)}
+}
+.ii-row{align-items:start;padding-top:var(--s2);padding-bottom:0}
+.ii .ii-mark{font-size:8.2vw}
+.ii-copy{align-self:start;padding-top:.5vw}
+.ii-copy p{font-size:1.06rem;line-height:1.32;letter-spacing:-.02em}
+@media (max-width:760px){.ii-copy p{font-size:var(--fs-title)}}
