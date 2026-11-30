@@ -1137,3 +1137,9 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .st-facts div{grid-template-columns:7.5em 1fr;padding:.45rem 0}
 }
 @media (min-width:761px){.wd-sec .st-copy{padding-bottom:calc(var(--frame) + 4.6rem)}}   /* the facts end above the notch */
+/* phones (30 Nov): a shorter 3:2 picture and the copy at its own height, so there's no empty gap above the facts */
+@media (max-width:760px){
+  .wd-sec .st{grid-template-rows:auto auto;height:auto}
+  .wd-sec .st-pat{height:auto;aspect-ratio:3/2}
+  .wd-sec .st-facts{margin-top:var(--s2)}
+}
