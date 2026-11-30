@@ -791,7 +791,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const head = sec.querySelector('.cs4-head'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'),
     media = [...film.querySelectorAll('.lm')], cards = [...sec.querySelectorAll('.cs4-card')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')],
     fwNo = document.querySelector('.fw7-no'), dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next'),
-    onavs = [...document.querySelectorAll('.fw7-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
+    onavs = [...document.querySelectorAll('.fw7-nav a')], t1 = document.querySelector('.fw7-title:not(.fw7-title2)'), t2 = document.querySelector('.fw7-title2'), scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
   const N = media.length, sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   let raf = 0, h = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1;
   const split = t => {   // each line of the copy in its own mask
@@ -844,6 +844,9 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     txts.forEach(t => { t.style.opacity = t === T ? op.toFixed(3) : '0'; });
     if (idx !== cur) { cur = idx; txts.forEach(t => t.classList.toggle('in', t === T)); }
     if (e > 0.02 && fwNo) fwNo.textContent = String(order[idx] + 1).padStart(2, '0');
+    // the title: as the first card slides up past it, its edge wipes "Featured Work" into "Case Studies"
+    if (t1 && t2 && pics[1]) { const tr = t1.getBoundingClientRect(), cut = Math.min(tr.height, Math.max(0, pics[1].getBoundingClientRect().top - tr.top));
+      t1.style.clipPath = `inset(0 0 ${(tr.height - cut).toFixed(1)}px 0)`; t2.style.clipPath = `inset(${cut.toFixed(1)}px 0 0 0)`; }
   };
   prev && prev.addEventListener('click', () => setSel(sel - 1));
   next && next.addEventListener('click', () => setSel(sel + 1));
