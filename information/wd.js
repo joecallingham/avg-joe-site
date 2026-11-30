@@ -59,7 +59,8 @@
       const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = phone() ? boxSeen : Math.min(box.offsetHeight || w, dh || w);
       unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
       rise = phone() ? 0 : 0.3 * Math.max(0, boxTop - pin);         // desktop: how far the pattern drifts up on the way
-      const vb = up => `0 ${(vy + up * unit).toFixed(1)} 1000 ${vH.toFixed(1)}`;
+      const vHb = phone() ? 1000 * box.offsetHeight / w : vH;   // phones: the viewBox runs the full height of the frame (which carries on below the screen), so the picture is full bleed as it rises
+      const vb = up => `0 ${(vy + up * unit).toFixed(1)} 1000 ${vHb.toFixed(1)}`;
       const fitTo = phone() ? 'xMidYMin meet' : 'xMidYMax meet';   // desktop: pinned to the shared bottom edge; phones: to the top
       pics.forEach(p => { const v = p.querySelector('svg'); v.setAttribute('viewBox', vb(0)); v.setAttribute('preserveAspectRatio', fitTo); });
       for (const v of [dest, flySvg]) { v.setAttribute('viewBox', vb(rise)); v.setAttribute('preserveAspectRatio', fitTo); }

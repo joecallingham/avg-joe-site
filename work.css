@@ -1184,7 +1184,7 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .wd-sec .st:first-child::after{height:calc(125svh - var(--st-js,90px))}
   .wd-sec .st:nth-child(2){margin-top:calc(-1 * var(--c1,420px))}
 }
-@media (max-width:760px){.wd-sec .st:first-child{margin-top:calc(62svh - var(--st-js,90px))}}   /* Listen's text only arrives once the Digital picture has settled under the title */
+@media (max-width:760px){.wd-sec .st:first-child{margin-top:10svh}}   /* Listen's text only arrives once the Digital picture has settled under the title */
 /* phones (30 Nov): more room inside each ruled line; text blocks get more space on top and a little less at the foot */
 @media (max-width:760px){
   .wd-sec .st-facts div{padding:.85rem 0}
