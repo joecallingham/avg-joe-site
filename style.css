@@ -1031,4 +1031,7 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 /* 1 Dec: Case Studies title and View more invert against whatever is behind them (white over the film, dark over cream), so the film's edge never cuts them */
 .cs4-title,.cs4-title.on-cream,.cs4-more,.cs4-more.pic-ink{color:#fff;mix-blend-mode:difference}
 .cs4-title,.cs4-title.on-cream,.cs4-more,.cs4-more.pic-ink{mix-blend-mode:normal}
-.cs4-head{mix-blend-mode:difference}   /* the held row is its own layer, so the blend goes on the row */
+.cs4-head{mix-blend-mode:normal}
+/* View more has its own held row laid over the title's, so only it inverts against what's behind it (white over the film, dark over cream) */
+.cs4-head2{margin-top:calc(-1 * var(--fwt,3rem));mix-blend-mode:difference}
+.cs4-head2 .cs4-more{grid-column:2}
