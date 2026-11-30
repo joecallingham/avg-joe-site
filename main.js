@@ -805,7 +805,7 @@
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     cropLen = H * 0.7;
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides up to the middle
-    lead.style.height = (H + (PH.matches ? rise1 : rise1 * 0.9 + H * 0.35 + H * 0.6 + H * 0.15)) + 'px';   // title rises, the headline slides up over the film, then the cream comes in   // the film holds while the title rises and the cream column comes up (it starts before the title arrives)
+    lead.style.height = (H + (PH.matches ? rise1 : Math.max(rise1, rise1 * 0.75 + H * 0.5) + H * 0.05)) + 'px';   // the crop starts while the title is still rising, over half a screen: no long hold (Joe, 2 Dec)
     // the projects before the case studies (desktop): the film arrives last in the middle column, settles, then opens up to fill the screen
     if (preEl && !PH.matches) {
       const W = innerWidth, g = 12, st2 = preEl.querySelector('.cs4-pre-c2 .cs4-pre-stack');
@@ -832,7 +832,7 @@
     document.documentElement.classList.toggle('pj-past', !pre || sRaw > P1 + X * 0.25);   // the project list leaves as the film opens up
     if (pre && sRaw >= pre && film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
     const sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-    const p1 = PH.matches ? 1 : sm0((s - rise * 0.9) / (H * 0.45)), e = PH.matches ? 1 : sm0((s - rise * 0.9 - H * 0.35) / (H * 0.6));
+    const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
     panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
     film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
@@ -876,13 +876,15 @@
     snapping = true; L.scrollTo(L.scroll + best, { duration: 0.75, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { snapping = false; } });
     setTimeout(() => { snapping = false; }, 1000);
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(tick);
+  let hooked = false;
+  const hook = () => { if (hooked || !window.__avg || !__avg.lenis) return; hooked = true; __avg.lenis.on('scroll', () => { cancelAnimationFrame(raf); raf = 0; tick(); }); };   // same frame as the scroll, not one behind
+  const ask = () => { hook(); if (!hooked && !raf) raf = requestAnimationFrame(tick);
     if (snapping || !window.__avg) return;
     const v = Math.abs(__avg.lenis.velocity || 0);   // the smooth scroll trails on with tiny moves for a while, so act once it has slowed right down
     if (v > 1.2) { clearTimeout(idleT); idleT = 0; } else if (!idleT) idleT = setTimeout(() => { idleT = 0; snap(); }, 90); };
   addEventListener('scroll', ask, { passive: true });
   scroller && scroller.addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', pin); document.fonts && document.fonts.ready.then(pin);
-  pin();
+  pin(); setTimeout(hook, 0); setTimeout(hook, 1500);
 })();
 
