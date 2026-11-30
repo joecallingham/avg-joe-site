@@ -1163,3 +1163,15 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .st-facts div{grid-template-columns:1fr}
 }
 .wd-sec .st-head{margin:0;font-weight:500;line-height:.9}
+/* desktop (30 Nov): the details sit straight under the line, not at the foot of the panel, and each step holds a little before the next slides over */
+@media (min-width:761px){
+  .wd-sec .st-facts{margin-top:var(--s3)}
+  .wd-sec .st:not(:last-child){margin-bottom:35vh}
+}
+/* phones (30 Nov): a taller cream text block with more room around the words */
+@media (max-width:760px){
+  .wd-sec .st-copy{min-height:56svh;padding-top:var(--s2);padding-bottom:var(--s3)}
+  .wd-sec .st-txt{margin-top:var(--s2)}
+  .wd-sec .st-facts{margin-top:var(--s3)}
+}
+.wd-sec .st-txt{line-height:1.2}   /* a touch more leading on the big lines (Joe, 30 Nov) */
