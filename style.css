@@ -1057,3 +1057,8 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 .grid-ov .gv{top:0;bottom:0;width:1px}
 .grid-ov .gv-main{background:rgba(255,0,140,.7)}
 .grid-ov .gh{left:0;right:0;height:1px;background:rgba(255,0,140,.22)}
+/* 2 Dec: Case Studies copy on the row grid: the copy's first line starts on row line 1 (cap height on the line), "01" sits on that line just above it; View more is on the middle line */
+@media (min-width:761px){
+  .cs4-no{top:auto;bottom:calc(100% - var(--row) + .7rem);line-height:1}
+  .cs4-txt h2{top:calc(var(--row) - .2em)}
+}
