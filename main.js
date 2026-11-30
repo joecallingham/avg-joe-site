@@ -341,7 +341,7 @@
     const t = tl.time();
     document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);
     document.documentElement.classList.remove('big-light');
-    document.documentElement.classList.toggle('intro-light', t < 1 + EXPAND - 0.04);   // off-white until the film fills the screen, then black (Joe, 30 Nov)   // off-white from "blending craft & AI" through the categories; it switches while the film fills the screen (Joe, 2 Dec)   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
+    document.documentElement.classList.toggle('intro-light', t < 1 + EXPAND + 0.06);   // off-white until the film fills the screen, then black (Joe, 30 Nov)   // off-white from "blending craft & AI" through the categories; it switches while the film fills the screen (Joe, 2 Dec)   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
     if (wp.v !== lastWheelV) { lastWheelV = wp.v; layoutWheel(); }        // the wheel only redraws when it turns
     // The frame's size and position come straight from the timeline (no measuring the page).
     const w = gsap.getProperty(el.hero, 'width'), h = gsap.getProperty(el.hero, 'height');
@@ -841,7 +841,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
     panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
-    film.style.clipPath = PH.matches ? '' : `inset(4px ${(4 + e * W / 3).toFixed(1)}px 4px 4px round 18px)`;   // the film keeps its own rounded frame and crops to the copy column...
+    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // no border, larger corners to match the notch (Joe, 30 Nov)   // the film keeps its own rounded frame and crops to the copy column...
     if (ov) ov.classList.toggle('frame-off', !PH.matches && lead.getBoundingClientRect().top <= 0);   // once the film fills the screen the case studies carry their own corners
     if (ov) ov.style.setProperty('--fr', PH.matches ? '4px' : (4 + e * W / 3).toFixed(1) + 'px');   // ...and the frame's right edge comes across with it
     { const R = document.documentElement, done = lead.getBoundingClientRect().top < H * 0.5;
@@ -900,20 +900,22 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
 })();
 
 
-// Home Featured Work (3 Dec, Joe): framed full-screen pictures scroll up under the held white type; the number and the list follow the picture at the middle
+// Home Featured Work (30 Nov, Joe): one framed screen showing one project at a time; dots and arrows at the foot switch it (the number and the list follow)
 (() => {
-  const pics = [...document.querySelectorAll('.fw7-pic')], no = document.querySelector('.fw7-no'), navs = [...document.querySelectorAll('.fw7-nav a')];
+  const pics = [...document.querySelectorAll('.fw7-pic')], no = document.querySelector('.fw7-no'), navs = [...document.querySelectorAll('.fw7-nav a')],
+    dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next');
   if (!pics.length) return;
-  let cur = -1, raf = 0;
-  const light = p => { if (p === cur) return; cur = p; navs.forEach((a, i) => a.classList.toggle('on', i === p)); };
-  const tick = () => { raf = 0;
-    if (document.documentElement.classList.contains('fw7-done')) return;
-    const H = innerHeight; let p = 0; pics.forEach(el => { if (el.getBoundingClientRect().top <= H / 2) p = +el.dataset.p || 0; });
-    light(p); no.textContent = String(p + 1).padStart(2, '0'); };
-  pics.forEach(el => el.addEventListener('pointerenter', () => light(+el.dataset.p || 0)));
-  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  const hk = () => window.__avg && __avg.lenis ? __avg.lenis.on('scroll', () => { cancelAnimationFrame(raf); raf = 0; tick(); }) : setTimeout(hk, 300); hk();
-  addEventListener('scroll', ask, { passive: true });
-  const sc = document.getElementById('s-cases'); sc && sc.addEventListener('scroll', ask, { passive: true });
-  tick();
+  let cur = 0;
+  const set = n => { cur = (n + pics.length) % pics.length;
+    pics.forEach((el, i) => el.classList.toggle('on', i === cur)); dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+    navs.forEach((a, i) => a.classList.toggle('on', i === cur));
+    if (!document.documentElement.classList.contains('fw7-done')) no.textContent = String(cur + 1).padStart(2, '0');
+    const v = pics[cur].querySelector('video'); if (v && v.paused) v.play().catch(() => {}); };
+  prev && prev.addEventListener('click', () => set(cur - 1));
+  next && next.addEventListener('click', () => set(cur + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => set(i)));
+  navs.forEach((a, i) => a.addEventListener('pointerenter', () => set(i)));   // hovering a project in the list shows it too
+  addEventListener('keydown', e => { if (document.documentElement.classList.contains('fw7-done')) return; const r = document.querySelector('.fw7').getBoundingClientRect();
+    if (r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return; if (e.key === 'ArrowRight') set(cur + 1); if (e.key === 'ArrowLeft') set(cur - 1); });
+  set(0);
 })();

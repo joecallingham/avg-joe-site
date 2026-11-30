@@ -1286,3 +1286,23 @@ html.home-dark.intro-light,html.home-dark.intro-light body,html.home-dark.intro-
   .cs4-lead + .cs4-pic{margin-top:-4px}
 }
 html.home-dark .cs4-panel .cs4-txt h2{color:var(--cream)!important}   /* light copy on the black column */
+/* 30 Nov (Joe): Featured Work is one framed screen; the projects change with the dots and arrows at the foot (crossfade), not by scrolling */
+.fw7{position:relative;height:100vh;height:100svh;display:block;padding:0}
+.fw7-pic,.fw7 .fw7-pic{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.fw7-pic.on{opacity:1;pointer-events:auto}
+.fw7-ctl{position:absolute;left:50%;bottom:calc(4px + 1.6rem);transform:translateX(-50%);display:flex;align-items:center;gap:1.1rem;pointer-events:auto;transition:opacity .4s ease}
+html.fw7-done .fw7-ctl{opacity:0;pointer-events:none}
+.fw7-arr{appearance:none;border:0;background:none;color:#fff;font:inherit;font-size:1.1rem;line-height:1;padding:.3rem;cursor:pointer;opacity:.85}
+.fw7-arr:hover{opacity:1}
+.fw7-dots{display:flex;gap:.55rem}
+.fw7-dots button{appearance:none;border:0;padding:0;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .3s ease,transform .3s ease}
+.fw7-dots button.on{background:#fff;transform:scale(1.15)}
+/* 30 Nov (Joe): no border on Featured Work; larger rounded corners on all the pictures (28px) to sit with the notch's curves */
+.fw7-frame{display:none!important}
+.fw7{z-index:2;background:var(--ink)}
+.cs4-lead .fwp-in{overflow:hidden}
+@media (min-width:761px){
+  .fw7-pic,.fw7 .fw7-pic{border-radius:28px;overflow:hidden}
+  .cs4-pic:not(.cs4-lead){margin:0;border-radius:28px}
+  .cs4-lead + .cs4-pic{margin-top:0}
+}
