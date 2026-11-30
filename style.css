@@ -972,23 +972,23 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 
 /* Featured Work v2 (30 Nov, Joe's mock): two columns; title + View all held mid-screen; the Bison film crops in from the right to uncover the names column */
 .fw2{position:relative}
-.fw2-head{position:sticky;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);z-index:8;display:grid;grid-template-columns:2fr 1fr;align-items:baseline;pointer-events:none;
+.fw2-head{position:sticky;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);z-index:8;display:grid;grid-template-columns:3fr 1fr;align-items:baseline;pointer-events:none;
   margin-top:calc(100vh - var(--fwt,3rem));margin-top:calc(100svh - var(--fwt,3rem));font-size:1.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}   /* starts at the foot of the film */
 .fw2-title{margin:0;padding:0 var(--margin);font:inherit;color:#fff;display:flex;gap:.28em}
 .fw2-title .fm-joe{font-weight:300;letter-spacing:-.02em}
 .fw2-all{justify-self:end;padding:0 var(--margin);color:var(--ink);pointer-events:auto}
 .fw2-all.pic-ink{color:#fff}
 .fw2-all:hover{text-decoration:underline;text-underline-offset:.18em}
-.fw2-body{display:grid;grid-template-columns:2fr 1fr;margin-top:-100vh;margin-top:-100svh;background:var(--cream)}
+.fw2-body{display:grid;grid-template-columns:3fr 1fr;margin-top:-100vh;margin-top:-100svh;background:var(--cream)}
 .fw2-pics{display:flex;flex-direction:column;gap:.75rem}
 .fw2-pic{display:block;height:92vh;height:92svh;overflow:hidden}
 .fw2-pic img{display:block;width:100%;height:100%;object-fit:cover}
 /* the film: holds while the title rises (half a screen) and the frame crops (0.7 of a screen), then scrolls on */
 .fw2-lead{position:relative;z-index:2;overflow:visible;height:calc(220vh - var(--fwt,3rem) / 2);height:calc(220svh - var(--fwt,3rem) / 2)}
-.fw2-lead .fwp-in{position:sticky;top:0;display:block;width:150%;height:100vh;height:100svh;background:var(--ink)}
+.fw2-lead .fwp-in{position:sticky;top:0;display:block;width:133.3334%;height:100vh;height:100svh;background:var(--ink)}
 .fw2-lead video{display:block;width:100%;height:100%;object-fit:cover}
 .fw2-side{display:flex;flex-direction:column;justify-content:flex-end}
-.fw2-nav{position:sticky;bottom:var(--s2);max-width:22em;padding:0 var(--margin) 0 var(--gutter,1.4rem);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.fw2-nav{position:sticky;bottom:var(--s2);padding:0 var(--margin) 0 var(--gutter,1.4rem);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
 .fw2-nav a{color:rgba(10,10,10,.32);transition:color .35s ease}
 .fw2-nav a.on,.fw2-nav a:hover{color:var(--ink)}
 .cases-over > .sec-title{top:var(--hdr,3rem)!important}
@@ -1001,4 +1001,11 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   .fw2-lead{height:calc(150svh - var(--fwt,3rem) / 2)}
   .fw2-lead .fwp-in{width:100%}
   .cases-over > .sec-title{top:3.4rem!important}
+}
+/* 4-column grid (1 Dec): the desktop notch's words sit on the column centres: Work in column 2, Info in column 3, Book a Call on the middle line */
+@media (min-width:761px){
+  #nav .notch,html.navtop #nav .notch{grid-template-columns:repeat(4,1fr);justify-items:center}
+  #nav .notch > .nb[data-k="work"]{grid-area:1 / 1 / 2 / 3}
+  #nav .notch > .nb[data-k="studio"]{grid-area:1 / 2 / 2 / 4}
+  #nav .notch > .nb[data-k="info"]{grid-area:1 / 3 / 2 / 5}
 }

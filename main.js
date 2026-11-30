@@ -795,8 +795,8 @@
     raf = 0;
     const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = cropLen;   // the frame crops in once the title is in the middle
     const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / crop)), e = p * p * (3 - 2 * p);   // eased
-    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
-    const edge = W * (1 - e / 3), ar = all.getBoundingClientRect();
+    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;   // crops to three of the four columns
+    const edge = W * (1 - e / 4), ar = all.getBoundingClientRect();
     all.classList.toggle('pic-ink', edge > ar.left && film.getBoundingClientRect().bottom > ar.top + ar.height / 2);   // white while the film is behind it
     let on = -1; pics.forEach((el, i) => { const r = (i === 0 ? film : el).getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) on = i; });
     if (on < 0) on = (pics[0] && (pics[0] === lead ? film : pics[0]).getBoundingClientRect().top > H / 2) ? 0 : pics.length - 1;
