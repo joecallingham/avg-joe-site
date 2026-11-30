@@ -801,7 +801,10 @@
     stack.style.setProperty('--hf-off', off.toFixed(1) + 'px');
     if (pic) { const pb = pic.getBoundingClientRect().bottom, tr = title.getBoundingClientRect(), tx = title.querySelector('.fm-avg'), mid = tx ? (() => { const r = tx.getBoundingClientRect(); return r.top + r.height / 2; })() : tr.top + tr.height / 2;
       title.classList.toggle('on-pic', pb > tr.top + 1);    // see-through while any of the picture is behind it, so the picture scrolls on off the top
-      title.classList.toggle('pic-ink', pb > mid); }        // white words while the picture is behind them
+      title.classList.toggle('pic-ink', pb > mid);         // white words while the picture is behind them
+      // parallax, like the footer: the projects sit behind the picture and rise a little slower than it, so they're uncovered as it slides off
+      const lag = pb > tr.bottom ? -0.3 * (pb - tr.bottom) : 0;
+      sec.style.transform = lag ? `translate3d(0,${lag.toFixed(1)}px,0)` : ''; }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
