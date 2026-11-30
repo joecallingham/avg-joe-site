@@ -885,3 +885,7 @@ html.crios body::after{display:none}   /* Chrome on iPhone shares Safari's engin
 /* end of home: once the case studies slide away, the see-through part of their section lets clicks through to the footer */
 html.cases-off #s-cases{pointer-events:none}
 html.cases-off #s-cases > :not(.cases-tail){pointer-events:auto}
+/* ---- 30 Nov tidy: one leading per type step across the site ----
+   small step (labels, bars, captions, footer): 1.4 · title step (case study intros, home line): 1.2 · head step statements: 1.2 */
+.sec-title,.sec-title span,.lab,.cap,.hint,dt,dd,.hf-bar,.fw-side,.fc,.foot-cols,.foot-base p,.bk-lab,.wd-desc,.wd-count,.hv-lab,.hv-mine-say,.clp-bar,figcaption,.cp-lab,.fader-count,.pal-hex,.slider span,.slider output{line-height:1.4}
+.cases-over > .sec-title{line-height:1.4}

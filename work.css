@@ -734,7 +734,7 @@ html.cs-page{--page:var(--cream);--text:var(--ink)}
 .cs-did .steps4{display:block!important;height:auto!important;border-bottom:1px solid var(--ink)}
 .cs-did .st{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);min-height:0!important;padding:var(--in) var(--margin) calc(var(--in) * 1.5)!important;border:0!important}
 .cs-did .st + .st{border-top:1px solid var(--ink)!important}
-.cs-did .st-no,.cs-did .st-word{grid-column:1/span 3;grid-row:1;margin:0!important;font-weight:500;font-size:var(--small)!important;line-height:1.45!important;letter-spacing:-.02em!important}
+.cs-did .st-no,.cs-did .st-word{grid-column:1/span 3;grid-row:1;margin:0!important;font-weight:500;font-size:var(--small)!important;line-height:1.4!important;letter-spacing:-.02em!important}
 .cs-did .st-word{padding-left:2.1em;color:var(--ink)}
 .cs-did .st-txt{grid-column:7/span 6;grid-row:1;margin:0!important;max-width:none!important;min-height:0!important;font-weight:500;font-size:var(--fs-body)!important;line-height:1.22!important;letter-spacing:-.045em!important;color:var(--ink)!important}
 @media (max-width:760px){
@@ -1197,3 +1197,10 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 @media (max-width:760px){.wd-sec .st-no,.wd-sec .st-word{font-size:var(--fs-display)}}
 /* phones: while held, the Digital picture is fixed under the title (wd.js only flips the class), so there's no per-frame nudging */
 @media (max-width:760px){.wd .wd-pics.hold{position:fixed;top:var(--wd-pin,85px);bottom:auto;height:var(--wd-boxh,100svh);left:0;width:100%}}
+/* ---- 30 Nov tidy: matching leading and sizes ---- */
+.ca-state,.hv-txt,.cs-hero h1,.cs-brief .copy p,.st-txt{line-height:1.2}
+@media (max-width:760px){
+  /* body copy is one size on every page on phones (About Us and the case studies matched) */
+  .cs-brief .copy,.cs-brief .copy p,.ab-sec .cs-brief .copy{font-size:var(--fs-title);line-height:1.25}
+}
+.sec-title,.sec-title span,.lab,.cap,.hint,dt,dd,.info-label span,.clp-bar,.clp-bar *,.hv-lab,.hv-mine-say,.wd-desc,.wd-count,.wd-count span,.fader-count,.cs-did .steps4 .st-no,.cs-did .steps4 .st-word,.wk-fl button,.wd .wd-desc,figcaption{line-height:1.4}
