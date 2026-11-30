@@ -1237,3 +1237,17 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 .ii .ii-mark{font-size:1.35rem;justify-content:flex-start;gap:.28em;font-weight:500;letter-spacing:-.03em;line-height:1.2}
 @media (max-width:760px){.ii .ii-mark{font-size:4.8vw}}
 @media (min-width:761px){.ii-film{flex:1 1 auto;height:auto;min-height:0}.ii-row{flex:0 0 auto;padding:var(--s1) 0 var(--s2)}}   /* small title now, so the film takes the rest of the first screen */
+
+/* 30 Nov (Joe): the Information header in the new homepage's style: the film fills the screen with rounded corners on black;
+   "Made by Hand" white on the left at the homepage label size, About Us on the right like View all */
+@media (min-width:761px){
+  .ii{display:block;position:relative;height:100vh;height:100svh;padding:0;background:var(--ink)}
+  .ii-film{position:absolute;inset:0;height:auto}
+  .ii-film .shot{height:100%;border-radius:28px;background:var(--ink)}
+  .ii-row{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:baseline;padding:0 calc(4px + 1.4rem) 0 calc(4px + var(--margin));z-index:2;color:#fff}
+  .ii .ii-mark{font-size:var(--ui,1.25rem)!important;font-weight:500;letter-spacing:-.03em;line-height:1.2;color:#fff}
+  .ii .ii-mark .fm-joe{font-weight:500;letter-spacing:-.03em;font-family:inherit}
+  .ii-more{font-size:var(--ui,1.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.2;color:#fff}
+  .ii-more:hover{text-decoration:underline;text-underline-offset:.18em}
+}
+@media (max-width:760px){ .ii-more{display:none} }
