@@ -125,7 +125,7 @@
       this.layout();
     }
   }
-  const cy = { studio: new Cycler($('#cy-studio')), craft: new Cycler($('#cy-craft')), brand: new Cycler($('#cy-brand')) };
+  const cy = { studio: new Cycler($('#cy-studio')), craft: new Cycler($('#cy-craft')), brand: $('#cy-brand') ? new Cycler($('#cy-brand')) : null };
 
   /* ---------- wheel ---------- */
   const STEP = 12, RADIUS = 37.5;     // degrees between words, rem from the pivot
@@ -464,7 +464,7 @@
     // title and bar move off; the footer shows through the tail, exactly as when the section slid up
     const tail = $('.cases-tail'), mk = null, cbar = $('.cases-over > .sec-title'), bkh = $('.bk-home');
     let T = 0; held = 0;
-    if (tail && cbar) { tail.style.height = '0px'; const pinned = (parseFloat(getComputedStyle(cbar).top) || 0) + cbar.offsetHeight - 1;   // the Case Studies bar now holds on its own at the top held = pinned; T = Math.max(0, Math.round(el.cases.clientHeight - (bkh && el.cases.contains(bkh) ? bkh.offsetHeight : 0) - pinned)); const lc = [...el.cases.querySelectorAll('article.case')].pop(); if (lc) T += Math.max(0, Math.round(lc.getBoundingClientRect().bottom - tail.getBoundingClientRect().top));   // the last case study's box runs past the tail's start: add that, so all of it clears the bar
+    if (tail && cbar) { tail.style.height = '0px'; const pinned = (parseFloat(getComputedStyle(cbar).top) || 0) + cbar.offsetHeight - 1; held = pinned; T = Math.max(0, Math.round(el.cases.clientHeight - (bkh && el.cases.contains(bkh) ? bkh.offsetHeight : 0) - pinned)); const lc = [...el.cases.querySelectorAll('article.case')].pop(); if (lc) T += Math.max(0, Math.round(lc.getBoundingClientRect().bottom - tail.getBoundingClientRect().top));   // the last case study's box runs past the tail's start: add that, so all of it clears the bar
       tail.style.height = T + 'px'; }
     room = Math.max(0, el.cases.scrollHeight - el.cases.clientHeight - T);
     sroom = room + T;
@@ -510,7 +510,7 @@
       const t = tl.time();
       if (t > 0.05 && t < 2.5) cy.studio.step();
       if (t > 2.15 && t < 3.7) cy.craft.step();
-      if (brandOn) cy.brand.step();
+      if (brandOn && cy.brand) cy.brand.step();
     }
   });
   // the work cards pop in on their own clock, so keep their cut-outs current while they animate
@@ -659,7 +659,7 @@
   let revealing = false;
   const startReveal = () => { revealing = true; $$('.rv:not(.in)').forEach(n => io.observe(n)); };   // only once the work section is below the screen
   function resplit() { heads.forEach(h => splitLines(h).forEach(l => { if (revealing && !l.classList.contains('in')) io.observe(l); })); }
-  new IntersectionObserver(es => es.forEach(en => { brandOn = en.isIntersecting; })).observe(cy.brand.el);
+  cy.brand && new IntersectionObserver(es => es.forEach(en => { brandOn = en.isIntersecting; })).observe(cy.brand.el);
   $$('#s-cases img').forEach(i => i.addEventListener('load', () => ready && metrics()));
 
   /* ---------- the drum machine (from the Sumo Joe Studio site), brought up by Studio ---------- */
@@ -739,7 +739,7 @@
         render(); return;
       }
       lastW = innerWidth;
-      advCache.clear(); Object.values(cy).forEach(c => c.measure());
+      advCache.clear(); Object.values(cy).forEach(c => c && c.measure());
       resplit(); build(); metrics(); render(); setNav('studio');
     }, TOUCH ? 60 : 120);
   });
@@ -750,7 +750,7 @@
     document.fonts.load('500 1em Nuckle'), document.fonts.load('300 1em Riccione'), document.fonts.load('1em snell', '&'),
   ]);
   Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]).then(() => {
-    Object.values(cy).forEach(c => c.measure());
+    Object.values(cy).forEach(c => c && c.measure());
     resplit();
     build(); metrics(); setNav('studio'); ready = true; render(); lastVH = VH();
     // start the film (autoplay alone isn't always honoured); keep it playing if the browser pauses it
@@ -801,6 +801,47 @@
     let on = -1; pics.forEach((el, i) => { const r = (i === 0 ? film : el).getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) on = i; });
     if (on < 0) on = (pics[0] && (pics[0] === lead ? film : pics[0]).getBoundingClientRect().top > H / 2) ? 0 : pics.length - 1;
     if (on !== cur) { cur = on; links.forEach((a, i) => a.classList.toggle('on', i === on)); }
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', ask, { passive: true });
+  scroller && scroller.addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', pin); document.fonts && document.fonts.ready.then(pin);
+  pin();
+})();
+
+// Home Case Studies (1 Dec): the film fills the screen, its sides crop in to the middle two columns (uncovering the title and copy), then each scroll step
+// slides the pictures sideways one study along while the copy changes line by line (up going forwards, down going back)
+(() => {
+  const sec = document.querySelector('.cs2'); if (!sec) return;
+  const frame = sec.querySelector('.cs2-frame'), track = sec.querySelector('.cs2-track'), txts = [...sec.querySelectorAll('.cs2-txt')], n = sec.querySelectorAll('.cs2-slide').length,
+    scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
+  const CROP = 0.8, STEP = 1.1, TAIL = 0.4;
+  let raf = 0, cur = 0;
+  const split = t => {   // each line of the copy in its own mask, so it can slide on its own
+    t.querySelectorAll('.cs2-lab, h2').forEach(el => {
+      if (!el.dataset.src) el.dataset.src = el.innerHTML;
+      el.innerHTML = el.dataset.src;
+      const host = el.querySelector('a') || el, words = host.textContent.trim().split(/\s+/);
+      host.innerHTML = words.map(w => `<span class="cw">${w}</span>`).join(' ');
+      const lines = []; let top = null;
+      host.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
+      host.innerHTML = lines.map(l => `<span class="cs2-ln"><span class="cs2-li">${l.join(' ')}</span></span>`).join('');
+    });
+    t.querySelectorAll('.cs2-li').forEach((li, i) => li.style.setProperty('--i', i));
+  };
+  const show = (t, from) => { t.classList.remove('in', 'out-up', 'out-down'); t.classList.add(from); t.offsetWidth; t.classList.remove(from); t.classList.add('in'); };
+  const pin = () => { const H = innerHeight; sec.style.height = (H * (1 + CROP + (n - 1) * STEP + TAIL)) + 'px'; txts.forEach(split); tick(); };
+  const ss = x => x * x * (3 - 2 * x), cl = x => Math.min(1, Math.max(0, x));
+  const tick = () => {
+    raf = 0;
+    const H = innerHeight, W = innerWidth, s = -sec.getBoundingClientRect().top;
+    const e = ss(cl(s / (H * CROP)));
+    frame.style.clipPath = PH.matches ? `inset(0 0 ${(e * 42).toFixed(2)}% 0)` : `inset(0 ${(e * 25).toFixed(3)}% 0 ${(e * 25).toFixed(3)}%)`;
+    const q = Math.min(n - 1, Math.max(0, (s - H * CROP) / (H * STEP))), k = Math.floor(q), f = q - k;
+    const pos = k + ss(cl((f - 0.3) / 0.7));   // each study holds a moment, then slides
+    track.style.transform = `translate3d(${(-pos * W).toFixed(1)}px,0,0)`;
+    const idx = Math.round(pos);
+    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });

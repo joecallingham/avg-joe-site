@@ -1009,3 +1009,31 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   #logo-avg,#logo-joe{font-size:1.1rem}
   #nav .nb{font-size:1.1rem}
 }
+
+/* Case Studies (1 Dec): film full screen, sides crop to the middle two columns; pictures slide sideways; copy changes line by line */
+.cs2{position:relative;z-index:1;background:var(--cream)}
+.cs2-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cs2-title{position:absolute;left:var(--margin);top:50%;transform:translateY(-50%);margin:0;font-size:1.4rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.cs2-copy{position:absolute;left:calc(75% + var(--margin));right:var(--margin);top:calc(50% - .7rem)}
+.cs2-txt{position:absolute;left:0;right:0;top:0}
+.cs2-lab{margin:0 0 2.2rem;font-size:.95rem;font-weight:500;letter-spacing:-.02em}
+.cs2-lab a{color:inherit}
+.cs2-txt h2{margin:0;font-size:1.7rem;font-weight:500;letter-spacing:-.03em;line-height:1.18}
+.cs2-ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.cs2-li{display:block;transform:translateY(110%);transition:transform .75s cubic-bezier(.65,0,.35,1) calc(var(--i,0) * 70ms)}
+.cs2-txt.in .cs2-li{transform:none}
+.cs2-txt.out-up .cs2-li{transform:translateY(-110%);transition-delay:calc(var(--i,0) * 40ms)}
+.cs2-txt.out-down .cs2-li{transform:translateY(110%);transition-delay:calc(var(--i,0) * 40ms)}
+.cs2-txt.pre-up .cs2-li{transform:translateY(-110%);transition:none}
+.cs2-txt.pre-down .cs2-li{transform:translateY(110%);transition:none}
+.cs2-txt:not(.in){pointer-events:none}
+.cs2-frame{position:absolute;inset:0;z-index:2;overflow:hidden;background:var(--ink)}
+.cs2-track{display:flex;height:100%;will-change:transform}
+.cs2-slide{flex:0 0 100vw;height:100%}
+.cs2-slide img,.cs2-slide video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .cs2-title{top:calc(58% + 1rem);transform:none;font-size:5vw}
+  .cs2-copy{left:var(--margin);top:calc(58% + 5.4rem)}
+  .cs2-txt h2{font-size:6.2vw}
+  .cs2-lab{margin-bottom:1rem}
+}
