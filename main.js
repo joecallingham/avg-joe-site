@@ -847,7 +847,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     if (idx !== cur) { cur = idx; txts.forEach(t => t.classList.toggle('in', t === T)); }
     if (e > 0.02 && fwNo) fwNo.textContent = String(order[idx] + 1).padStart(2, '0');
     // the title, 01 and View all ride in near the top of the picture, then stick in the middle while the picture carries on (Joe, 30 Nov)
-    if (ov) { const ovTop = ov.getBoundingClientRect().top, want = Math.max(H / 2, lr.top + 4.2 * remPx); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
+    if (ov) { const ovTop = ov.getBoundingClientRect().top, want0 = Math.max(H / 2, lr.top + 4.2 * remPx), lastR = pics[pics.length - 1].getBoundingClientRect(), want = Math.min(want0, (lastR.top + lastR.bottom) / 2); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
     // the title: as the first card slides up past it, its edge wipes "Featured Work" into "Case Studies"
     if (t1 && t2 && pics[1]) { const tr = t1.getBoundingClientRect(), cut = Math.min(tr.height, Math.max(0, pics[1].getBoundingClientRect().top - tr.top));
       t1.style.clipPath = `inset(0 0 ${(tr.height - cut).toFixed(1)}px 0)`; t2.style.clipPath = `inset(${cut.toFixed(1)}px 0 0 0)`; }
