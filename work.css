@@ -1192,3 +1192,6 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .wd-sec .st-copy{padding-top:var(--s3);padding-bottom:calc(var(--s3) * .7)}
 }
 @media (max-width:760px){.wd-sec .st-copy{min-height:52svh}}
+/* "01 Listen" headlines match the "AI is the fastest…" statement size (Joe, 30 Nov) */
+.wd-sec .st-no,.wd-sec .st-word{font-size:var(--fs-head)}
+@media (max-width:760px){.wd-sec .st-no,.wd-sec .st-word{font-size:var(--fs-display)}}
