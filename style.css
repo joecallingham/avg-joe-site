@@ -1084,3 +1084,11 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   .cs4-side{position:relative;z-index:3}
   .cs4-panel{background:var(--cream);will-change:transform}
 }
+/* 2 Dec: the cream column's text and View more fade up slowly once the column has fully risen */
+@media (min-width:761px){
+  .cs4-panel > *,.cs4-more{opacity:0;translate:0 1.1rem;transition:opacity .35s ease,translate .35s ease;pointer-events:none}
+  .cs4-panel.shown > *,.cs4-more.shown{opacity:1;translate:0 0;transition:opacity 1.2s ease,translate 1.2s cubic-bezier(.22,1,.36,1);pointer-events:auto}
+  .cs4-panel.shown > .cs4-txt:not(.in){pointer-events:none}
+  .cs4-panel.shown > .cs4-nav{transition-delay:.25s}
+  .cs4-more.shown{transition-delay:.15s}
+}
