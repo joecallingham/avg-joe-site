@@ -1278,3 +1278,11 @@ html.home-dark.cs4-lit .fw7-all,html.home-dark.cs4-lit2 .fw7-no{color:var(--crea
 @media (min-width:761px){ .fw7-pic{position:sticky;top:0} }
 /* 30 Nov (Joe): black throughout, but the opening screen is off-white until the film fills the screen (main.js toggles html.intro-light) */
 html.home-dark.intro-light,html.home-dark.intro-light body,html.home-dark.intro-light #stage,html.home-dark.intro-light #veil{background:var(--cream)}
+/* 30 Nov (Joe): once the frame closes for the case studies, each remaining picture is its own rounded card, scrolling up one after another */
+.fw7-ov.frame-off .fw7-frame{opacity:0}
+@media (min-width:761px){
+  .cs4-pics{gap:12px}
+  .cs4-pic:not(.cs4-lead){margin:0 0 0 4px;border-radius:18px;clip-path:none!important}
+  .cs4-lead + .cs4-pic{margin-top:-4px}
+}
+html.home-dark .cs4-panel .cs4-txt h2{color:var(--cream)!important}   /* light copy on the black column */

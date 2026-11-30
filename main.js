@@ -841,7 +841,8 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
     panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
-    film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * W / 3).toFixed(1)}px 0 0)`;   // the film crops to the copy column...
+    film.style.clipPath = PH.matches ? '' : `inset(4px ${(4 + e * W / 3).toFixed(1)}px 4px 4px round 18px)`;   // the film keeps its own rounded frame and crops to the copy column...
+    if (ov) ov.classList.toggle('frame-off', !PH.matches && lead.getBoundingClientRect().top <= 0);   // once the film fills the screen the case studies carry their own corners
     if (ov) ov.style.setProperty('--fr', PH.matches ? '4px' : (4 + e * W / 3).toFixed(1) + 'px');   // ...and the frame's right edge comes across with it
     { const R = document.documentElement, done = lead.getBoundingClientRect().top < H * 0.5;
       R.classList.toggle('fw7-done', done); R.classList.toggle('cs4-lit2', e > 0.98);
