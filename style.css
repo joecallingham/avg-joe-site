@@ -1150,3 +1150,22 @@ html.home-dark.big-light #wheel-desc{color:rgba(10,10,10,.6)}
 html.home-dark.big-light .swallow{filter:none}
 html.home-dark.big-light .more-pill{background:var(--ink);color:var(--cream)}
 html.home-dark.big-light #s-cases{background:var(--cream)}
+/* 2 Dec (Joe's mock): film on the left half, cream on the right. Case Studies holds in the middle; the headline slides up over the film, then the cream
+   comes up behind it (the headline turns dark) and the number, list and View more fade in. No colour blocks in this layout */
+@media (min-width:761px){
+  .cs4-head{top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2)}
+  .cs4-head,.cs4-body{grid-template-columns:1fr 1fr}
+  .cs4-lead .fwp-in{width:200%}
+  .cs4-cols{display:none}
+  .cs4-panel{background:none;transform:none!important}
+  .cs4-pbg{position:absolute;inset:0;background:var(--cream);will-change:transform}
+  .cs4-panel > .cs4-pbg{opacity:1!important;translate:none!important;transition:none!important;pointer-events:none}
+  .cs4-panel > .cs4-txt{translate:none;transition:none}
+  .cs4-no{left:3rem;top:13vh;opacity:0;transition:opacity .35s ease}
+  .cs4-panel.shown .cs4-no{opacity:1;transition:opacity 1.2s ease}
+  .cs4-txt h2{left:3rem;right:6rem;top:61vh;font-size:min(2.55rem,5.2vh);line-height:1.12;color:#fff;transform:translateY(var(--hl-y,0));opacity:var(--hl-o,1);transition:color .4s ease}
+  .cs4-panel.lit .cs4-txt h2{color:var(--ink)}
+  .cs4-nav{left:3rem;right:auto;max-width:22rem;top:50vh;bottom:auto;font-size:.85rem}
+  .cs4 .cs4-head2{top:calc(100vh - 3.6rem);top:calc(100svh - 3.6rem)}
+  .cs4-head2 .cs4-more{padding-left:3rem;font-size:.95rem}
+}

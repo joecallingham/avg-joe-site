@@ -303,8 +303,8 @@
     ft(more, { autoAlpha: 0 }, { autoAlpha: 1 }, 2.55, { duration: 0.35 });
 
     // 3 → 4: everything but the logo and nav moves up, the wheel comes in spinning
-    const LAG = 0.09;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
-    const LD = [0.5, 0.75, 1];   // each line leaves at its own speed (the top one fastest), blurring as it goes (Joe, 30 Nov)
+    const LAG = 0.05;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
+    const LD = [0.78, 0.87, 0.96];   // each line leaves at its own speed (the top one fastest), blurring as it goes (Joe, 30 Nov)
     lines.forEach((ln, i) => { ft(ln, { y: 0 }, { y: -vh }, 3 + i * LAG, { duration: LD[i] || 1 }); ft(ln, { filter: 'blur(0px)' }, { filter: 'blur(14px)' }, 3 + i * LAG, { duration: (LD[i] || 1) * 0.8, ease: 'none' }); });
     ft(more, { y: 0 }, { y: -vh * 0.55 }, 3);                         // trails behind the sentence on the way out (the gap opens up)...
     ft(more, { autoAlpha: 1 }, { autoAlpha: 0 }, 3.12, { duration: 0.3 });   // ...and fades before the wheel settles in
@@ -784,7 +784,7 @@
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
+    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
   const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
@@ -804,8 +804,8 @@
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     cropLen = H * 0.7;
-    rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides all the way up to near the top
-    lead.style.height = (H + (PH.matches ? rise1 : Math.max(rise1, rise1 * 0.55 + cropLen))) + 'px';   // the film holds while the title rises and the cream column comes up (it starts before the title arrives)
+    rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides up to the middle
+    lead.style.height = (H + (PH.matches ? rise1 : rise1 * 0.9 + H * 0.35 + H * 0.6 + H * 0.15)) + 'px';   // title rises, the headline slides up over the film, then the cream comes in   // the film holds while the title rises and the cream column comes up (it starts before the title arrives)
     // the projects before the case studies (desktop): the film arrives last in the middle column, settles, then opens up to fill the screen
     if (preEl && !PH.matches) {
       const W = innerWidth, g = 12, st2 = preEl.querySelector('.cs4-pre-c2 .cs4-pre-stack');
@@ -831,8 +831,11 @@
     }
     document.documentElement.classList.toggle('pj-past', !pre || sRaw > P1 + X * 0.25);   // the project list leaves as the film opens up
     if (pre && sRaw >= pre && film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
-    const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise * 0.55) / cropLen)), e = p * p * (3 - 2 * p);
-    panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
+    const sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    const p1 = PH.matches ? 1 : sm0((s - rise * 0.9) / (H * 0.45)), e = PH.matches ? 1 : sm0((s - rise * 0.9 - H * 0.35) / (H * 0.6));
+    panel.style.setProperty('--hl-y', ((1 - p1) * 45).toFixed(2) + 'vh'); panel.style.setProperty('--hl-o', p1.toFixed(3));   // the headline slides up over the film first
+    pbg.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // then the cream comes up behind it
+    panel.classList.toggle('lit', e > 0.45);   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
     more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
