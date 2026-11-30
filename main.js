@@ -801,13 +801,13 @@
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     cropLen = H * 0.7;
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides all the way up to near the top
-    lead.style.height = (H + rise1 + (PH.matches ? 0 : cropLen)) + 'px';   // the film holds while the title rises and the cream column comes up
+    lead.style.height = (H + (PH.matches ? rise1 : Math.max(rise1, rise1 * 0.55 + cropLen))) + 'px';   // the film holds while the title rises and the cream column comes up (it starts before the title arrives)
     txts.forEach(split); tick();
   };
   const tick = () => {
     raf = 0;
     const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = rise1;
-    const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
+    const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise * 0.55) / cropLen)), e = p * p * (3 - 2 * p);
     panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
