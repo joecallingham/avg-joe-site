@@ -1311,3 +1311,5 @@ html.fw7-done .fw7-ctl{opacity:0;pointer-events:none}
 .cs4-lead .fwp-in .lm.on{opacity:1}
 .cs4-card.sel{display:none}
 .fw7-title2{clip-path:inset(100% 0 0 0)}   /* Case Studies: wiped in by the first card's edge (main.js) */
+/* 30 Nov (Joe): the title, 01 and View all ride in near the top of the picture, then stick in the middle (main.js sets --rowY) */
+.fw7-title,.fw7-no,.fw7-all{translate:0 var(--rowY,0px)}
