@@ -106,8 +106,15 @@
     }
     // ---- the hand-off into Listen
     if (!dest) return;
-    if (phone()) { flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(box, 'off', false); flag(dest, 'off', false); return; }   // phones: no fly-down, the text slides over instead
     const st = stick.getBoundingClientRect().top;                      // 0 while the section holds, negative as it leaves
+    if (phone()) {   // phones: no fly-down. Listen's picture must sit exactly on the Digital one, so it reads as one image rising; if a phone measures it off, line it up once here
+      flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(box, 'off', false); flag(dest, 'off', false);
+      const b = box.getBoundingClientRect(), d = dest.getBoundingClientRect();
+      if (st < 0 && d.top > pin + 1 && d.top < H && b.bottom > 0 && Math.abs(d.top - b.top) > 1) {
+        run.style.marginBottom = ((parseFloat(run.style.marginBottom) || 0) - (d.top - b.top)).toFixed(1) + 'px';
+      }
+      return;
+    }
     const d = dest.getBoundingClientRect();
     const going = st < 0 && d.top > pin + 0.5 && d.top < H;             // What We Do is leaving and Listen hasn't settled
     flag(run, 'flying', going);
