@@ -1200,3 +1200,5 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4-head2 .cs4-more,.cs4-head2 .cs4-more.shown{padding-left:2.6rem}
   .cs4-panel > .cs4-nav{left:2.6rem;right:auto;max-width:25rem}
 }
+/* 2 Dec: the film crops in from the right instead of the cream rising (main.js); the cream is the section behind it */
+@media (min-width:761px){ .cs4-pbg{display:none} }

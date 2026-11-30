@@ -833,9 +833,11 @@
     if (pre && sRaw >= pre && film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
     const sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
     const p1 = PH.matches ? 1 : sm0((s - rise * 0.9) / (H * 0.45)), e = PH.matches ? 1 : sm0((s - rise * 0.9 - H * 0.35) / (H * 0.6));
-    panel.style.setProperty('--hl-y', ((1 - e) * 100).toFixed(3) + 'vh'); panel.style.setProperty('--hl-o', '1');   // the number and the list ride up on the cream box
-    pbg.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // then the cream comes up behind it
-    panel.classList.toggle('lit', e > 0.45); document.documentElement.classList.toggle('cs4-lit', e > 0.5);   // View more turns dark once the cream is behind it   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
+    panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
+    // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
+    film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * 50).toFixed(3)}% 0 0)`;
+    panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
+    panel.classList.toggle('lit', e > 0.45); document.documentElement.classList.toggle('cs4-lit', W * (1 - e / 2) < more.getBoundingClientRect().left + 4);   // View more turns dark once the cream is behind it   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
     more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
