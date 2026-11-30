@@ -708,8 +708,9 @@
     audio();
     if (clickable(e.target)) { blip(1500, 700, 0.045, 0.16, 'triangle'); crackle(); }          // click: a short "tock"
   });
+  let movedAt = 0; document.addEventListener('pointermove', () => { movedAt = performance.now(); }, { passive: true });
   document.addEventListener('pointerover', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || performance.now() - movedAt > 120) return;   // only when the mouse itself moves, not when the page scrolls a link under a still cursor
     const c = clickable(e.target);
     if (c && c !== lastHover && actx && performance.now() - hoverAt > 70) { hoverAt = performance.now(); blip(2600, 2200, 0.018, 0.035); }   // hover: a tiny tick
     lastHover = c;
