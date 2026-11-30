@@ -8,7 +8,8 @@
 <meta name="description" content="Avg Joe is a small studio blending proper craft with smart AI, so businesses can get back to what they do best.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="stylesheet" href="/style.css?v=20261204a">
-<link rel="stylesheet" href="/work.css?v=20261130zq">
+<link rel="stylesheet" href="/work.css?v=20261130zs">
+<link rel="stylesheet" href="/information-new/n2.css?v=3">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=19">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -25,170 +26,50 @@
     </div>
   </section>
 
-  <section class="cs-sec ab-sec" id="about">
-    <h2 class="sec-title"><span>About Us</span></h2>
-    <div class="grid cs-brief">
-      <p class="lab rv">Hands-on and allergic to jargon</p>
-      <div class="copy rv">
-        <p>Avg Joe is a small studio that blends proper <span class="craft" data-rot data-rot-auto>craft</span> with smart <span class="ai">AI</span>, so businesses can get back to what they do best.</p>
-        <p>No account managers, no forty-slide decks, no buzzwords. You work with the people doing the work: designers who like making things look good and work hard.</p>
-        <p>We started out as designers and art directors, and we still are. When AI turned up, we put it to work on production: we design it, AI builds it and keeps it running.</p>
-      </div>
-    </div>
-    <!-- Craft | AI: hover (or tap) a side for what it means; the other side blurs under the pattern -->
-    <div class="hv-wrap">
-      <div class="hv" id="hv">
-        <div class="hv-half" data-k="craft" tabindex="0" role="button" aria-expanded="false" aria-label="What we mean by craft">
-          <p class="hv-word" aria-hidden="true"><span class="ca-craft" data-rot data-rot-auto>Craft</span></p>
-          <div class="hv-copy">
-            <p class="hv-lab">Taking care of the shit you don't want</p>
-            <p class="hv-txt">The busy stuff AI handles. Automated content, implementing brand rules, curated tools all ticking along in the background. Which leaves you free to run the place.</p>
-          </div>
-          <!-- hovering Craft: its pattern comes over Craft -->
-          <svg class="hv-pat" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="1000" height="1060" fill="#97d6ef"/><image data-href="/img/spray/craft.avif" x="0" y="0" width="1000" height="1060" preserveAspectRatio="none"/></svg>
-          <p class="hv-say" aria-hidden="true">What we mean by Craft</p>
-        </div>
-        <div class="hv-half" data-k="ai" tabindex="0" role="button" aria-expanded="false" aria-label="What we mean by AI">
-          <p class="hv-word" aria-hidden="true">AI</p>
-          <div class="hv-copy">
-            <p class="hv-lab">The stuff that actually matters</p>
-            <p class="hv-txt">The good stuff we do by hand. We get to know you, find the idea and craft a brand that feels like you, checked by people who care.</p>
-          </div>
-          <!-- hovering AI: its pattern comes over AI -->
-          <div class="hv-pat hv-grad sprayed" aria-hidden="true"></div>
-          <p class="hv-say" aria-hidden="true">What we mean by AI</p>
-        </div>
-      </div>
-    </div>
+  <!-- 30 Nov redesign: the homepage (black, rounded pictures, one type size for labels) crossed with the footer (small labelled columns,
+       one vertical divider at two thirds). Section titles sit in the first column instead of on ruled bars. -->
+  <section class="n2 n2-ab" id="about">
+    <h2 class="n2-lab">About Us</h2>
+    <p class="n2-big">Avg Joe is a small studio that blends proper craft with smart AI, so businesses can get back to what they do best.</p>
+    <div class="n2-col n2-c2"><p class="n2-k">Who you work with</p><p>No account managers, no forty-slide decks, no buzzwords. You work with the people doing the work: designers who like making things look good and work hard.</p></div>
+    <div class="n2-col n2-c3"><p class="n2-k">Where we came from</p><p>We started out as designers and art directors, and we still are. When AI turned up, we put it to work on production: we design it, AI builds it and keeps it running.</p></div>
+    <div class="n2-col n2-side"><p class="n2-k">Good to know</p><p>Hands-on and allergic to jargon.</p><p>Ideas and design by people. Production by AI.</p></div>
   </section>
 
-  <section class="ca-say" aria-label="AI never gets the final say">
-    <div class="ca-wrap">
-      <p class="ca-state" data-lines>AI is the fastest <span class="ca-arr" aria-hidden="true">→</span> assistant we've ever had. <video class="ca-cow ca-pic" src="/video/mushroom-loop.mp4" poster="/img/mushroom-loop.jpg" width="480" height="314" autoplay muted loop playsinline aria-hidden="true"></video> It just <span class="ca-nv">never</span> gets the final say.</p>
-      <canvas class="spray-over" aria-hidden="true"></canvas>
-    </div>
+  <section class="n2 n2-ca" aria-label="Craft and AI">
+    <figure class="n2-half"><div class="n2-img" style="background:#97d6ef"><img src="/img/spray/craft.avif" alt="" loading="lazy" decoding="async"><span class="n2-word">Craft</span></div>
+      <figcaption><p class="n2-k">The stuff that actually matters</p><p>The good stuff we do by hand. We get to know you, find the idea and craft a brand that feels like you, checked by people who care.</p></figcaption></figure>
+    <figure class="n2-half"><div class="n2-img" style="background:#ff3a1a"><img src="/img/spray/ai-bg.webp" alt="" loading="lazy" decoding="async"><span class="n2-word">AI</span></div>
+      <figcaption><p class="n2-k">Taking care of the shit you don't want</p><p>The busy stuff AI handles. Automated content, implementing brand rules, curated tools all ticking along in the background. Which leaves you free to run the place.</p></figcaption></figure>
   </section>
 
-  <section class="cs-sec wd-sec">
-    <h2 class="sec-title"><span>What We Do</span></h2>
-    <!-- after santalarch.com: pinned; the names slide through the window column, each picture wipes in, the line swaps -->
-    <div class="wd" id="wd">
-      <ul class="wd-list sr-only">
-        <li><b>Strategy</b> <span>We dig into your audience and your market first, so every creative call has a reason behind it.</span></li>
-        <li><b>Branding</b> <span>We find what makes you you, then shape it into a name, a mark and a voice people remember.</span></li>
-        <li><b>Visual Identity</b> <span>Logo, type, colour and imagery pulled into one kit your team can use without us.</span></li>
-        <li><b>Design</b> <span>We curate every typeface, colour and grid around your brand, then build it into a design system that grows with you.</span></li>
-        <li><b>Art Direction</b> <span>We set the look of every shoot, campaign and drop, so each frame feels like it came from the same hand.</span></li>
-        <li><b>AI Production</b> <span>We art direct every frame, then AI handles the production, so your imagery and film keep up with how often you post.</span></li>
-        <li><b>Packaging</b> <span>Packs that earn their spot on the shelf, from structure and print to the moment they're opened.</span></li>
-        <li><b>Digital</b> <span>Websites, apps and the systems behind them that quietly do the admin for you.</span></li>
-      </ul>
-      <div class="wd-stick" aria-hidden="true">
-        <div class="wd-win"></div>
-        <div class="wd-rule"></div>
-        <div class="wd-rule wd-rule-b"></div>
-        <div class="wd-row wd-faint"><div class="wd-track"></div></div>
-        <div class="wd-row wd-sharp"><div class="wd-track"></div></div>
-        <div class="wd-pics">
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#1f3fd1"/><image data-href="/img/spray/wd-0.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#ff3a1a"/><image data-href="/img/spray/wd-1.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#c9f5a6"/><image data-href="/img/spray/wd-2.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#f6c9de"/><image data-href="/img/spray/wd-3.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#1f2a4d"/><image data-href="/img/spray/wd-4.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#ffd23f"/><image data-href="/img/spray/wd-5.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#97d6ef"/><image data-href="/img/spray/wd-6.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-          <div class="wd-pic"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#f6c9de"/><image data-href="/img/spray/wd-7.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg></div>
-        </div>
-        <p class="wd-desc"></p>
-        <p class="wd-count"><span class="wd-cname"></span><span class="wd-cnum"></span></p>
-      </div>
-    </div>
-    </div>
-    <!-- how we work: one panel per step, built like the Craft | AI panel: a flat-shape graphic left, label and copy right -->
-    <ol class="steps4" aria-label="How we work">
-        <li class="st">
-          <svg class="st-pat" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-20000" y="-20000" width="41000" height="41000" fill="#f6c9de"/><image data-href="/img/spray/wd-7.avif" x="0" y="-130" width="1000" height="1260" preserveAspectRatio="none"/></svg>
-          <div class="st-copy">
-          <h3 class="st-head"><span class="st-no">01</span> <span class="st-word">Listen</span></h3>
-          <p class="st-txt">We learn how your business works before we touch a pixel. Guinness helps.</p>
-          <dl class="st-facts"><div><dd>A proper sit-down. No forms, no tick boxes</dd></div><div><dd>We get to know you, and the stuff that winds you up every day</dd></div><div><dd>We chew over ideas together</dd></div><div><dd>A one-page brief we both sign off</dd></div></dl>
-          </div>
-        </li>
-        <li class="st">
-          <svg class="st-pat" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1060" fill="#ffd23f"/><image data-href="/img/spray/st-1.avif" x="0" y="0" width="1000" height="1060" preserveAspectRatio="none"/></svg>
-          <div class="st-copy">
-          <h3 class="st-head"><span class="st-no">02</span> <span class="st-word">Make</span></h3>
-          <p class="st-txt">The ideas, the design and every decision, made by us. This bit never goes to a machine.</p>
-          <dl class="st-facts"><div><dd>Two or three routes, then the one you pick built out properly</dd></div><div><dd>The design, presented and explained, not sent as a zip</dd></div></dl>
-          </div>
-        </li>
-        <li class="st">
-          <svg class="st-pat" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1060" fill="#c9f5a6"/><image data-href="/img/spray/st-2.avif" x="0" y="0" width="1000" height="1060" preserveAspectRatio="none"/></svg>
-          <div class="st-copy">
-          <h3 class="st-head"><span class="st-no">03</span> <span class="st-word">Sharpen</span></h3>
-          <p class="st-txt">We cut, refine and test until it's right, not just finished.</p>
-          <dl class="st-facts"><div><dd>Two rounds of changes, tested on screen and in print</dd></div><div><dd>Finished work checked in the places it will live</dd></div></dl>
-          </div>
-        </li>
-        <li class="st">
-          <svg class="st-pat" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1060" fill="#1f2a4d"/><image data-href="/img/spray/st-3.avif" x="0" y="0" width="1000" height="1060" preserveAspectRatio="none"/></svg>
-          <div class="st-copy">
-          <h3 class="st-head"><span class="st-no">04</span> <span class="st-word">Hand Over</span></h3>
-          <p class="st-txt">You get the files, the guidelines and the systems, set up so you can run them without us.</p>
-          <dl class="st-facts"><div><dd>Files, guidelines and systems set up for your team</dd></div><div><dd>Everything you paid for, and a call to walk your team through it</dd></div></dl>
-          </div>
-        </li>
-    </ol>
+  <section class="n2 n2-say" aria-label="AI never gets the final say">
+    <p>AI is the fastest assistant we've ever had. <video src="/video/mushroom-loop.mp4" poster="/img/mushroom-loop.jpg" width="480" height="314" autoplay muted loop playsinline aria-hidden="true"></video> It just never gets the final say.</p>
   </section>
 
-  <!-- clients: full-screen panels that stack under the held title, as at the top of the Work page -->
-  <section class="cs-sec cl-sec">
-    <h2 class="sec-title cl-title"><span>Clients</span></h2>
-    <div class="cl-stack">
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">01</span>620 Tennis Multicamp</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img src="/img/620-clean.jpg" alt="620 Tennis Multicamp" loading="lazy"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">02</span>Brewed by Boon</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img src="/img/boon-sign.jpg" alt="Brewed by Boon" loading="lazy" style="object-position:42% 50%"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">03</span><a href="/work/bison/">Bison Coffee</a></span><a class="clp-more" href="/work/bison/">View case study ↘</a></div>
-        <div class="clp-img"><img src="/img/work/bison/cup.jpg" alt="Bison Coffee" loading="lazy"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">04</span>The Hunna</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img src="/img/the-hunna-hero.jpg" alt="The Hunna" loading="lazy" style="object-position:50% 12%"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">05</span>Download Festival</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img src="/img/download-hero.jpg" alt="Download Festival" loading="lazy" style="object-position:50% 38%"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">06</span>Mary Wyatt</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img src="/img/download-hero.jpg" alt="Mary Wyatt" loading="lazy" style="object-position:50% 62%"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">07</span>Royal Enfield</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img class="spray" src="/img/spray/ph-re.avif" alt="" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">08</span>Papa Salt</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img class="spray" src="/img/spray/ph-ps.avif" alt="" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">09</span>Lower Than Atlantis</span><span class="clp-more soon">Coming soon</span></div>
-        <div class="clp-img"><img class="spray" src="/img/spray/ph-lta.avif" alt="" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="clp">
-        <div class="clp-bar"><span class="clp-name"><span class="clp-no">10</span><a href="/work/figtree/">Figtree</a></span><a class="clp-more" href="/work/figtree/">View case study ↘</a></div>
-        <div class="clp-img"><img src="/img/work/figtree/card.jpg" alt="Figtree" loading="lazy"></div>
-      </article>
-    </div>
+  <section class="n2 n2-wd">
+    <h2 class="n2-lab">What We Do</h2>
+    <ul class="n2-list"><li><button type="button" class="n2-svc on" data-i="0"><span class="n2-no">01</span>Strategy</button></li><li><button type="button" class="n2-svc" data-i="1"><span class="n2-no">02</span>Branding</button></li><li><button type="button" class="n2-svc" data-i="2"><span class="n2-no">03</span>Visual Identity</button></li><li><button type="button" class="n2-svc" data-i="3"><span class="n2-no">04</span>Design</button></li><li><button type="button" class="n2-svc" data-i="4"><span class="n2-no">05</span>Art Direction</button></li><li><button type="button" class="n2-svc" data-i="5"><span class="n2-no">06</span>AI Production</button></li><li><button type="button" class="n2-svc" data-i="6"><span class="n2-no">07</span>Packaging</button></li><li><button type="button" class="n2-svc" data-i="7"><span class="n2-no">08</span>Digital</button></li></ul>
+    <div class="n2-side n2-pics" aria-live="polite"><figure class="n2-pic on"><img style="background:#1f3fd1" src="/img/spray/wd-0.avif" alt="" loading="lazy" decoding="async"><figcaption>We dig into your audience and your market first, so every creative call has a reason behind it.</figcaption></figure><figure class="n2-pic"><img style="background:#ff3a1a" src="/img/spray/wd-1.avif" alt="" loading="lazy" decoding="async"><figcaption>We find what makes you you, then shape it into a name, a mark and a voice people remember.</figcaption></figure><figure class="n2-pic"><img style="background:#c9f5a6" src="/img/spray/wd-2.avif" alt="" loading="lazy" decoding="async"><figcaption>Logo, type, colour and imagery pulled into one kit your team can use without us.</figcaption></figure><figure class="n2-pic"><img style="background:#f6c9de" src="/img/spray/wd-3.avif" alt="" loading="lazy" decoding="async"><figcaption>We curate every typeface, colour and grid around your brand, then build it into a design system that grows with you.</figcaption></figure><figure class="n2-pic"><img style="background:#1f2a4d" src="/img/spray/wd-4.avif" alt="" loading="lazy" decoding="async"><figcaption>We set the look of every shoot, campaign and drop, so each frame feels like it came from the same hand.</figcaption></figure><figure class="n2-pic"><img style="background:#ffd23f" src="/img/spray/wd-5.avif" alt="" loading="lazy" decoding="async"><figcaption>We art direct every frame, then AI handles the production, so your imagery and film keep up with how often you post.</figcaption></figure><figure class="n2-pic"><img style="background:#97d6ef" src="/img/spray/wd-6.avif" alt="" loading="lazy" decoding="async"><figcaption>Packs that earn their spot on the shelf, from structure and print to the moment they're opened.</figcaption></figure><figure class="n2-pic"><img style="background:#f6c9de" src="/img/spray/wd-7.avif" alt="" loading="lazy" decoding="async"><figcaption>Websites, apps and the systems behind them that quietly do the admin for you.</figcaption></figure></div>
   </section>
 
+  <section class="n2 n2-how">
+    <h2 class="n2-lab">How We Work</h2>
+    <ol class="n2-steps"><li class="n2-st"><div class="n2-img" style="background:#f6c9de"><img src="/img/spray/wd-7.avif" alt="" loading="lazy" decoding="async"></div><h3><span class="n2-no">01</span>Listen</h3><p>We learn how your business works before we touch a pixel. Guinness helps.</p><ul><li>A proper sit-down. No forms, no tick boxes</li><li>We get to know you, and the stuff that winds you up every day</li><li>We chew over ideas together</li><li>A one-page brief we both sign off</li></ul></li><li class="n2-st"><div class="n2-img" style="background:#ffd23f"><img src="/img/spray/st-1.avif" alt="" loading="lazy" decoding="async"></div><h3><span class="n2-no">02</span>Make</h3><p>The ideas, the design and every decision, made by us. This bit never goes to a machine.</p><ul><li>Two or three routes, then the one you pick built out properly</li><li>The design, presented and explained, not sent as a zip</li></ul></li><li class="n2-st"><div class="n2-img" style="background:#c9f5a6"><img src="/img/spray/st-2.avif" alt="" loading="lazy" decoding="async"></div><h3><span class="n2-no">03</span>Sharpen</h3><p>We cut, refine and test until it's right, not just finished.</p><ul><li>Two rounds of changes, tested on screen and in print</li><li>Finished work checked in the places it will live</li></ul></li><li class="n2-st"><div class="n2-img" style="background:#1f2a4d"><img src="/img/spray/st-3.avif" alt="" loading="lazy" decoding="async"></div><h3><span class="n2-no">04</span>Hand Over</h3><p>You get the files, the guidelines and the systems, set up so you can run them without us.</p><ul><li>Files, guidelines and systems set up for your team</li><li>Everything you paid for, and a call to walk your team through it</li></ul></li></ol>
+  </section>
+
+  <section class="n2 n2-cls">
+    <h2 class="n2-lab">Clients</h2>
+    <div class="n2-grid"><div class="n2-cl"><span class="n2-climg"><img src="/img/620-quick.jpg" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">01</span>620 Tennis Multicamp</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/boon-quick.jpg" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">02</span>Brewed by Boon</span><span class="n2-clmore">Coming soon</span></div><a class="n2-cl" href="/work/bison/"><span class="n2-climg"><img src="/img/work/bison/cup.jpg" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">03</span>Bison Coffee</span><span class="n2-clmore">Case study ↘</span></a><div class="n2-cl"><span class="n2-climg"><img src="/img/the-hunna-hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 12%"></span><span class="n2-clname"><span class="n2-no">04</span>The Hunna</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/download-hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 38%"></span><span class="n2-clname"><span class="n2-no">05</span>Download Festival</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/download-hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></span><span class="n2-clname"><span class="n2-no">06</span>Mary Wyatt</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/spray/ph-re.avif" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">07</span>Royal Enfield</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/spray/ph-ps.avif" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">08</span>Papa Salt</span><span class="n2-clmore">Coming soon</span></div><div class="n2-cl"><span class="n2-climg"><img src="/img/spray/ph-lta.avif" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">09</span>Lower Than Atlantis</span><span class="n2-clmore">Coming soon</span></div><a class="n2-cl" href="/work/figtree/"><span class="n2-climg"><img src="/img/work/figtree/card.jpg" alt="" loading="lazy" decoding="async"></span><span class="n2-clname"><span class="n2-no">10</span>Figtree</span><span class="n2-clmore">Case study ↘</span></a></div>
+  </section>
+
+  <script>
+  /* What We Do: hover, focus or tap a name to swap the picture and line; with no pointer it follows the name nearest the middle of the screen */
+  (function(){var b=[].slice.call(document.querySelectorAll('.n2-svc')),f=[].slice.call(document.querySelectorAll('.n2-pic'));
+  function set(i){b.forEach(function(x,k){x.classList.toggle('on',k==i)});f.forEach(function(x,k){x.classList.toggle('on',k==i)})}
+  b.forEach(function(x,i){x.addEventListener('mouseenter',function(){set(i)});x.addEventListener('focus',function(){set(i)});x.addEventListener('click',function(){set(i)})});
+  if(!matchMedia('(hover:hover)').matches){var raf=0;addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;var m=innerHeight/2,best=0,d=1e9;b.forEach(function(x,i){var r=x.getBoundingClientRect(),e=Math.abs(r.top+r.height/2-m);if(e<d){d=e;best=i}});set(best)})},{passive:true})}})();
+  </script>
 </main>
 
 <footer class="foot" id="foot">
@@ -220,8 +101,6 @@
 
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
 <script src="/page.js?v=20261202a"></script>
-<script src="/information/hv.js?v=20261126zp"></script>
-<script src="/information/wd.js?v=20261130g"></script>
 <script src="/spray.js?v=20261130a" defer></script>
 <script src="/notch.js?v=20261201c"></script>
 <script src="/booking.js?v=20261130a"></script>

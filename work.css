@@ -1264,7 +1264,7 @@ html.info-dark main a{color:inherit}
 @media (min-width:761px){ html.info-dark .sec-title{font-size:var(--ui,1.25rem)} }
 html.info-dark .sec-title::before,html.info-dark .sec-title::after{background:var(--ink)!important}
 /* type that was set dark on purpose turns light here; the AI mark keeps its own colour */
-html.info-dark main *:not(.ai):not(.ai *){color:inherit!important}
+html.info-dark main *:not(.ai):not(.ai *):not(.n2 *){color:inherit!important}
 html.info-dark main .lab,html.info-dark main .st-dl,html.info-dark main .credit,html.info-dark main .st li,html.info-dark main .clp-meta{color:rgba(241,238,231,.62)!important}
 
 /* 30 Nov (Joe's mock): the Work page. Black, an open space at the top, then a three-column grid of rounded project cards with small gaps;
