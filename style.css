@@ -1179,3 +1179,17 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4-panel.lit .cs4-nav a{color:rgba(10,10,10,.45)}
   .cs4-panel.lit .cs4-nav a.on,.cs4-panel.lit .cs4-nav a:hover{color:var(--ink)}
 }
+/* 2 Dec (Joe's mock): Featured Work. Film over two columns, cream in the third. The title and View more rise to the middle together; then the cream comes
+   up carrying the number (on View more's line, right) and the project list (at the foot); they stay put while the projects scroll. No copy paragraph */
+@media (min-width:761px){
+  .cs4-head,.cs4-body{grid-template-columns:2fr 1fr}
+  .cs4-lead .fwp-in{width:150%}
+  .cs4 .cs4-head2{top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2)}
+  .cs4-head2 .cs4-more,.cs4-head2 .cs4-more.shown{opacity:1;translate:none;pointer-events:auto;padding-left:1.6rem;font-size:.95rem;color:#fff;transition:color .4s ease}
+  html.cs4-lit .cs4-head2 .cs4-more{color:var(--ink)}
+  .cs4-txt h2{display:none}
+  .cs4-no,.cs4-panel.shown .cs4-no{opacity:1;left:auto;right:1.4rem;top:calc(50vh - .6em);top:calc(50svh - .6em);font-size:.95rem;translate:0 var(--hl-y,0);transition:none}
+  .cs4-panel > .cs4-nav{top:auto;bottom:2.5rem;left:1.6rem;right:1.4rem;max-width:none;font-size:1.12rem}
+  .cs4-panel .cs4-nav a,.cs4-panel.lit .cs4-nav a{color:rgba(10,10,10,.4)}
+  .cs4-panel .cs4-nav a.on,.cs4-panel .cs4-nav a:hover{color:var(--ink)}
+}
