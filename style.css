@@ -956,3 +956,17 @@ html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
 }
 @media (min-width:761px){.fw-mark{padding-top:calc(var(--hdr,3rem) + var(--s1))!important}}   /* the small title sits below Avg, Joe and the notch */
 @media (max-width:760px){.fw-mark .fm-avg,.fw-mark .fm-joe,.info-mark .fm-avg,.info-mark .fm-joe{font-size:inherit!important}}
+
+/* Featured Work intro (30 Nov): a full-screen picture with rounded corners on black holds while the title rises over it, then scrolls up off, uncovering the projects; Featured Work is dark like the rest of Home above it */
+.fw-pic{position:relative;z-index:5;pointer-events:none;height:calc(200vh - var(--fwt,4rem) - var(--fwb,0px));height:calc(200svh - var(--fwt,4rem) - var(--fwb,0px))}
+.fwp-in{position:sticky;top:0;height:100vh;height:100svh;background:var(--ink)}
+.fwp-in img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.1rem}
+.fw-pic + .fw-mark{margin-top:calc(var(--fwb,0px) - 100vh);margin-top:calc(var(--fwb,0px) - 100svh)}
+html.home-dark #s-cases{background:var(--ink)}
+html.home-dark .fw-mark,html.home-dark .fw-mark::before,html.home-dark .featured,html.home-dark .hf,html.home-dark .hf-bar,html.home-dark .fw-side{background:var(--ink);color:var(--cream)}
+html.home-dark .fw-mark.on-pic,html.home-dark .fw-mark.on-pic::before{background:transparent}
+html.home-dark .fw-mark .fw-all,html.home-dark .featured a{color:var(--cream)}
+html.home-dark .fw-mark,html.home-dark .featured,html.home-dark .featured *{border-color:rgba(241,238,231,.3)!important}
+html.home-dark .hf-no,html.home-dark .fw-side p{color:rgba(241,238,231,.55)}
+html.home-dark .cases-over{background:var(--cream)}
+html.home-dark .fw-mark.on-pic{border-bottom-color:transparent!important}

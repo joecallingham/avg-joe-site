@@ -246,10 +246,10 @@
     const mid = (vs - h) / 2, low = pad * 0.95;   // Avg Joe live at the top on every screen (desktop too since 30 Nov); logos.js takes them to the bottom for the footer
     const ax0 = (vw - (wa + gap + wj)) / 2;
     return {
-      vh, vw, wa, wj, gap, r, full: vw - 2 * fr, fullH: vh - 2 * fr,
+      vh, vw, wa, wj, gap, r, full: vw, fullH: vh,
       avg: [{ x: ax0, y: mid }, { x: pad, y: mid }, { x: pad, y: low }],
       joe: [{ x: ax0 + wa + gap, y: mid + jy }, { x: vw - pad - wj, y: mid + jy }, { x: vw - pad - wj, y: low + jy }],
-      hero: [s1, s1, { x: fr, y: fr, width: vw - 2 * fr, height: vh - 2 * fr }, s2, { ...s2, y: s2.y - vh }],
+      hero: [s1, s1, { x: 0, y: 0, width: vw, height: vh }, s2, { ...s2, y: s2.y - vh }],
       bigFs: parseFloat(getComputedStyle($('.big')).fontSize),
     };
   }
@@ -304,10 +304,12 @@
 
     // 3 → 4: everything but the logo and nav moves up, the wheel comes in spinning
     const LAG = 0.09;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
-    lines.forEach((ln, i) => ft(ln, { y: 0 }, { y: -vh }, 3 + i * LAG));
+    const LD = [0.5, 0.75, 1];   // each line leaves at its own speed (the top one fastest), blurring as it goes (Joe, 30 Nov)
+    lines.forEach((ln, i) => { ft(ln, { y: 0 }, { y: -vh }, 3 + i * LAG, { duration: LD[i] || 1 }); ft(ln, { filter: 'blur(0px)' }, { filter: 'blur(14px)' }, 3 + i * LAG, { duration: (LD[i] || 1) * 0.8, ease: 'none' }); });
     ft(more, { y: 0 }, { y: -vh * 0.55 }, 3);                         // trails behind the sentence on the way out (the gap opens up)...
     ft(more, { autoAlpha: 1 }, { autoAlpha: 0 }, 3.12, { duration: 0.3 });   // ...and fades before the wheel settles in
-    ft(el.hero, P.hero[3], P.hero[4], 3 + LAG);                     // the picture sits in the second line, so it leaves with it
+    ft(el.hero, P.hero[3], P.hero[4], 3 + LAG, { duration: LD[1] });
+    ft(el.hero, { filter: 'blur(0px)' }, { filter: 'blur(14px)' }, 3 + LAG, { duration: LD[1] * 0.8, ease: 'none' });                     // the picture sits in the second line, so it leaves with it
     ft(el.wheel, { autoAlpha: 0 }, { autoAlpha: 1 }, 3, { duration: 0.3 });   // the wheel doesn't slide in: it's in place and just rotates in
     ft(wp, { v: -SPIN }, { v: 0 }, 3);                               // spins in at the same speed
     ft(el.wbg, { opacity: 0 }, { opacity: 1 }, 3.2, { duration: 0.8 });
@@ -379,7 +381,7 @@
     }
     // the frame's corners round off gradually as it moves away from filling the screen
     const fullness = Math.min(1, w / geo.full);
-    put(el.hero, 'borderRadius', (Math.round(Math.min(0.16 * Math.min(w, h), (1 - fullness) * 1.8 * geo.r) * 2) / 2) + 'px');
+    put(el.hero, 'borderRadius', (Math.round(Math.min(0.16 * Math.min(w, h), Math.max(1.1 * rem(), (1 - fullness) * 1.8 * geo.r)) * 2) / 2) + 'px');
     // work pops in beside whichever word is in focus
     const wv = Math.round(wp.v);
     const wi = t > 3.6 && wv >= 0 && wv <= SERVICES.length - 1 ? wv : -1;
@@ -779,7 +781,7 @@
   const sec = document.querySelector('.featured'), title = document.querySelector('.fw-mark'), stack = sec && sec.querySelector('.hf-stack');
   if (!title || !stack) return;
   const rows = [...stack.querySelectorAll('.hf')], scroller = document.getElementById('s-cases');
-  let base = 0, th = 0, raf = 0;
+  let base = 0, th = 0, raf = 0; const pic = document.querySelector('.fw-pic');
   const pin = () => {
     title.style.top = ''; base = parseFloat(getComputedStyle(title).top) || 0; th = title.getBoundingClientRect().height;
     const bar = stack.querySelector('.hf-bar'), bh = bar ? bar.getBoundingClientRect().height : 36;
@@ -789,6 +791,7 @@
     stack.dataset.bar = bh;
     { const cb = document.querySelector('.cases-over > .sec-title'); if (cb) (scroller || sec).style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px');  if (scroller) scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }   // the Case Studies bar, so the title lets go with it
     (scroller || sec).style.setProperty('--fw-side', (base + th - 1).toFixed(2) + 'px');   // Good to know holds just under the big title
+    const wrap = title.parentElement; wrap.style.setProperty('--fwt', th.toFixed(2) + 'px'); wrap.style.setProperty('--fwb', base.toFixed(2) + 'px');   // the picture holds until the title reaches its place
     tick();
   };
   const tick = () => {
@@ -796,6 +799,7 @@
     const off = 0;   // the stack no longer lifts: it holds and the case studies slide up over it
     title.style.top = (base + off).toFixed(1) + 'px';
     stack.style.setProperty('--hf-off', off.toFixed(1) + 'px');
+    if (pic) title.classList.toggle('on-pic', pic.getBoundingClientRect().bottom > title.getBoundingClientRect().bottom - 1);   // see-through while it rides over the picture
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
