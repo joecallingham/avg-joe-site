@@ -1121,3 +1121,19 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 .ca-pic{border-radius:.1em;object-fit:cover;width:1.45em;height:.95em;vertical-align:-.1em;margin:0 .12em}
 .ca-arr{font-weight:500}
 .ca-wrap .ca-state{position:relative;z-index:1}
+/* How we work (30 Nov): each step reads like a card: a big number, the name, the promise, then what happens / what you get / how long */
+.wd-sec .st-copy{display:flex;flex-direction:column}
+.wd-sec .st-no{display:block;font-size:9rem;line-height:.78;letter-spacing:-.07em;color:var(--ink)}
+.wd-sec .st-word{display:block;margin:var(--s1) 0 0;font-size:var(--small)}
+.wd-sec .st-txt{font-size:var(--fs-title);line-height:1.08;letter-spacing:-.045em;max-width:22em}
+.st-facts{margin:auto 0 0;padding-top:var(--s2)}
+.st-facts div{display:grid;grid-template-columns:9em 1fr;gap:var(--gutter);padding:.65rem 0;border-top:1px solid var(--ink);font-size:var(--small);line-height:1.35;letter-spacing:-.02em}
+.st-facts dt{color:rgba(11,11,11,.55)}
+.st-facts dd{margin:0}
+@media (max-width:760px){
+  .wd-sec .st-no{font-size:18vw}
+  .wd-sec .st-txt{font-size:var(--fs-title);margin-top:var(--s1)}
+  .st-facts{padding-top:var(--s1)}
+  .st-facts div{grid-template-columns:7.5em 1fr;padding:.45rem 0}
+}
+@media (min-width:761px){.wd-sec .st-copy{padding-bottom:calc(var(--frame) + 4.6rem)}}   /* the facts end above the notch */
