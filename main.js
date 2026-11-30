@@ -861,7 +861,7 @@
     const idx = Math.min(txts.length - 1, k + (q >= 0.45 ? 1 : 0)), op = q < 0.45 ? 1 - sm(q / 0.4) : sm((q - 0.45) / 0.4);
     txts.forEach((t, i) => { t.style.opacity = i === idx ? op.toFixed(3) : '0'; });
     if (idx !== cur) { txts.forEach((t, i) => { t.classList.remove('out-up', 'out-down'); t.classList.toggle('in', i === idx); }); cur = idx;
-      navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
+      navs.forEach((l, i) => l.classList.toggle('on', i === idx)); }
   };
   // a gentle lock (Joe, 2 Dec): when the scroll comes to rest near a study's picture, glide it into place full screen
   let idleT = 0, snapping = false;

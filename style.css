@@ -1216,3 +1216,9 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4-head,.cs4-body{grid-template-columns:2fr 1fr}
   .cs4-lead .fwp-in{width:150%}
 }
+/* 2 Dec: the number on the left of the cream column, View all on the right, both the size of the Featured Work title */
+@media (min-width:761px){
+  .cs4-head2 .cs4-more,.cs4-head2 .cs4-more.shown{justify-self:end;padding-left:0;padding-right:1.4rem;font-size:1.4rem}
+  .cs4-no,.cs4-panel.shown .cs4-no{left:1.4rem;right:auto;font-size:1.4rem;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);line-height:1.2}
+  .cs4-panel > .cs4-nav{left:1.4rem}
+}
