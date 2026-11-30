@@ -784,7 +784,7 @@
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
+    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), fwNo = document.querySelector('.fw7-no'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
   const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
@@ -835,7 +835,10 @@
     const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
     panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
-    film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
+    film.style.clipPath = PH.matches ? '' : `inset(12px ${(12 + e * W / 3).toFixed(1)}px 12px 12px round 22px)`;   // framed, and the frame crops in from the right
+    { const R = document.documentElement, done = lead.getBoundingClientRect().top < H * 0.5;
+      R.classList.toggle('fw7-done', done); R.classList.toggle('cs4-lit2', e > 0.98);
+      if (done && fwNo) fwNo.textContent = String(cur + 1).padStart(2, '0'); }   // the held number follows the case study
     panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
     panel.classList.toggle('lit', e > 0.45); document.documentElement.classList.toggle('cs4-lit', W * (1 - e / 3) < more.getBoundingClientRect().left + 4);   // View more turns dark once the cream is behind it   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
@@ -888,3 +891,19 @@
   pin(); setTimeout(hook, 0); setTimeout(hook, 1500);
 })();
 
+
+// Home Featured Work (3 Dec, Joe): framed full-screen pictures scroll up under the held white type; the number and the list follow the picture at the middle
+(() => {
+  const pics = [...document.querySelectorAll('.fw7-pic')], no = document.querySelector('.fw7-no'), navs = [...document.querySelectorAll('.fw7-nav a')];
+  if (!pics.length) return;
+  let cur = -1, raf = 0;
+  const light = p => { if (p === cur) return; cur = p; navs.forEach((a, i) => a.classList.toggle('on', i === p)); };
+  const tick = () => { raf = 0; if (document.documentElement.classList.contains('fw7-done')) return;
+    const H = innerHeight; let p = 0; pics.forEach(el => { if (el.getBoundingClientRect().top <= H / 2) p = +el.dataset.p || 0; });
+    light(p); no.textContent = String(p + 1).padStart(2, '0'); };
+  pics.forEach(el => el.addEventListener('pointerenter', () => light(+el.dataset.p || 0)));
+  const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', ask, { passive: true });
+  const sc = document.getElementById('s-cases'); sc && sc.addEventListener('scroll', ask, { passive: true });
+  tick();
+})();
