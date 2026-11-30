@@ -1266,3 +1266,23 @@ html.info-dark .sec-title::before,html.info-dark .sec-title::after{background:va
 /* type that was set dark on purpose turns light here; the AI mark keeps its own colour */
 html.info-dark main *:not(.ai):not(.ai *){color:inherit!important}
 html.info-dark main .lab,html.info-dark main .st-dl,html.info-dark main .credit,html.info-dark main .st li,html.info-dark main .clp-meta{color:rgba(241,238,231,.62)!important}
+
+/* 30 Nov (Joe's mock): the Work page. Black, an open space at the top, then a three-column grid of rounded project cards with small gaps;
+   each card has its number top left and its name (↘ when it opens) top right, white */
+html.wg-page,html.wg-page body,.wg{background:var(--ink);color:#fff}
+.wg{padding:42vh 14px 14px;padding:42svh 14px 14px}
+.wg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wg-card{position:relative;display:block;aspect-ratio:1.16;border-radius:18px;overflow:hidden;background:#1b1b1b;color:#fff}
+.wg-media,.wg-media > *{position:absolute;inset:0;width:100%;height:100%}
+.wg-media img,.wg-media video{object-fit:cover;display:block;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+a.wg-card:hover .wg-media img,a.wg-card:hover .wg-media video{transform:scale(1.035)}
+.wg-no,.wg-name{position:absolute;top:1.1rem;z-index:2;font-size:var(--ui,1.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.2;text-shadow:0 0 18px rgba(0,0,0,.25)}
+.wg-no{left:1.3rem}
+.wg-name{right:1.3rem;text-align:right}
+.wg-soon{display:block;font-size:.8em;opacity:.7}
+@media (max-width:760px){
+  .wg{padding:30svh 10px 10px}
+  .wg-grid{grid-template-columns:1fr;gap:10px}
+  .wg-no,.wg-name{font-size:4.4vw}
+}
