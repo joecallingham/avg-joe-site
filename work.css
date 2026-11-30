@@ -1291,3 +1291,28 @@ a.wg-card:hover .wg-media img,a.wg-card:hover .wg-media video{transform:scale(1.
 .wg-lab{position:sticky;top:calc(50vh - 1.6rem);top:calc(50svh - 1.6rem);z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 1.3rem}
 .wg-lab .wg-no,.wg-lab .wg-name{position:static}
 @media (min-width:761px){ .wg-grid > .wg-card:nth-child(5n+4){grid-column:span 2;aspect-ratio:auto} }
+
+/* 30 Nov (Joe: "just look like malvah.co/projects"): black, a count above the second column, two columns of square pictures with hairline gaps;
+   hover shows a small inset in the middle and the name and code as tags in the bottom corners */
+html.mv-page,html.mv-page body,.mv{background:#000;color:#fff}
+.mv{padding:24vh 20px 20px;padding:24svh 20px 20px}
+.mv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mv-count{margin:0 0 .6rem calc(50% + 2.5px);font-size:2.1rem;font-weight:500;letter-spacing:-.03em;line-height:1}
+.mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.mv-card{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#111;color:#0b0b0b}
+.mv-media,.mv-media > *{position:absolute;inset:0;width:100%;height:100%}
+.mv-media img,.mv-media video{object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .6s ease}
+.mv-inset{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.9);overflow:hidden;opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);z-index:2}
+.mv-inset > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-tag{position:absolute;bottom:.9rem;z-index:3;padding:.18rem .35rem;background:rgba(241,238,231,.92);font-size:.78rem;font-weight:500;letter-spacing:-.01em;line-height:1.2;opacity:0;transition:opacity .35s ease}
+.mv-name{left:.9rem}
+.mv-code{right:.9rem}
+.mv-card:hover .mv-tag,.mv-card:focus-visible .mv-tag{opacity:1}
+.mv-card:hover .mv-inset{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mv-card:hover .mv-media img,.mv-card:hover .mv-media video{transform:scale(1.04);filter:brightness(.8)}
+@media (hover:none){ .mv-tag{opacity:1} }
+@media (max-width:760px){
+  .mv{padding:18svh 10px 10px}
+  .mv-count{margin-left:0;font-size:1.6rem}
+  .mv-grid{grid-template-columns:1fr}
+}
