@@ -35,3 +35,4 @@ html.navtop main:has(> .sec-title:first-child) > .sec-title:first-child{top:0}
 html.navtop #nav .notch{width:64vw;height:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:7vw;padding-right:7vw}
 html.navtop #nav .notch > .nb[data-k="home"],html.navtop #nav .nb-soc{display:none}
 html.navtop #nav .nb{font-size:1.4rem;letter-spacing:-.03em;line-height:1.2}
+html.navtop #nav .nb{font-size:var(--fs-sm)}   /* the same size as Home's "a studio putting the extra into ordinary" */
