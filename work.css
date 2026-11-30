@@ -1152,3 +1152,14 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .wd-sec .st:first-child .st-pat{position:sticky;top:var(--st-js,var(--st-top));height:calc(100svh - var(--st-js,var(--st-top)));aspect-ratio:auto;border-top:0}
   .wd-sec .st:first-child .st-copy{position:sticky;top:var(--st-js,var(--st-top));z-index:1;background:var(--cream);border-top:1px solid var(--ink)}
 }
+/* How we work (30 Nov): headline reads "01 Listen": number in Nuckle, name in Riccione, one size; the facts are plain ruled lines, no grey labels */
+.wd-sec .st-no,.wd-sec .st-word{display:inline;margin:0;font-size:7.6rem;line-height:.9;letter-spacing:-.06em;color:var(--ink);font-weight:500}
+.wd-sec .st-word{font-family:"Riccione",serif;font-weight:300;letter-spacing:-.035em;margin-left:.18em}
+.wd-sec .st-txt{margin-top:var(--s3)}
+.st-facts div{grid-template-columns:1fr}
+@media (max-width:760px){
+  .wd-sec .st-no,.wd-sec .st-word{font-size:13.5vw}
+  .wd-sec .st-txt{margin-top:var(--s2)}
+  .st-facts div{grid-template-columns:1fr}
+}
+.wd-sec .st-head{margin:0;font-weight:500;line-height:.9}
