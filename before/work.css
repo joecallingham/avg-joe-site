@@ -1,0 +1,1123 @@
+/* Avg Joe — Work page and case studies. Loaded after style.css and built on the same grid (--cols, --margin, --gutter, --s1…--s4),
+   the same section titles on full-bleed lines, lozenges, credits and the notch. */
+
+/* ---------- page chrome: these pages scroll normally ---------- */
+html.page{overscroll-behavior:auto;--edge:calc(var(--s2) * .5)}
+.page body{min-height:100vh;padding-bottom:calc(var(--frame) + 7rem)}
+.page .logo{opacity:1;top:auto;bottom:calc(var(--frame) + .5rem);will-change:auto}
+.page #logo-avg{left:var(--margin)}
+.page #logo-joe{left:auto;right:var(--margin)}
+.page .nb.here{color:var(--cream)}   /* the page you are on, lit on the ink notch */
+.page main{display:block}
+.page ::selection{background:var(--ink);color:var(--cream)}
+
+/* ---------- shared pieces ---------- */
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.sec-title .hint{font-size:var(--small);color:rgba(11,11,11,.55);letter-spacing:-.02em;white-space:nowrap}
+.sec-title a:hover{text-decoration:underline;text-underline-offset:.2em}
+.cs-sec{padding-bottom:var(--s4)}
+.cs-sec>.grid{padding-top:var(--gutter);align-items:start}
+.panel{position:relative;overflow:hidden;background:var(--panel,#fff)}
+.cap{font-size:var(--small);letter-spacing:-.02em;line-height:1.3;color:rgba(11,11,11,.62);max-width:22rem}
+.lab{font-size:var(--small);letter-spacing:-.02em;line-height:1.3}
+.page .credit{z-index:2}
+.shot img,.panel>img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Work index: every project as a card on the grid (same card as Featured Work) ---------- */
+.wk-head{padding:var(--s3) var(--margin) var(--s3)}
+.wk-head h1{font-weight:500;font-size:6.4rem;line-height:.98;letter-spacing:-.06em;max-width:70rem}
+.wk-grid{row-gap:var(--frame)}
+.wk-grid .fw-card{grid-column:span 4}
+.wk-grid .fw-card.wide{grid-column:span 8}
+.wk-grid .fw-card.wide .fw-img{aspect-ratio:auto;flex:1;min-height:0}
+.wk-grid .fw-card .fw-img{position:relative}
+.fw-card.soon .fw-link{opacity:.55;pointer-events:none}
+.wk-grid .fw-card:nth-of-type(n) .rv{transition-delay:0s}
+
+/* ---------- case study hero: the home page's case layout (statement left, image right) ---------- */
+.cs-hero{padding-top:var(--s2);padding-bottom:calc(var(--frame) + 3.75rem + 64px);align-items:stretch;height:var(--hero-h,calc(100svh - 3.6rem));min-height:32rem}   /* fills the first screen exactly (page.js sets --hero-h); the bottom padding keeps Avg, Joe, the notch and the swatches clear */
+.cs-hero .txt{grid-column:1/span 6;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}
+.cs-hero h1{font-weight:500;font-size:4.6rem;line-height:1.02;letter-spacing:-.055em;margin-top:-.1em}
+.cs-hero figure{grid-column:7/span 6;position:relative;--edge:calc(var(--s2) * .5)}
+.cs-hero figure .pills{position:absolute;left:var(--edge);top:var(--edge);right:var(--edge);z-index:1}
+.cs-hero figure .shot{height:100%}
+.cs-hero figure{min-height:0}
+.cs-hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);font-size:var(--small);letter-spacing:-.02em;line-height:1.35}
+.facts dt{color:rgba(11,11,11,.55)}
+/* the brief: a label on the margin, the copy on the right half */
+.cs-brief .lab{grid-column:1/span 3}
+.cs-brief .copy{grid-column:7/span 6;font-size:2.1rem;line-height:1.12;letter-spacing:-.045em}
+.cs-brief .copy p + p{margin-top:.7em}
+.cs-brief .ticks{grid-column:7/span 6;display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+
+/* ---------- controls: one look for every interactive part (36px tall, as the notch buttons) ---------- */
+.ctl{display:flex;flex-direction:column;gap:var(--s2)}
+.ctl h4{font-weight:500;font-size:var(--small);letter-spacing:-.02em;color:rgba(11,11,11,.55);margin-bottom:.55rem}
+.sws{display:flex;flex-wrap:wrap;gap:.5rem}
+.sw{appearance:none;border:0;cursor:pointer;width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(11,11,11,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(11,11,11,.18),0 0 0 2px var(--cream),0 0 0 3.5px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{appearance:none;border:0;cursor:pointer;font:inherit;font-size:var(--small);letter-spacing:-.01em;line-height:1.2;height:36px;padding:0 1.15em;border-radius:99rem;background:#fff;color:var(--ink);transition:background .25s,color .25s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.slider{display:grid;grid-template-columns:5.5rem 1fr 3.2rem;align-items:center;gap:var(--s1);font-size:var(--small);letter-spacing:-.02em;height:36px}
+.slider output{text-align:right;font-variant-numeric:tabular-nums;color:rgba(11,11,11,.55)}
+.slider input{appearance:none;-webkit-appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;--p:50%}
+.slider input::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,var(--ink) var(--p),rgba(11,11,11,.25) var(--p))}
+.slider input::-moz-range-track{height:1px;background:rgba(11,11,11,.25)}
+.slider input::-moz-range-progress{height:1px;background:var(--ink)}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-7.5px;transition:transform .2s}
+.slider input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.slider input:active::-webkit-slider-thumb{transform:scale(1.35)}
+.sw:focus-visible,.chip:focus-visible,.slider input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- part: palette stage (pick the background and the logo colour) ---------- */
+.pal-stage{grid-column:1/span 8;aspect-ratio:16/10;display:grid;place-items:center;background:var(--bg);transition:background .5s cubic-bezier(.2,.7,.2,1)}
+.pal-logo{width:min(62%,calc(34% * var(--logo-ar)));aspect-ratio:var(--logo-ar);background:var(--fg);transition:background .5s cubic-bezier(.2,.7,.2,1);
+  -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.pal-ctl{grid-column:9/span 4;align-self:stretch;justify-content:space-between}
+.pal-hex{position:absolute;left:var(--s2);bottom:var(--s2);font-size:var(--small);letter-spacing:-.01em;color:var(--fg);transition:color .5s;font-variant-numeric:tabular-nums}
+
+/* ---------- part: type tester ---------- */
+.tt{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--gutter)}
+.tt-stage{grid-column:1/span 8;min-height:26rem;display:flex;align-items:center;padding:var(--s2);background:var(--tt-bg,#131f37);color:var(--tt-fg,#fffaf4);overflow:hidden}
+.tt-text{width:100%;outline:none;font-family:var(--tt-font);line-height:.95;letter-spacing:0;word-break:break-word;caret-color:currentColor;cursor:text}
+.tt-text:empty::before{content:attr(data-ph);opacity:.35}
+.tt-ctl{grid-column:9/span 4;justify-content:space-between}
+.tt-ctl .ctl{gap:.2rem}
+
+/* ---------- part: 3D model ---------- */
+.model{grid-column:1/span 6;aspect-ratio:1/1.1;background:var(--bg,#131f37);transition:background .5s cubic-bezier(.2,.7,.2,1);cursor:grab}
+.model:active{cursor:grabbing}
+.model model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;opacity:0;transition:opacity .8s}
+.model.loaded model-viewer{opacity:1}
+.model .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.model.loaded .poster{opacity:0;pointer-events:none}
+.model .tip{position:absolute;left:var(--s2);bottom:var(--s2);font-size:var(--small);letter-spacing:-.01em;color:#fffaf4;mix-blend-mode:difference;pointer-events:none;z-index:2}
+.model-side{grid-column:7/span 6;display:flex;flex-direction:column;gap:var(--gutter);align-self:stretch}
+.model-side .shot{flex:1;min-height:0}
+.model-ctl{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2)}
+
+/* ---------- part: a strip you drag ---------- */
+.strip{display:flex;gap:var(--frame);overflow-x:auto;overflow-y:hidden;padding:var(--gutter) var(--frame) 0;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{cursor:grabbing}
+.strip img{flex:none;height:26rem;width:auto;max-width:none;pointer-events:none;background:#fff}
+
+/* ---------- part: cross-fading images ---------- */
+.fader{position:relative;cursor:pointer;aspect-ratio:16/9;overflow:hidden;background:#131f37}
+.fader img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1)}
+.fader img.on{opacity:1}
+.fader-count{position:absolute;left:calc(var(--s2) * .5);bottom:calc(var(--s2) * .5);z-index:2;font-size:calc(var(--small) * .8);line-height:1;padding:.42em .8em .46em;border-radius:99px;background:rgba(255,255,255,.82);pointer-events:none;font-variant-numeric:tabular-nums}
+.routes .fader-wrap{grid-column:1/span 8;position:relative}
+.routes .shot{grid-column:9/span 4;align-self:stretch}
+
+/* ---------- next project ---------- */
+.cs-next{border-top:1px solid var(--ink);padding:var(--s3) var(--margin) 0;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2)}
+.cs-next a.big{font-size:4.6rem;line-height:1;letter-spacing:-.055em}
+.cs-next .lab{display:block;color:rgba(11,11,11,.55);margin-bottom:var(--s1)}
+
+/* ---------- case study themes: picked in the notch, set on <html> as --page / --text / --panel / --panel-ink ---------- */
+html.cs-page{--page:var(--cream);--text:var(--ink)}
+.cs-page .sec-title,.cs-page .cs-next{border-color:var(--text);transition:border-color .6s}
+.cs-page .cap,.cs-page .facts dt,.cs-page .sec-title .hint,.cs-page .cs-next .lab,.cs-page .slider output{color:color-mix(in srgb,var(--text) 62%,transparent)}
+.cs-page .fader-count{color:#0b0b0b}
+.cs-page .pal-stage,.cs-page .tt-stage,.cs-page .model{--bg:var(--panel);--fg:var(--panel-ink);--tt-bg:var(--panel);--tt-fg:var(--panel-ink);transition:background .6s cubic-bezier(.2,.7,.2,1),color .6s}
+.cs-page .chip{background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+.cs-page .chip[aria-pressed="true"]{background:var(--text);color:var(--page)}
+.cs-page .slider input{--ink:var(--text)}
+.cs-page .slider input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--text) var(--p),color-mix(in srgb,var(--text) 25%,transparent) var(--p))}
+.cs-page .slider input::-webkit-slider-thumb{background:var(--text)}
+.cs-page .slider input::-moz-range-thumb{background:var(--text)}
+.cs-page .slider input::-moz-range-progress{background:var(--text)}
+.cs-page ::selection{background:var(--text);color:var(--page)}
+.pal-ctl{justify-content:flex-start}
+
+/* the colour picker: each swatch in its own cream bubble on a stem, melting into the notch (shape drawn in page.js) */
+.themes{--ring:7px;--drop:1.15;position:absolute;left:50%;bottom:calc(100% + 1.15rem);display:flex;gap:17px;transform:translateX(-50%);z-index:1}
+.themes .goo{position:absolute;overflow:visible;pointer-events:none;z-index:-1}
+.themes .goo g{fill:var(--cream)}
+.themes .sw{position:relative;width:34px;height:34px;min-width:34px;box-shadow:inset 0 0 0 1px rgba(11,11,11,.12);outline:0 solid transparent;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.themes .sw:hover{transform:scale(1.06)}
+.themes .sw[aria-pressed="true"]{box-shadow:none;outline:1.5px solid var(--cream);outline-offset:-5px}
+.themes .sw[style*="#fffaf4"][aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(11,11,11,.12);outline-color:#131f37}
+@media (prefers-reduced-motion:reduce){.themes .sw{transition:none}}
+
+/* ---------- Work index, after Mother: small cards beside one big image, a name and one line under each ---------- */
+.wk-bar{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--small);letter-spacing:-.02em;color:rgba(11,11,11,.55)}
+.wk-bar button{appearance:none;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:0;border-bottom:1px solid rgba(11,11,11,.35);line-height:1.2}
+.wk-bar button:hover{border-color:var(--ink)}
+.wk-list{row-gap:var(--s3);padding-top:var(--gutter);align-items:start}
+.wk{grid-column:span 3;display:block}
+.wk.wk-big{grid-column:span 6}
+.wk[hidden]{display:none}
+.wk a,.wk>div{display:block}
+.wk-img{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:#e4e0d6}
+.wk.wk-big .wk-img{aspect-ratio:5/4}
+.wk-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .9s cubic-bezier(.2,.7,.2,1)}
+.wk a:hover .wk-img img.in{transform:scale(1.03)}
+.wk-name{margin-top:var(--s1);font-size:var(--small);letter-spacing:-.01em;line-height:1.35}
+.wk-line{font-size:var(--small);letter-spacing:-.02em;line-height:1.35;color:rgba(11,11,11,.55)}
+.wk.soon .wk-line::after{content:" · on its way"}
+.wk-count{font-variant-numeric:tabular-nums}
+
+/* the categories menu: slides out from the right, big type, the count beside each */
+.cats{position:fixed;top:0;right:0;bottom:0;width:min(58vw,64rem);z-index:70;background:var(--ink);color:var(--cream);
+  padding:var(--s2) var(--s3) var(--s3);overflow-y:auto;transform:translateX(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.cats.open{transform:none;visibility:visible}
+.cats-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s3);font-size:var(--small);letter-spacing:-.02em}
+.cats-top button{appearance:none;border:0;background:var(--cream);color:var(--ink);font:inherit;height:36px;padding:0 1.15em;border-radius:99rem;cursor:pointer}
+.cats ul{display:flex;flex-direction:column;align-items:flex-start}
+.cats li button{appearance:none;border:0;background:none;color:rgba(241,238,231,.4);font:inherit;font-size:3.6rem;line-height:1.08;letter-spacing:-.05em;cursor:pointer;text-align:left;padding:0;transition:color .25s}
+.cats li button:hover,.cats li button[aria-pressed="true"]{color:var(--cream)}
+.cats li button sup{font-size:.32em;letter-spacing:0;vertical-align:.95em;margin-left:.25em;font-variant-numeric:tabular-nums}
+.cats-veil{position:fixed;inset:0;z-index:69;background:rgba(11,11,11,.35);opacity:0;pointer-events:none;transition:opacity .5s}
+.cats-veil.open{opacity:1;pointer-events:auto}
+
+/* ---------- phones: one column, same order ---------- */
+@media (max-width:760px){
+  .page .logo{bottom:auto;top:calc(var(--frame) + .5rem)}
+  .page body{padding-top:3.4rem;padding-bottom:calc(var(--frame) + 9rem)}
+  .wk-head h1{font-size:3.9rem}
+  .wk-grid .fw-card,.wk-grid .fw-card.wide{grid-column:1/-1}
+  .wk-grid .fw-card.wide .fw-img{aspect-ratio:3/2;flex:none}
+  .cs-hero{height:auto;min-height:0;row-gap:2.2rem}
+  .cs-hero figure .shot{height:auto}
+  .cs-hero figure img{position:static;height:auto}
+  .cs-hero .txt,.cs-hero figure{grid-column:1/-1}
+  .cs-hero h1{font-size:3.4rem}
+  .cs-hero figure img{max-height:none;aspect-ratio:4/5}
+  .cs-brief .lab,.cs-brief .copy,.cs-brief .ticks{grid-column:1/-1}
+  .cs-brief .copy{font-size:1.9rem}
+  .pal-stage,.pal-ctl,.tt-stage,.tt-ctl,.model,.model-side,.routes .fader-wrap,.routes .shot{grid-column:1/-1}
+  .tt{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pal-stage{aspect-ratio:1/1}
+  .pal-ctl,.tt-ctl{gap:2rem}
+  .tt-stage{min-height:17rem}
+  .slider{grid-template-columns:5rem 1fr 3.4rem}
+  .strip img{height:15rem}
+  .cs-next{flex-direction:column;align-items:flex-start}
+  .cs-next a.big{font-size:3.2rem}
+  .cs-sec{padding-bottom:6rem}
+  .sec-title .hint{display:none}
+  .wk{grid-column:span 2}
+  .wk.wk-big{grid-column:1/-1}
+  .wk-list{row-gap:2.2rem}
+  .cats{width:100vw;padding:1.6rem 1.6rem 6rem}
+  .cats li button{font-size:3.1rem}
+}
+@media (prefers-reduced-motion:reduce){.fader img,.pal-stage,.pal-logo,.model{transition:none}}
+.cats button:focus-visible{outline:1px solid var(--cream);outline-offset:4px}
+.page .notch .nb{z-index:2}
+
+/* ---------- Information page ---------- */
+.info-hero{padding-top:var(--s2);padding-bottom:var(--s3)}
+.info-hero h1{grid-column:1/span 11;font-weight:500;font-size:4.6rem;line-height:1.04;letter-spacing:-.055em}
+.info-hero .craft{display:inline-block;cursor:default}
+.info-film{padding:0 var(--frame) var(--s4)}
+.info-film .shot{display:block;width:100%;height:min(calc((100vw - 2 * var(--frame)) * .5625),calc(100vh - 4rem));overflow:hidden;background:#d9d4c8}
+.info-film video{width:100%;height:100%;object-fit:cover;display:block}
+/* craft vs AI: two columns of plain lists, then the line that sums it up */
+.split .col{grid-column:span 6}
+.split h3{font-weight:500;font-size:2.1rem;letter-spacing:-.045em;line-height:1.1;padding-bottom:var(--s1);border-bottom:1px solid currentColor;margin-bottom:var(--s1)}
+.split .def{font-size:1.45rem;line-height:1.35;letter-spacing:-.03em;opacity:.6;margin-bottom:var(--s1)}
+.split .txt{font-size:1.45rem;line-height:1.4;letter-spacing:-.03em;max-width:34em}
+.split .col li{font-size:1.45rem;line-height:1.35;letter-spacing:-.03em;padding:.35rem 0;border-bottom:1px solid rgba(11,11,11,.14)}
+.split .pull{grid-column:1/span 9;margin-top:var(--s3);font-size:3.2rem;line-height:1.06;letter-spacing:-.05em}
+.split .ticks{grid-column:1/-1;margin-top:var(--s2)}
+/* services and values: a name on the left half, one line on the right, hairlines between */
+.svc li,.vals li{align-items:baseline;padding-top:var(--s1);padding-bottom:var(--s1);border-bottom:1px solid rgba(11,11,11,.18)}
+.svc .n,.vals .n{grid-column:1/span 6;font-size:2.6rem;line-height:1.08;letter-spacing:-.05em}
+.svc .d,.vals .d{grid-column:7/span 5;font-size:1.2rem;line-height:1.35;letter-spacing:-.025em;color:rgba(11,11,11,.7)}
+.vals .n{font-size:3.4rem}
+/* how we work: four steps across */
+.steps{list-style:none;padding-top:var(--gutter)}
+.steps li{grid-column:span 3;border-top:1px solid var(--ink);padding-top:var(--s1)}
+.steps .no{font-size:var(--small);color:rgba(11,11,11,.55);font-variant-numeric:tabular-nums}
+.steps h3{font-weight:500;font-size:2.1rem;letter-spacing:-.045em;line-height:1.1;margin:var(--s3) 0 var(--s1)}
+.steps p{font-size:1.2rem;line-height:1.35;letter-spacing:-.025em;color:rgba(11,11,11,.7);max-width:20rem}
+.clients{padding-top:var(--gutter);row-gap:.2rem}
+.clients li{grid-column:span 3;font-size:1.45rem;line-height:1.4;letter-spacing:-.03em}
+.hello .big-line{grid-column:1/span 8;font-size:4.6rem;line-height:1.02;letter-spacing:-.055em;padding-top:var(--s1)}
+.hello-side{grid-column:9/span 4;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:var(--s2);padding-top:var(--s1)}
+.pill-btn{display:inline-block;height:36px;line-height:36px;padding:0 1.25em;border-radius:99rem;background:var(--ink);color:var(--cream);font-size:var(--small);letter-spacing:-.01em;white-space:nowrap}
+.clock{font-size:var(--small);letter-spacing:-.02em;color:rgba(11,11,11,.6)}
+.clock time{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .info-hero h1{grid-column:1/-1;font-size:3.3rem}
+  .info-film .shot{height:auto;aspect-ratio:4/5}
+  .split .col,.split .pull{grid-column:1/-1}
+  .split .col + .col{margin-top:2.2rem}
+  .split .pull{font-size:2.6rem}
+  .svc .n,.vals .n,.svc .d,.vals .d{grid-column:1/-1}
+  .svc .n{font-size:2.4rem}.vals .n{font-size:2.8rem}
+  .svc .d,.vals .d{font-size:1.4rem;margin-top:.3rem}
+  .steps li{grid-column:span 2;margin-bottom:2rem}
+  .steps h3{margin-top:1.6rem}
+  .steps p{font-size:1.35rem}
+  .clients li{grid-column:span 2;font-size:1.5rem}
+  .hello .big-line,.hello-side{grid-column:1/-1}
+  .hello .big-line{font-size:3.3rem}
+}
+
+/* ---------- Information: Craft & AI, each a full screen: copy one side, a picture through blue holes the other ---------- */
+.ca-split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
+.ca-text{padding:2.4rem var(--margin) 4rem}
+.ca-lab{font-size:var(--small);letter-spacing:-.02em;line-height:1.3;margin-bottom:2.4rem}
+.ca-copy{font-weight:500;font-size:clamp(2.4rem,4.75vw,6.6rem);line-height:1.04;letter-spacing:-.055em}
+.ca-craft,.ca-never{display:inline-block}
+.ca-pic{position:relative;overflow:hidden;background:#97d6ef}
+.ca-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ca-pic svg{position:absolute;inset:0;width:100%;height:100%}
+/* the holes open one after another when the screen comes into view */
+.ca-pic .h{transform-box:fill-box;transform-origin:center;scale:0;transition:scale 1.1s cubic-bezier(.34,1.3,.64,1)}
+.ca-split.in .ca-pic .h{scale:1}
+.ca-split.in .ca-pic .h:nth-child(2){transition-delay:.1s}
+.ca-split.in .ca-pic .h:nth-child(3){transition-delay:.2s}
+.ca-split.in .ca-pic .h:nth-child(4){transition-delay:.3s}
+.ca-split.in .ca-pic .h:nth-child(5){transition-delay:.4s}
+/* line-by-line rise, as the home page sentence does */
+[data-lines] .lw{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .55s cubic-bezier(.33,1,.68,1),transform .55s cubic-bezier(.33,1,.68,1)}
+[data-lines].in .lw{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-lines] .lw{opacity:1;transform:none;transition:none}.ca-pic .h{scale:1;transition:none}}
+.ca-say{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:var(--s4) 8vw}
+.ca-state{text-align:center;font-weight:500;font-size:clamp(2.6rem,6.4vw,8.2rem);line-height:1.08;letter-spacing:-.055em}
+.ca-cow{display:inline-block;height:.86em;width:auto;vertical-align:-.06em;margin:0 .06em}
+.ca-blob{display:inline-block;width:2.1em;height:.92em;vertical-align:-.08em;border-radius:70% 0 70% 0/100% 0 100% 0;
+  background:radial-gradient(circle at 42% 18%,#ff4400 0,#f4683a 30%,#8a7c9c 62%,#2f80b8 100%)}
+@media (max-width:760px){
+  .ca-split{grid-template-columns:1fr;min-height:0}
+  .ca-text{padding:3.8rem var(--margin) 2.4rem}
+  .ca-flip .ca-text{order:-1}
+  .ca-pic{height:112vw}
+  .ca-copy{font-size:3rem}
+  .ca-lab{margin-bottom:1.4rem}
+  .ca-say{min-height:80svh;padding:var(--s4) 1.2rem}
+  .ca-state{font-size:3.6rem}
+}
+
+/* ---------- Information: What We Do, pinned names and pictures (after santalarch.com) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wd{position:relative;--wl:50%;--ww:25%;--split:50%;--wd-bot:calc(var(--frame) + 3.2rem)}
+.wd-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.wd-win{will-change:transform;position:absolute;top:0;bottom:0;left:var(--wl);width:var(--ww);border-left:1px solid rgba(11,11,11,.14);border-right:1px solid rgba(11,11,11,.14)}
+.wd-rule{position:absolute;left:0;right:0;top:var(--split);height:1px;background:rgba(11,11,11,.14);transform-origin:right}
+.wd-row{position:absolute;left:0;right:0;top:calc(var(--split) - 1.25em);height:1.25em;font-weight:500;font-size:4.2rem;line-height:1.25;letter-spacing:-.05em;overflow:hidden}
+.wd-track{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.wd-track span{position:absolute;top:0;text-align:center;white-space:nowrap}
+.wd-faint{color:rgba(11,11,11,.22);filter:blur(4px)}   /* the names outside the window are soft as well as faint */
+.wd-sharp{color:var(--ink);clip-path:inset(0 calc(100% - var(--wl) - var(--ww)) 0 var(--wl))}
+.wd-pics{position:absolute;left:var(--wl);width:var(--ww);top:var(--split);bottom:var(--wd-bot);overflow:hidden}
+.wd-pic{position:absolute;inset:0;will-change:clip-path}
+.wd-pic img{width:100%;height:100%;object-fit:cover}
+.wd-pic .credit{position:absolute;right:var(--edge,.75rem);bottom:var(--edge,.75rem)}
+.wd-desc{position:absolute;left:var(--margin);top:calc(var(--split) + 1rem);width:calc(var(--wl) - 2 * var(--margin));max-width:24rem;font-size:1.45rem;line-height:1.3;letter-spacing:-.03em;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.wd-desc.out{opacity:0;transform:translateY(-.4em);transition:opacity .2s ease-in,transform .2s ease-in}
+.wd-count{position:absolute;right:var(--margin);top:calc(var(--split) + 1rem);display:flex;gap:1.2rem;font-size:var(--small);letter-spacing:-.02em}
+.wd-cnum{color:rgba(11,11,11,.55)}
+@media (max-width:760px){
+  /* phone: the window layout (light grey guide lines), with the names starting on the window's left line
+     and the description sitting between the two lines, just above the names */
+  .wd{--wl:14%;--ww:72%;--split:42%;--wd-bot:calc(var(--frame) + 4.4rem)}
+  .wd-row{font-size:2.9rem}
+  .wd-track span{text-align:left;padding-left:.9rem}
+  /* the description sits at the top of the stage, just under the held What We Do title, between the window lines */
+  .wd-desc{top:calc(3.4rem + var(--title-t) + var(--title-b) + 1.75rem + var(--in));bottom:auto;left:calc(var(--wl) + .9rem);width:calc(var(--ww) - 1.8rem);right:auto;max-width:none}
+  .wd-count{top:calc(var(--split) + .6rem);left:var(--margin);right:auto;flex-direction:column;gap:.2rem;width:calc(var(--wl) - var(--margin) - .4rem);font-size:var(--small)}
+  .wd-cname{display:none}
+  .wd-cnum{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.wd-desc{transition:none}}
+/* a line along the bottom of the section, where the pictures end */
+.wd-rule-b{top:auto;bottom:var(--wd-bot)}
+/* the What We Do title stays up while the section holds still */
+.wd-sec > .sec-title{position:sticky;top:0;z-index:3;background:var(--cream)}
+/* divider lines between the Information sections that don't bring their own title rule */
+.ca-split,.ca-say{border-top:1px solid var(--ink)}
+
+@media (max-width:760px){.wd-sec > .sec-title{top:3.4rem}}
+
+/* ---------- Information: About Us title stays up; Craft | AI hover panel follows under it ---------- */
+.ab-sec{padding-bottom:0}
+.ab-sec > .sec-title{position:sticky;top:0;z-index:3;background:var(--cream)}
+.hv{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 3.5rem);height:calc(100svh - 3.5rem);margin-top:var(--s4);border-top:1px solid var(--ink);overflow:hidden}   /* the statement below brings the line under it */
+.hv-half{position:relative;overflow:hidden;cursor:pointer;outline:none}
+.hv-half + .hv-half{border-left:1px solid var(--ink)}
+.hv-half:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
+.hv-word{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;font-size:clamp(4rem,9vw,11rem);letter-spacing:-.05em;line-height:1;
+  transition:opacity .45s var(--ease, cubic-bezier(.22,1,.36,1)),transform .6s cubic-bezier(.22,1,.36,1),filter .6s ease}
+.hv-copy{position:absolute;left:0;right:0;top:0;padding:2.4rem var(--margin);pointer-events:none}
+.hv-lab{font-size:var(--small);letter-spacing:-.02em;line-height:1.3;margin-bottom:2rem;opacity:0;transition:opacity .4s ease}
+.hv-txt{font-weight:500;font-size:clamp(2.2rem,3.8vw,5.4rem);line-height:1.04;letter-spacing:-.055em}
+.hv-txt .lw{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .3s ease,transform .3s ease}
+.hv-pat{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+.hv-pat .s{transform-box:fill-box;transform-origin:center;scale:.2;transition:scale .9s cubic-bezier(.34,1.3,.64,1)}
+.hv-half.dim .hv-pat .s{scale:1}
+.hv-half.dim .hv-pat .s:nth-child(2){transition-delay:.06s}.hv-half.dim .hv-pat .s:nth-child(3){transition-delay:.12s}.hv-half.dim .hv-pat .s:nth-child(4){transition-delay:.18s}.hv-half.dim .hv-pat .s:nth-child(5){transition-delay:.24s}
+.hv-pat .w{opacity:0;transition:opacity .3s ease}
+.hv-half.dim .hv-pat .w{opacity:1;transition:opacity .6s ease .45s}
+/* this side open: its word gives way to its copy */
+.hv-half.open .hv-word{opacity:0;transform:translateY(-.2em)}
+.hv-half.open .hv-lab{opacity:1}
+.hv-half.open .hv-txt .lw{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.33,1,.68,1),transform .55s cubic-bezier(.33,1,.68,1)}
+/* the other side: its word blurs out and the pattern comes over */
+.hv-half.dim .hv-word{filter:blur(18px);opacity:.25}
+.hv-half.dim .hv-pat{opacity:1}
+@media (max-width:760px){
+  .ab-sec > .sec-title{top:3.4rem}
+  /* the strip above a held title is filled, so nothing scrolls through behind Avg and Joe */
+  .ab-sec > .sec-title::before,.wd-sec > .sec-title::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:3.5rem;background:var(--cream)}
+  .hv{margin-top:var(--s3)}
+  .hv{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .hv-half + .hv-half{border-left:0;border-top:1px solid var(--ink)}
+  .hv-txt{font-size:2.1rem}
+  .hv-copy{padding:1.4rem var(--margin)}
+  .hv-lab{margin-bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){.hv-word,.hv-pat,.hv-txt .lw,.hv-lab{transition:none}}
+.wd-sec{padding-bottom:var(--sec)}
+/* What We Do ends at its bottom line: the strip under the line is pulled up under the next section, so there's no gap */
+.wd{margin-bottom:calc(-1 * var(--wd-bot))}
+.wd-win{bottom:var(--wd-bot)}
+.wd-rule-b{background:var(--ink)}   /* the bottom line is the divider into the next section */
+/* the AI side's pattern: the soft orange and pink gradient, drifting slowly over the blurred word */
+.hv-grad{overflow:hidden;background:none}
+.hv-grad::before{content:'';position:absolute;inset:-25%;background:
+  radial-gradient(34% 30% at 34% 36%,#ff5200 0,rgba(255,82,0,.85) 38%,rgba(255,82,0,0) 100%),
+  radial-gradient(30% 22% at 48% 22%,rgba(255,110,50,.7) 0,rgba(255,110,50,0) 100%),
+  radial-gradient(18% 26% at 70% 46%,rgba(250,140,165,.85) 0,rgba(250,140,165,0) 100%),
+  radial-gradient(30% 26% at 62% 74%,rgba(250,190,200,.5) 0,rgba(250,190,200,0) 100%);
+  animation:hv-drift 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes hv-drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(5%,-4%,0) rotate(6deg) scale(1.06)}100%{transform:translate3d(-4%,4%,0) rotate(-4deg) scale(1.02)}}
+.hv-half[data-k=ai].dim .hv-word{opacity:.55}
+@media (prefers-reduced-motion:reduce){.hv-grad::before{animation:none}}
+/* the far side carries the open topic's pattern, with its "What we mean by…" over it in white */
+.hv-say{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#fff;font-weight:500;font-size:clamp(1.6rem,1.75vw,2.6rem);letter-spacing:-.03em;opacity:0;transform:translateY(.6em);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.hv-half.dim .hv-say{opacity:1;transform:none;transition:opacity .6s ease .35s,transform .7s cubic-bezier(.22,1,.36,1) .35s}
+.hv-half.dim .hv-word,.hv-half[data-k=ai].dim .hv-word{opacity:0;filter:blur(18px)}
+
+/* ---------- Information: how we work, four columns under What We Do ---------- */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);height:calc(50vh - 1.75rem);height:calc(50svh - 1.75rem);border-bottom:1px solid var(--ink);list-style:none;margin:0;padding:0}
+.st{position:relative;display:flex;flex-direction:column;padding:2.4rem var(--margin)}
+.st + .st{border-left:1px solid var(--ink)}
+.st-no{font-size:var(--small);letter-spacing:-.02em;color:rgba(11,11,11,.55)}
+/* the word sits left, just above its line of text, at the foot of the column */
+.st-word{margin:auto 0 .8rem;font-weight:500;font-size:clamp(2.2rem,3.2vw,4.6rem);letter-spacing:-.05em;line-height:1}
+.st-txt{font-size:var(--small);line-height:1.35;letter-spacing:-.02em;max-width:20rem;min-height:2.7em}   /* two lines kept, so the titles line up across the columns */
+@media (max-width:760px){
+  .steps4{grid-template-columns:1fr 1fr;height:auto}
+  .st{min-height:31vw;padding:1.4rem var(--margin)}
+  .st:nth-child(3){border-left:0}
+  .st:nth-child(n+3){border-top:1px solid var(--ink)}
+  .st-word{font-size:2.2rem;margin-top:1.6rem}
+}
+/* What We Stand For uses the same four ruled columns as how we work */
+
+
+/* ---------- type scale: sub-pages (same six steps, same leading per step) ---------- */
+/* display */
+.ca-state,.wk-head h1,.hv-word{font-size:var(--fs-display);line-height:1.04;letter-spacing:-.055em}
+.ca-state{font-size:var(--fs-head);max-width:14em;margin:0 auto}   /* statements with pictures in the line: heading size and a short measure, like the home sentence */
+@media (max-width:760px){.ca-state{font-size:var(--fs-display);max-width:none}}   /* phones keep the bigger size: the heading size reads too small there */
+/* headline */
+.info-hero h1,.cs-hero h1,.hello .big-line,.cs-next a.big,.cats li button,.wd-row,.hv-txt{font-size:var(--fs-head);line-height:1.04;letter-spacing:-.055em}
+.wd-row{height:1.25em;line-height:1.25}
+/* title */
+.st-word{font-size:var(--fs-title);line-height:1.06;letter-spacing:-.05em}
+/* body */
+.cs-brief .copy,.clients li{font-size:var(--fs-body);line-height:1.15;letter-spacing:-.045em}
+/* small */
+.wd-desc,.hv-say{font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.03em}
+/* label */
+.lab,.cap,.facts,.ca-lab,.hv-lab,.st-no,.st-txt,.wd-count,.foot-cols,.pill-btn,.clock,.fader-count{font-size:var(--small);line-height:1.35}
+@media (max-width:760px){
+  .wd-row{top:calc(var(--split) - 1.25em)}
+}
+
+
+/* =====================================================================
+   SPACING on the sub-pages, from the same values (see style.css)
+   ===================================================================== */
+.cs-sec>.grid{padding-top:var(--in)}
+.cs-sec:not(.wd-sec):not(.ab-sec){padding-bottom:var(--sec)}
+.cs-brief .lab{margin-bottom:var(--in)}
+@media (min-width:761px){.cs-brief .lab{margin-bottom:0}}
+.hv{margin-top:var(--sec)}
+.hv-copy,.st{padding:var(--in) var(--margin)}
+.hv-lab{margin-bottom:var(--in)}
+.clients{padding-top:var(--in)}
+.wd-desc,.wd-count{top:calc(var(--split) + var(--in))}
+.ca-say{padding-top:var(--sec);padding-bottom:var(--sec)}
+/* What We Do's lines are dividers like every other: 1px ink */
+/* (the What We Do window and split lines stay light grey: they're guides inside the section, not dividers) */
+@media (max-width:760px){
+  .st-word{margin-top:var(--sec)}
+  .wd-count{top:calc(var(--split) + .6rem)}
+}
+/* the held titles were set one by one before; the shared rule above now covers them */
+.wd-sec > .sec-title,.ab-sec > .sec-title{z-index:4}
+/* phone: What We Do's description at the top of the stage, under the held title, between the window lines */
+@media (max-width:760px){.wd .wd-desc,.wd .wd-count{top:calc(3.4rem + var(--title-t) + var(--title-b) + 1.75rem + var(--in));bottom:auto}
+  .wd .wd-count{line-height:inherit;margin:0;padding-top:.15em}}   /* the counter lines up with the top of the description */
+
+/* =====================================================================
+   WORK PAGE, in the Information page's language: edge-to-edge cells with black dividers,
+   the image full-bleed at the top of each, the text under it, and what was involved as small lozenges
+   ===================================================================== */
+.wk-list{column-gap:0;row-gap:0;padding:0;overflow:hidden;border-bottom:var(--line);align-items:stretch}
+.wk{box-shadow:1px 0 0 var(--ink),0 1px 0 var(--ink)}
+.wk a,.wk>div{display:flex;flex-direction:column;height:100%}
+.wk-img,.wk.wk-big .wk-img{aspect-ratio:auto;height:32vw;background:#e4e0d6}
+.wk-name{margin:0;padding:var(--in) var(--margin) 0;font-size:var(--fs-title);line-height:1.06;letter-spacing:-.05em}
+.wk-line{padding:.5em var(--margin) 0;font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.03em;color:rgba(11,11,11,.55)}
+.wk-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding:var(--in) var(--margin)}
+.wk-tags li{font-size:var(--small);line-height:1.2;letter-spacing:-.01em;padding:.45em .95em;border-radius:99rem;box-shadow:inset 0 0 0 1px rgba(11,11,11,.3);transition:background-color .25s,color .25s,box-shadow .25s}
+.wk-tags li.on{background:var(--ink);color:var(--cream);box-shadow:none}
+@media (max-width:760px){
+  .wk{grid-column:1/-1}
+  .wk-img,.wk.wk-big .wk-img{height:62vw}
+}
+
+/* project names wrap inside their cell (the hover rotation keeps each word together) */
+.wk-name .nbt{white-space:normal;display:inline}
+
+/* =====================================================================
+   CASE STUDY LAYOUT, in the Information page's language: every piece runs edge to edge in ruled cells,
+   media fills its cell, words sit in the cell beside it with the standard inset. (Bison is the template.)
+   ===================================================================== */
+/* hero: headline cell | photo cell, split by a line; the facts as ruled rows under the headline */
+.cs-page .cs-hero{padding:0;column-gap:0;height:var(--hero-h,calc(100svh - 3.6rem));border-bottom:var(--line)}
+.cs-page .cs-hero .txt{padding:var(--in) var(--margin) calc(var(--frame) + 4rem)}
+.cs-page .cs-hero figure{border-left:var(--line)}
+.cs-page .facts{grid-template-columns:1fr;gap:0}
+.cs-page .facts > div{display:grid;grid-template-columns:8rem 1fr;gap:var(--gutter);padding:.7em 0;border-top:var(--line)}
+/* media sections: no inset, no gaps; the controls/caption cell carries the line and the inset */
+.cs-page .cs-sec:has(.pal-stage),.cs-page .cs-sec:has(.tt),.cs-page .cs-sec:has(.model),.cs-page .cs-sec:has(.strip),.cs-page .cs-sec:has(.fader){padding-bottom:0}
+.cs-page .cs-sec > .grid:not(.cs-brief),.cs-page .tt{padding:0;column-gap:0;row-gap:0}
+.cs-page .cs-sec > .grid:not(.cs-brief){border-bottom:var(--line)}
+.cs-page .pal-ctl,.cs-page .tt-ctl,.cs-page .model-side,.cs-page .routes .cap{border-left:var(--line);padding:var(--in) var(--margin);max-width:none;align-self:stretch}
+.cs-page .model-side{padding:0;gap:0}
+.cs-page .model-side .cap{padding:var(--in) var(--margin);border-top:var(--line);max-width:none}
+.cs-page .routes .cap{grid-column:9/span 4!important}
+/* logo versions: a plain list you pick from, not lozenges */
+.cs-page .chips{flex-direction:column;gap:.2rem}
+.cs-page .chip{height:auto;padding:0;background:none;border-radius:0;font-size:var(--fs-title);line-height:1.1;letter-spacing:-.05em;color:rgba(11,11,11,.3);text-align:left}
+.cs-page .chip[aria-pressed="true"],.cs-page .chip:hover{background:none;color:var(--ink)}
+/* guidelines strip: edge to edge, pages divided by lines */
+.cs-page .strip{gap:0;padding:0;border-bottom:var(--line)}
+.cs-page .strip img{border-right:var(--line)}
+/* the counter on the routes reads as a label, not a lozenge */
+.cs-page .fader-count{background:none;color:#fff;padding:0;border-radius:0;font-size:var(--small)}
+/* what we did and the closing statement */
+.cs-page .cs-did{padding-bottom:0}
+.cs-page .cs-did .steps4{height:calc(42vh - 1.75rem)}
+.cs-page .cs-say{border-top:0}
+/* next project: one ruled row */
+.cs-page .cs-next{padding:var(--in) var(--margin) var(--sec);border-top:var(--line)}
+@media (max-width:760px){
+  .cs-page .cs-hero{height:auto}
+  .cs-page .cs-hero figure{border-left:0;border-top:var(--line)}
+  .cs-page .pal-ctl,.cs-page .tt-ctl,.cs-page .model-side,.cs-page .routes .cap{border-left:0;border-top:var(--line)}
+  .cs-page .routes .cap{grid-column:1/-1!important}
+  .cs-page .chip{font-size:var(--fs-body)}
+  .cs-page .cs-did .steps4{height:auto}
+}
+/* phones: the picked side's pattern covers its own title, then "What we mean by…" and the copy sit over the pattern in white;
+   the other side is left alone so it can still be tapped */
+.hv-mine{display:none}
+@media (max-width:760px){
+  .hv-copy{display:none}
+  .hv-half .hv-say{display:none}
+  .hv-mine{display:block;position:absolute;left:0;right:0;top:0;padding:var(--in) var(--margin);color:var(--ink);pointer-events:none}
+  .hv-mine-say{font-size:var(--small);line-height:1.35;letter-spacing:-.02em;margin:0 0 var(--in);opacity:0;transition:opacity .3s ease}
+  .hv-mine .hv-txt{font-size:var(--fs-body);line-height:1.08}
+  .hv-half.dim .hv-mine-say{opacity:1;transition:opacity .5s ease .3s}
+  .hv-half.dim .hv-mine .hv-txt .lw{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.33,1,.68,1),transform .55s cubic-bezier(.33,1,.68,1)}
+}
+
+/* phones: more leading; headlines get the most (single-line rows like .wd-row and .hv-word keep theirs) */
+@media (max-width:760px){
+  .ca-state,.wk-head h1,.info-hero h1,.cs-hero h1,.hello .big-line,.cs-next a.big,.cats li button,.hv-txt{line-height:1.2}
+  .st-word,.wk-name,.cs-page .chip{line-height:1.14}
+  .cs-brief .copy,.clients li,.hv-mine .hv-txt,.split .pull{line-height:1.25}
+  .wd-desc,.hv-say,.wk-line,.split .txt,.split .def,.split .col li{line-height:1.42}
+  .lab,.cap,.facts,.ca-lab,.hv-lab,.hv-mine-say,.st-no,.st-txt,.wd-count,.foot-cols,.clock,.wk-name,.wk-line,.steps p,.svc .d,.vals .d{line-height:1.45}
+  .wk-name{line-height:1.14}
+}
+
+/* phones, Information: About Us and the Craft/AI copy match the intro; What We Do descriptions drop to the nav size */
+@media (max-width:760px){
+  .ab-sec .cs-brief .copy,.hv-mine .hv-txt{font-weight:500;font-size:var(--fs-head);line-height:1.2;letter-spacing:-.055em}
+  .wd .wd-desc{font-size:var(--small);line-height:1.45;letter-spacing:-.02em}
+}
+/* phones: label to copy is one step (--in) everywhere, as in the Craft/AI panel; the grid's row gap no longer stacks on top */
+@media (max-width:760px){.cs-brief{row-gap:0}}
+/* desktop: more leading on the headlines too (single-line rows like .wd-row and .hv-word keep theirs) */
+@media (min-width:761px){
+  .ca-state,.wk-head h1,.info-hero h1,.cs-hero h1,.hello .big-line,.cs-next a.big,.hv-txt,.ca-copy,.split .pull{line-height:1.14}
+}
+/* desktop: About Us and the case-study briefs get a little more leading */
+@media (min-width:761px){.cs-brief .copy{line-height:1.22}}
+/* desktop: case-study hero lines use the featured work title size */
+@media (min-width:761px){.cs-hero h1{font-size:var(--fs-title);line-height:1.14;letter-spacing:-.05em}}
+/* desktop: What We Do descriptions at the nav size, in a narrow box (about 8-10 words a line) */
+@media (min-width:761px){.wd .wd-desc{font-size:var(--small);line-height:1.45;letter-spacing:-.02em;max-width:22em;text-wrap:pretty}}
+/* Information: how we work, one panel per step built like the Craft | AI panel: a flat-shape graphic on the left half, label and copy on the right */
+.wd-sec .steps4{display:block;height:auto;border-bottom:1px solid var(--ink);padding-bottom:0}
+.wd-sec .st{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 3.5rem);height:calc(100svh - 3.5rem);min-height:0;padding:0;border:0!important;overflow:hidden}
+.wd-sec .st + .st{border-top:1px solid var(--ink)!important}
+.st-pat{grid-column:1;width:100%;height:100%;display:block;border-right:1px solid var(--ink)}
+.st-pat .s{transform-box:fill-box;transform-origin:center;scale:.2;transition:scale .9s cubic-bezier(.34,1.3,.64,1)}
+.st.in .st-pat .s{scale:1}
+.st.in .st-pat .s:nth-of-type(2){transition-delay:.06s}.st.in .st-pat .s:nth-of-type(3){transition-delay:.12s}.st.in .st-pat .s:nth-of-type(4){transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){.st-pat .s{scale:1;transition:none}}
+.st-copy{grid-column:2;padding:2.4rem var(--margin)}
+.wd-sec .st-no,.wd-sec .st-word{display:inline;margin:0;font-weight:500;font-size:var(--small);line-height:1.45;letter-spacing:-.02em}
+.wd-sec .st-word{margin-left:.6em;color:var(--ink)}
+.wd-sec .st-txt{display:block;margin:var(--in) 0 0;max-width:none;min-height:0;font-weight:500;font-size:var(--fs-head);line-height:1.14;letter-spacing:-.055em;color:var(--ink)}
+/* phones: the same panels, graphic on top and label + copy under it; they stack under the held title as you scroll */
+@media (max-width:760px){
+  .wd-sec .st{--st-top:calc(3.4rem + var(--title-t) + var(--title-b) + 1.45 * var(--small) + 1px);
+    position:sticky;top:var(--st-js,var(--st-top));background:var(--cream);
+    grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;
+    height:calc(100vh - var(--st-js,var(--st-top)) - var(--frame) - 4.4rem);height:calc(100svh - var(--st-js,var(--st-top)) - var(--frame) - 4.4rem)}
+  .st-pat{grid-column:1;grid-row:1;border-right:0;border-bottom:1px solid var(--ink)}
+  .st-copy{grid-column:1;grid-row:2;padding:var(--in) var(--margin) calc(var(--in) * 1.5)}
+  .wd-sec .st-txt{font-size:var(--fs-head);line-height:1.2;letter-spacing:-.055em}
+}
+/* desktop: the step panels stack: each holds under the What We Do title while the next slides up over it */
+@media (min-width:761px){
+  .wd-sec .st{position:sticky;top:var(--st-js,3.5rem);background:var(--cream)}
+}
+/* phones: What We Do's pictures run from the left edge to the window's right line */
+@media (max-width:760px){.wd .wd-pics{left:0;width:calc(var(--wl) + var(--ww))}}
+/* desktop: What We Do's pictures fill the left half; description and counter (number only) sit in the right half */
+@media (min-width:761px){
+  .wd .wd-pics{left:0;width:var(--wl)}   /* pictures fill the left half, up to the window's left line */
+  .wd .wd-desc{left:calc(var(--wl) + var(--margin))}   /* description and counter sit in the right half */
+  .wd .wd-count{right:var(--margin)}
+  .wd .wd-cname{display:none}
+  .wd .wd-win{bottom:calc(100% - var(--split))}   /* the window's guide lines stop at the split, as in the mock */
+}
+/* desktop: the window's left line runs from the bottom line all the way up (wd.js adds it and draws it up); the window keeps only its right line */
+.wd-vline{display:none}
+@media (min-width:761px){
+  .wd-vline{display:block;position:absolute;left:var(--wl);top:0;bottom:var(--wd-bot);width:1px;margin-left:-1px;background:rgba(11,11,11,.14);pointer-events:none;z-index:1}
+  .wd .wd-win{border-left-color:transparent}
+}
+/* What We Do: each service shows a flat-shape graphic (as the step panels do) instead of a photo */
+.wd-pic svg{display:block;width:100%;height:100%}
+/* the Digital graphic on its way down into the Listen panel (wd.js) */
+.wd-fly{position:fixed;z-index:2;visibility:hidden;pointer-events:none;overflow:hidden;height:auto}
+.wd-fly svg{display:block;width:100%;height:100%}
+.wd-fly{background:transparent}
+.wd-fly .wd-fly-next{position:absolute;inset:0}
+.wd-fly-next .s{scale:1}
+.wd-pic svg,.wd-fly svg,.st-pat{overflow:hidden}
+/* What We Do: the pictures run full bleed to the bottom of the screen, with the bottom divider and the window's left line down there too */
+.wd{--wd-bot:0px}
+@media (max-width:760px){.wd{--wd-bot:0px}}
+/* phones: What We Do's image runs the full width and to the bottom of the screen, behind the vertical grid lines */
+@media (max-width:760px){
+  .wd .wd-pics{left:0;width:100%;z-index:1}
+  .wd .wd-win{z-index:2}
+}
+/* the section's lines and text sit above the travelling image while it drops */
+.wd-stick{z-index:3}
+.wd.flying .wd-rule-b{opacity:0}
+/* phones: each step panel is about two fifths graphic, three fifths text */
+@media (max-width:760px){.wd-sec .st{grid-template-rows:minmax(0,2fr) minmax(0,3fr)}}   /* the cream text block sits higher, over more of the picture */
+/* desktop: the step panels end exactly at the bottom of the screen (so the image lands on the same bottom edge it dropped from) */
+@media (min-width:761px){.wd-sec .st{height:calc(100vh - var(--st-js,3.5rem));height:calc(100svh - var(--st-js,3.5rem))}}
+/* desktop: the black line between each step's graphic and its text draws up from the bottom as the panel arrives (instead of just appearing) */
+@media (min-width:761px){
+  .wd-sec .st .st-pat{border-right:0}
+  .st-copy{position:relative}
+  .st-copy::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;margin-left:-1px;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+  .st.in .st-copy::before{transform:scaleY(1)}
+}
+@media (min-width:761px) and (prefers-reduced-motion:reduce){.st-copy::before{transform:none;transition:none}}
+.wd.gone .wd-stick{visibility:hidden}
+/* a divider above "01 Listen" the whole way in: on phones the travelling image carries it on its bottom edge; on desktop the Listen text has its own top line */
+@media (max-width:760px){.wd-fly{border-bottom:1px solid var(--ink)}}
+@media (min-width:761px){.wd-sec .st:first-child .st-copy{border-top:1px solid var(--ink)}}
+/* phones: What We Do's stage is the full (toolbars-hidden) screen height, so its picture still reaches the bottom when Chrome's bars collapse */
+@media (max-width:760px){.wd-stick{height:100vh;height:100lvh}}
+/* What We Do graphics: each service's shapes grow in when it comes up (as the step panels' do) */
+.wd-pic .s{transform-box:fill-box;transform-origin:center;scale:.2;transition:scale .9s cubic-bezier(.34,1.3,.64,1)}
+.wd-pic.on .s{scale:1}
+.wd-pic.on .s:nth-of-type(2){transition-delay:.06s}.wd-pic.on .s:nth-of-type(3){transition-delay:.12s}.wd-pic.on .s:nth-of-type(4){transition-delay:.18s}
+.wd-fly .s{scale:1}
+@media (prefers-reduced-motion:reduce){.wd-pic .s{scale:1;transition:none}}
+/* ---- What We Do rebuild (smoother): the hand-off copy is a screen-high layer revealed by a clip and moved by transform,
+   so scrolling never changes layout; the soft names use a text shadow (cheap to move) instead of a blur filter */
+.wd-fly{position:absolute;left:0;top:0;height:0;border:0!important;will-change:transform}   /* anchored to the page, not the screen, so it scrolls in step with Listen's text (no lag on phones) */
+.wd-fly.on{visibility:visible}
+.wd-fly svg{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.wd-fly-line{display:none}
+@media (max-width:760px){.wd-fly-line{display:block;position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);will-change:transform}}
+.wd-pics.off,.st-pat.off{visibility:hidden}
+.wd-faint{filter:none;color:transparent;text-shadow:0 0 8px rgba(11,11,11,.32)}
+.wd-track{backface-visibility:hidden}
+/* only Listen's black divider draws up; the other steps' dividers are simply there */
+@media (min-width:761px){.wd-sec .st:not(:first-child) .st-copy::before{transform:none;transition:none}}
+/* desktop: the steps alternate: Listen and Sharpen graphic left, Make and Hand Over graphic right (the divider moves with it) */
+@media (min-width:761px){
+  .wd-sec .st:nth-child(even) .st-pat{grid-column:2;grid-row:1}
+  .wd-sec .st:nth-child(even) .st-copy{grid-column:1;grid-row:1}
+  .wd-sec .st:nth-child(even) .st-copy::before{left:auto;right:0;margin-left:0;margin-right:-1px}
+}
+/* Digital, its travelling copy and Listen are one continuous image: their shapes never grow in (so nothing restarts as Listen arrives) */
+.wd-pic:last-child .s,.wd-fly .s,.wd-sec .st:first-child .st-pat .s{scale:1!important;transition:none!important}
+/* the flipped steps' divider sits on the same pixel column as Listen's and Sharpen's */
+@media (min-width:761px){.wd-sec .st:nth-child(even) .st-copy::before{margin-right:0}}
+/* ---- Information: Clients as a ruled list; desktop shows the client's picture on the left while you hover a row ---- */
+.cl{display:grid;grid-template-columns:1fr 1fr;padding:var(--in) var(--margin) 0;column-gap:var(--gutter)}
+.cl-list{grid-column:2;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
+.cl-row{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gutter);align-items:baseline;border-top:1px solid var(--ink);padding:.55rem 0 .45rem;transition:opacity .3s ease}
+.cl-name{font-weight:500;font-size:var(--fs-title);line-height:1.1;letter-spacing:-.05em}
+.cl-what{font-size:var(--small);line-height:1.45;letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cl-list:hover .cl-row{opacity:.32}
+.cl-list:hover .cl-row:hover{opacity:1}
+.cl-pic{grid-column:1;grid-row:1;align-self:start;position:sticky;top:calc(var(--title-t) + var(--title-b) + 3rem);width:min(58%,26rem);aspect-ratio:4/5;overflow:hidden;opacity:0;transition:opacity .35s ease}
+.cl-pic.on{opacity:1}
+.cl-pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cl-pic.on img{transform:none}
+@media (max-width:760px){
+  .cl{grid-template-columns:1fr}
+  .cl-list{grid-column:1}
+  .cl-pic{display:none}
+  .cl-row{grid-template-columns:1fr;row-gap:.2rem;padding:.7rem 0 .8rem}
+  .cl-name{font-size:var(--fs-head);line-height:1.15}
+  .cl-what:empty{display:none}
+  .cl-list:hover .cl-row{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.cl-pic,.cl-pic img,.cl-row{transition:none}}
+@media (min-width:761px){.cl-row{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}   /* names get the room, so they stay on one line */
+.cl-row{grid-template-columns:1fr!important}   /* names only */
+/* clients: dividers only between names (no line above the first or below the last) */
+.cl-list{border-bottom:0}
+.cl-row:first-child{border-top:0}
+/* clients: the dividers run full bleed across the page */
+.cl{overflow:hidden}
+.cl-row{border-top:0;position:relative}
+.cl-row + .cl-row::before{content:'';position:absolute;top:0;left:-100vw;right:-100vw;height:1px;background:var(--ink)}
+/* clients: the picture sits over the full-bleed lines; hovering fades the other names, never the lines */
+.cl-pic{z-index:2}
+.cl-list:hover .cl-row{opacity:1}
+.cl-name{transition:opacity .3s ease}
+@media (min-width:761px){.cl-list:hover .cl-row .cl-name{opacity:.32}.cl-list:hover .cl-row:hover .cl-name{opacity:1}}
+/* no divider above "01 Listen" (desktop or phone, during the hand-off or after) */
+.wd-fly-line{display:none!important}
+.wd-sec .st:first-child .st-copy{border-top:0!important}
+@media (max-width:760px){.wd-sec .st:first-child .st-pat{border-bottom:0}}
+/* the closing image: same frame as the main image at the top of the page, a quarter of the screen tall */
+.info-end{padding:var(--sec) var(--frame) var(--frame)}
+.info-end .shot,.info-film.info-end .shot{position:relative;height:25vh;height:25svh;aspect-ratio:auto}
+.info-end img{width:100%;height:100%;object-fit:cover;display:block}
+/* the soft names stop at the window, so the sharp names inside it have no blurred halo behind them */
+.wd-faint{-webkit-mask-image:linear-gradient(to right,#000 0,#000 var(--wl),transparent var(--wl),transparent calc(var(--wl) + var(--ww)),#000 calc(var(--wl) + var(--ww)));mask-image:linear-gradient(to right,#000 0,#000 var(--wl),transparent var(--wl),transparent calc(var(--wl) + var(--ww)),#000 calc(var(--wl) + var(--ww)))}
+/* the closing image sits tight under the client list */
+.cs-sec.cs-sec:not(.wd-sec):not(.ab-sec):has(.cl){padding-bottom:0}
+.info-end{padding-top:0}
+/* clients: names at the About Us copy size (one step down) */
+.cl-name{font-size:var(--fs-body);line-height:1.22;letter-spacing:-.045em}
+@media (max-width:760px){.cl-name{font-size:var(--fs-body);line-height:1.25}}
+
+/* ---- Work page, in the Information page's language (26 Nov): no lozenges on the cards (only the filters keep them);
+   the client is a small label and the line is the headline, as on the home page's Featured Work ---- */
+.wk-tags{display:none!important}
+.wk-name{font-size:var(--small)!important;line-height:1.45!important;letter-spacing:-.02em!important;padding:var(--in) var(--margin) 0!important;font-weight:500}
+.wk-line{font-size:var(--fs-title)!important;line-height:1.14!important;letter-spacing:-.05em!important;color:var(--ink)!important;padding:var(--in) var(--margin) calc(var(--in) * 1.5)!important;margin:0}
+@media (max-width:760px){.wk-line{font-size:var(--fs-head)!important;line-height:1.2!important}}
+@media (min-width:761px){.wk-line{font-size:var(--fs-body)!important;line-height:1.22!important;letter-spacing:-.045em!important}}
+/* "on its way" is a status, so it sits in the label, not the headline */
+.wk.soon .wk-line::after{content:none!important}
+.wk.soon .wk-name::after{content:" · on its way";color:#8e8b86}
+
+/* ---- Bison (case studies), in the Information page's language (26 Nov): What We Did as rows like the Brief —
+   "01 Identity" as the label on the left, the description large on the right, a full-bleed line between rows ---- */
+.cs-did .steps4{display:block!important;height:auto!important;border-bottom:1px solid var(--ink)}
+.cs-did .st{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);min-height:0!important;padding:var(--in) var(--margin) calc(var(--in) * 1.5)!important;border:0!important}
+.cs-did .st + .st{border-top:1px solid var(--ink)!important}
+.cs-did .st-no,.cs-did .st-word{grid-column:1/span 3;grid-row:1;margin:0!important;font-weight:500;font-size:var(--small)!important;line-height:1.45!important;letter-spacing:-.02em!important}
+.cs-did .st-word{padding-left:2.1em;color:var(--ink)}
+.cs-did .st-txt{grid-column:7/span 6;grid-row:1;margin:0!important;max-width:none!important;min-height:0!important;font-weight:500;font-size:var(--fs-body)!important;line-height:1.22!important;letter-spacing:-.045em!important;color:var(--ink)!important}
+@media (max-width:760px){
+  .cs-did .st{display:block!important}
+  .cs-did .st-no,.cs-did .st-word{display:inline}
+  .cs-did .st-word{padding-left:0;margin-left:.6em!important}
+  .cs-did .st-txt{display:block;margin-top:var(--in)!important;font-size:var(--fs-head)!important;line-height:1.2!important;letter-spacing:-.055em!important}
+}
+
+/* ---- Work page, laid out like Information (26 Nov): an intro line in headline type, then rows of one (full bleed),
+   three and two across; images run to the dividers, a small label over a headline underneath ---- */
+.wk-intro{padding-top:var(--s2);padding-bottom:var(--s3)}
+.wk-list{border-top:1px solid var(--ink)}
+.wk.wk-s12{grid-column:span 12}
+.wk.wk-s6{grid-column:span 6}
+.wk.wk-s4{grid-column:span 4}
+.wk .wk-img,.wk.wk-big .wk-img{height:auto!important}
+.wk.wk-s12 .wk-img{height:72vh!important;height:72svh!important}
+.wk.wk-s6 .wk-img{aspect-ratio:4/3}
+.wk.wk-s4 .wk-img{aspect-ratio:4/5}
+@media (min-width:761px){
+  .wk.wk-s12 .wk-line,.wk.wk-s6 .wk-line{font-size:var(--fs-title)!important;line-height:1.14!important;letter-spacing:-.05em!important}
+  .wk.wk-s4 .wk-line{font-size:var(--fs-body)!important;line-height:1.22!important;letter-spacing:-.045em!important}
+}
+@media (max-width:760px){
+  .wk.wk-s12,.wk.wk-s6,.wk.wk-s4{grid-column:1/-1}
+  .wk.wk-s12 .wk-img,.wk.wk-s6 .wk-img,.wk.wk-s4 .wk-img{height:auto!important;aspect-ratio:4/5}
+}
+/* full-bleed projects carry their words like About Us: the label on the left, the headline on the right half */
+@media (min-width:761px){
+  .wk.wk-s12 > a,.wk.wk-s12 > div{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}
+  .wk.wk-s12 .wk-img{grid-column:1/-1;grid-row:1}
+  .wk.wk-s12 .wk-name{grid-column:1;grid-row:2;padding-bottom:calc(var(--in) * 1.5)!important}
+  .wk.wk-s12 .wk-line{grid-column:2;grid-row:2;padding-top:var(--in)!important}
+}
+
+/* ---- Work page (26 Nov, after adoratorio.studio): the first three projects are full-screen panels that stack as you
+   scroll; each has a thin bar (number, name, what we did, the line) over an image filling the screen.
+   The rest sit underneath as thumbnails, three across. ---- */
+.wk-list{overflow:clip!important}   /* clip, not hidden: hidden would stop the panels pinning */
+.wk-cats{display:none}
+.wk.wk-feat{grid-column:1/-1;position:sticky;top:0;height:100vh;height:100svh;background:var(--cream);box-shadow:none!important;border-top:1px solid var(--ink);z-index:1}
+.wk.wk-feat > a,.wk.wk-feat > div{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);column-gap:var(--gutter);height:100%}
+.wk.wk-feat .wk-name,.wk.wk-feat .wk-cats,.wk.wk-feat .wk-line{grid-row:1;display:block;margin:0;padding:.9rem 0 .8rem!important;font-size:var(--small)!important;line-height:1.35!important;letter-spacing:-.02em!important;color:var(--ink)!important;font-weight:500}
+.wk.wk-feat .wk-name{grid-column:1/span 4;padding-left:var(--margin)!important}
+.wk.wk-feat .wk-name::before{content:attr(data-no);margin-right:.8em;color:#8e8b86}
+.wk.wk-feat .wk-cats{grid-column:5/span 4;color:#8e8b86!important}
+.wk.wk-feat .wk-line{grid-column:9/span 4;text-align:right;padding-right:var(--margin)!important}
+.wk.wk-feat .wk-img{grid-column:1/-1;grid-row:2;height:100%!important;aspect-ratio:auto!important;border-top:1px solid var(--ink)}
+.wk.wk-thumb{grid-column:span 4}
+.wk.wk-thumb .wk-img{aspect-ratio:4/5;height:auto!important}
+.wk.wk-thumb .wk-line{font-size:var(--fs-body)!important;line-height:1.22!important;letter-spacing:-.045em!important}
+@media (max-width:760px){
+  .wk.wk-feat{top:3.4rem;height:calc(100vh - 3.4rem);height:calc(100svh - 3.4rem)}
+  .wk.wk-feat .wk-name{grid-column:1/span 7}
+  .wk.wk-feat .wk-cats{display:none!important}
+  .wk.wk-feat .wk-line{grid-column:8/span 5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wk.wk-thumb{grid-column:1/-1}
+}
+/* the thumbnails slide up over the last panel, like one more layer in the stack */
+.wk.wk-thumb{position:relative;z-index:2;background:var(--cream)}
+@media (max-width:760px){.wk.wk-thumb{grid-column:1/-1!important}}
+/* the intro holds at the top while the three panels stack beneath it (page.js moves both up once the third has landed) */
+.wk-intro{position:sticky;top:0;z-index:3;background:var(--cream);border-bottom:1px solid var(--ink);margin-bottom:-1px}
+.wk.wk-feat{top:calc(var(--wk-base,0px) + var(--wk-ih,0px) + var(--wk-off,0px));height:calc(100vh - var(--wk-base,0px) - var(--wk-ih,0px));height:calc(100svh - var(--wk-base,0px) - var(--wk-ih,0px))}
+@media (max-width:760px){.wk.wk-feat{top:calc(var(--wk-base,0px) + var(--wk-ih,0px) + var(--wk-off,0px));height:calc(100svh - var(--wk-base,0px) - var(--wk-ih,0px))}}
+.wk-intro .craft{display:inline-block;cursor:default}
+/* the panel images are framed like the Information page's film: a cream gap of --frame at the sides and bottom */
+.wk.wk-feat .wk-img{border-top:0!important;margin:0 var(--frame) var(--frame);width:auto}
+/* the Work title holds at the top too, above the intro (page.js moves it up with the stack) */
+.page main > .sec-title:has(.wk-bar){position:sticky;z-index:4;background:var(--cream)}
+
+/* ---- Work page: Selected Work (26 Nov). Laid out like About Us: the filters as the label, a line in large type;
+   then every project, three even columns, ruled like the rest of the site ---- */
+.page main > .sec-title.wk-title{position:sticky;z-index:4;background:var(--cream)}
+.wk-sel{position:relative;z-index:3;background:var(--cream);padding-bottom:0!important}
+.wk-filters{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem}
+.wk-filters button{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:var(--small);line-height:1.45;letter-spacing:-.02em;color:#8e8b86;cursor:pointer;transition:color .25s}
+.wk-filters button:hover,.wk-filters button[aria-pressed="true"]{color:var(--ink)}
+.wk-filters sup{font-size:.7em;margin-left:.25em;vertical-align:super}
+.wk-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--sec);border-top:1px solid var(--ink);overflow:clip}
+.wk-grid3 .wk.wk-thumb{grid-column:auto!important}
+@media (max-width:760px){
+  .wk-filters{flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .wk-grid3{grid-template-columns:1fr}
+}
+
+/* ---- every project ends its row with a boxed "View more", set off by a divider ---- */
+.wk-more{font-size:var(--small);line-height:1.35;letter-spacing:-.02em;font-weight:500;color:var(--ink);white-space:nowrap}
+.wk-more.soon{color:#8e8b86}
+.wk a:hover .wk-more:not(.soon){text-decoration:underline;text-underline-offset:.2em}
+/* featured panels: the last cell of the bar */
+.wk.wk-feat .wk-line{grid-column:8/span 3!important}
+.wk.wk-feat .wk-more{grid-column:11/span 2;grid-row:1;align-self:stretch;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--ink);padding:0 var(--margin)}
+/* grid cards: the end of the label row */
+.wk.wk-thumb > a,.wk.wk-thumb > div{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-content:start}
+.wk.wk-thumb .wk-img{grid-column:1/-1}
+.wk.wk-thumb .wk-name{grid-column:1;grid-row:2}
+.wk.wk-thumb .wk-more{grid-column:2;grid-row:2;display:flex;align-items:center;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:0 var(--margin);margin-top:-1px}
+.wk.wk-thumb .wk-line{grid-column:1/-1;grid-row:3}
+@media (max-width:760px){
+  .wk.wk-feat .wk-name{grid-column:1/span 8!important}
+  .wk.wk-feat .wk-line{display:none!important}
+  .wk.wk-feat .wk-more{grid-column:9/span 4}
+}
+/* grid cards: the label and the View more box share one row and line up */
+.wk.wk-thumb .wk-name{padding:.8rem var(--margin)!important;align-self:center}
+.wk.wk-thumb .wk-more{align-self:stretch;padding:.8rem var(--margin)}
+.wk.wk-thumb .wk-line{padding-top:var(--in)!important}
+
+/* ---- Selected Work, after the reference (26 Nov): a slim controls bar (View: Image / List, Filter by: Categories (n)),
+   then the work in a small, small, big / big, small, small rhythm on 12 columns; black dividers between cards ---- */
+.wk-ctl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:var(--in) var(--margin);font-size:var(--small);line-height:1.45;letter-spacing:-.02em}
+.wk-view{grid-column:1/span 3}
+.wk-filt{grid-column:4/span 4}
+.wk-ctl button{appearance:none;border:0;background:none;padding:0 0 .1em;margin-left:.6em;font:inherit;color:#8e8b86;cursor:pointer;border-bottom:1px solid rgba(11,11,11,.18);transition:color .25s,border-color .25s}
+.wk-ctl button:hover,.wk-ctl button[aria-pressed="true"],.wk-filt-open[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
+.wk-view .sl{margin-left:.6em;color:#8e8b86}
+.wk-filters{grid-column:4/-1;display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;padding-top:var(--in)}
+.wk-filters[hidden]{display:none}
+.wk-filters button{margin:0;border-bottom:0}
+.wk-filters sup{font-size:.7em;margin-left:.25em;vertical-align:super}
+.wk-grid3{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:0!important;align-items:stretch}
+.wk-grid3 .wk.wk-thumb{grid-column:span 3!important}
+.wk-grid3 .wk.wk-thumb.wk-big{grid-column:span 6!important}
+.wk-grid3 .wk.wk-thumb .wk-img{aspect-ratio:4/3}
+.wk-grid3 .wk.wk-thumb > a,.wk-grid3 .wk.wk-thumb > div{height:100%;grid-template-rows:auto auto 1fr}
+.wk-grid3 .wk.wk-thumb.wk-big > a,.wk-grid3 .wk.wk-thumb.wk-big > div{grid-template-rows:minmax(0,1fr) auto auto}
+.wk-grid3 .wk.wk-thumb.wk-big .wk-img{aspect-ratio:auto;height:100%!important;min-height:0}
+/* list view: one ruled row per project, light grey dividers, no images */
+.wk-grid3.is-list{border-top:1px solid var(--ink)}
+.wk-grid3.is-list .wk.wk-thumb,.wk-grid3.is-list .wk.wk-thumb.wk-big{grid-column:1/-1!important;box-shadow:none!important;border-bottom:1px solid rgba(11,11,11,.15)}
+.wk-grid3.is-list .wk-img{display:none!important}
+.wk-grid3.is-list .wk.wk-thumb > a,.wk-grid3.is-list .wk.wk-thumb > div{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:auto!important;column-gap:var(--gutter);align-items:center}
+.wk-grid3.is-list .wk-name{grid-column:1/span 3!important;grid-row:1!important}
+.wk-grid3.is-list .wk-line{grid-column:4/span 6!important;grid-row:1!important;padding:.8rem 0!important;font-size:var(--fs-sm)!important;line-height:1.3!important;letter-spacing:-.03em!important}
+.wk-grid3.is-list .wk-more{grid-column:10/span 3!important;grid-row:1!important;border:0!important;justify-content:flex-end;margin:0}
+@media (max-width:760px){
+  .wk-ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+  .wk-filters{flex-basis:100%}
+  .wk-grid3 .wk.wk-thumb,.wk-grid3 .wk.wk-thumb.wk-big{grid-column:1/-1!important}
+  .wk-grid3 .wk.wk-thumb.wk-big .wk-img{aspect-ratio:4/5;height:auto!important}
+  .wk-grid3.is-list .wk-name{grid-column:1/span 7!important}
+  .wk-grid3.is-list .wk-line{display:none}
+  .wk-grid3.is-list .wk-more{grid-column:8/span 5!important}
+}
+/* the big card's picture fills whatever height the small cards beside it set (it never sets the row height itself) */
+@media (min-width:761px){.wk-grid3 .wk.wk-thumb.wk-big .wk-img img{position:absolute;inset:0;width:100%;height:100%}}
+@media (min-width:761px){.wk-grid3:not(.is-list) .wk.wk-thumb[style*="--span"]{grid-column:var(--span)!important}}
+
+/* ---- Selected Work, copied from the reference (26 Nov): no dividers or boxes, clean gaps; small cards a quarter wide,
+   big ones half; under each image the name in black and the line in grey, one modest size; controls above ---- */
+.wk-ctl{padding:var(--in) var(--margin) calc(var(--in) * 1.2)}
+.wk-view{grid-column:1/span 3}
+.wk-filt{grid-column:4/span 4;padding-left:calc(var(--gutter) * .5)}
+.wk-ctl > div{color:var(--ink)}
+.wk-grid3:not(.is-list){border-top:0!important;column-gap:var(--gutter);row-gap:calc(var(--in) * 2.2);padding:0 var(--margin) var(--sec);overflow:visible}
+.wk-grid3:not(.is-list) .wk.wk-thumb{box-shadow:none!important;border:0!important;background:none}
+.wk-grid3:not(.is-list) .wk.wk-thumb > a,.wk-grid3:not(.is-list) .wk.wk-thumb > div{display:block!important;height:auto}
+.wk-grid3:not(.is-list) .wk.wk-thumb .wk-img{aspect-ratio:4/3!important;height:auto!important;position:relative}
+.wk-grid3:not(.is-list) .wk.wk-thumb.wk-big .wk-img img{position:absolute;inset:0}
+.wk-grid3:not(.is-list) .wk-more{display:none!important}
+.wk-grid3:not(.is-list) .wk.wk-thumb .wk-name{padding:.9rem 0 0!important;font-size:var(--fs-sm)!important;line-height:1.3!important;letter-spacing:-.03em!important;font-weight:500;color:var(--ink)}
+.wk-grid3:not(.is-list) .wk.soon .wk-name::after{content:none}
+.wk-grid3:not(.is-list) .wk.wk-thumb .wk-line{padding:.15rem 0 0!important;font-size:var(--fs-sm)!important;line-height:1.3!important;letter-spacing:-.03em!important;font-weight:400;color:#8e8b86!important;max-width:30em}
+/* list view: tidy rows, light grey lines only */
+.wk-grid3.is-list{border-top:1px solid rgba(11,11,11,.15)!important;margin:0 var(--margin);padding-bottom:var(--sec)}
+.wk-grid3.is-list .wk-more{border:0!important}
+@media (max-width:760px){
+  .wk-filt{padding-left:0}
+  .wk-grid3:not(.is-list){row-gap:var(--in)}
+}
+/* no "View:" / "Filter by:" labels: the controls start flush */
+.wk-view > button:first-child,.wk-filt > button{margin-left:0}
+
+/* ---- Information: Clients as the Work page's featured panels (26 Nov). The title holds; each client is a full-screen
+   panel (a thin bar: number and name, what we did, the line, a boxed View more; then the picture in the cream frame)
+   that stacks over the one before; the whole stack moves off with the section ---- */
+.cl-sec{padding-bottom:0!important}
+.cl-stack{position:relative}
+.clp{position:sticky;top:var(--cl-top,3rem);height:calc(100vh - var(--cl-top,3rem));height:calc(100svh - var(--cl-top,3rem));background:var(--cream);border-top:1px solid var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.clp-bar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);font-size:var(--small);line-height:1.35;letter-spacing:-.02em;font-weight:500}
+.clp-bar > *{padding:.9rem 0 .8rem}
+.clp-name{grid-column:1/span 4;padding-left:var(--margin)}
+.clp-no{color:#8e8b86;margin-right:.8em}
+.clp-cats{grid-column:5/span 3;color:#8e8b86}
+.clp-line{grid-column:8/span 3;text-align:right}
+.clp-more{grid-column:11/span 2;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--ink);padding:0 var(--margin);white-space:nowrap;color:var(--ink)}
+a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
+.clp-more.soon{color:#8e8b86}
+.clp-img{margin:0 var(--frame) var(--frame);position:relative;overflow:hidden;background:#e4e0d6}
+.clp-img img,.clp-img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){
+  .clp-name{grid-column:1/span 8}
+  .clp-cats,.clp-line{display:none}
+  .clp-more{grid-column:9/span 4}
+}
+.clp{top:calc(var(--cl-top,3rem) + var(--cl-off,0px))}
+/* clients: pictures a third of the screen tall; each panel pins one bar lower than the last, so the bars stack up under one another */
+.clp{height:auto!important;top:calc(var(--cl-top,3rem) + var(--i,0) * var(--cl-bar,36px) + var(--cl-off,0px))!important}
+.clp-img{height:33.333vh;height:33.333svh}
+
+/* clients: no categories or View more; name left, line right */
+.clp-bar{align-items:center}
+.clp-name{grid-column:1/span 8}
+.clp-name a{color:inherit}
+.clp-name a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.clp-line{grid-column:9/span 4;padding-right:var(--margin)}
+@media (max-width:760px){.clp-name{grid-column:1/-1}}
+
+/* clients: the line sits left-aligned in the column straight after the name */
+@media (min-width:761px){.clp-name{grid-column:1/span 4}.clp-line{grid-column:5/span 8;text-align:left}}
+/* clients: a boxed View case study at the end of each row (greyed until the case study exists) */
+.clp-bar > .clp-more{grid-column:11/span 2;align-self:stretch}
+.clp-more.soon{cursor:default}
+@media (min-width:761px){.clp-line{grid-column:5/span 6}}
+@media (max-width:760px){.clp-name{grid-column:1/span 8}.clp-bar > .clp-more{grid-column:9/span 4}}
+/* clients: button without its divider, right-aligned to the margin */
+.clp-bar > .clp-more{border-left:0;justify-content:flex-end;padding-left:0;padding-right:var(--margin)}
+/* clients: the title's own rule is the line under "Clients"; the first panel's top rule sat on it and doubled it */
+.clp:first-child{border-top-color:transparent}
+@media (min-width:761px){.clp-line{grid-column:6/span 5}}   /* descriptions one column further along */
+@media (min-width:761px){.clp-line{grid-column:7/span 4}}   /* descriptions a further column along */
+/* Selected Work thumbnails: name and line at the small step; lozenges for what was involved under the line */
+.wk-grid3:not(.is-list) .wk.wk-thumb .wk-name,.wk-grid3:not(.is-list) .wk.wk-thumb .wk-line{font-size:var(--small)!important;line-height:1.35!important;letter-spacing:-.02em!important}
+.wk-grid3:not(.is-list) .wk.wk-thumb .wk-name{padding-top:.8rem!important}
+.wk-pills{list-style:none;margin:.7rem 0 0;padding:0;gap:.35rem}
+.wk-pills li{background:transparent;border:1px solid rgba(11,11,11,.25);padding:.35em .9em;font-size:var(--small);line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.wk-grid3.is-list .wk-pills{display:none}
+/* Selected Work list view: rows laid out exactly like the featured bars (number + name, what we did, line, boxed View more) */
+.wk-lcats{display:none}
+.wk-grid3.is-list{margin:0!important;border-top:0!important;padding-left:0!important;padding-right:0!important}
+.wk-grid3.is-list .wk.wk-thumb,.wk-grid3.is-list .wk.wk-thumb.wk-big{border-bottom:0!important;border-top:1px solid var(--ink)!important}
+.wk-grid3.is-list .wk.wk-thumb:last-of-type{border-bottom:1px solid var(--ink)!important}
+.wk-grid3.is-list .wk.wk-thumb > a,.wk-grid3.is-list .wk.wk-thumb > div{align-items:stretch!important}
+.wk-grid3.is-list .wk-name,.wk-grid3.is-list .wk-lcats,.wk-grid3.is-list .wk-line{grid-row:1!important;display:block;margin:0;padding:.9rem 0 .8rem!important;font-size:var(--small)!important;line-height:1.35!important;letter-spacing:-.02em!important;font-weight:500;color:var(--ink)!important}
+.wk-grid3.is-list .wk-name{grid-column:1/span 4!important;padding-left:var(--margin)!important}
+.wk-grid3.is-list .wk-name::before{content:attr(data-no);margin-right:.8em;color:#8e8b86}
+.wk-grid3.is-list .wk-lcats{grid-column:5/span 3!important;color:#8e8b86!important}
+.wk-grid3.is-list .wk-line{grid-column:8/span 3!important;text-align:right;max-width:none}
+.wk-grid3.is-list .wk-more{display:flex!important;grid-column:11/span 2!important;grid-row:1!important;align-self:stretch;align-items:center;justify-content:center!important;border:0!important;border-left:1px solid var(--ink)!important;padding:0 var(--margin);white-space:nowrap;font-size:var(--small);margin:0}
+@media (max-width:760px){
+  .wk-grid3.is-list .wk-name{grid-column:1/span 8!important}
+  .wk-grid3.is-list .wk-lcats,.wk-grid3.is-list .wk-line{display:none!important}
+  .wk-grid3.is-list .wk-more{grid-column:9/span 4!important}
+}
+.wk-grid3.is-list .wk.soon .wk-name::after{content:none!important}
+/* featured: rows stack under each other (each pins one bar lower and is that much shorter); the intro's rule is the line above them */
+.wk.wk-feat{top:calc(var(--wk-base,0px) + var(--wk-ih,0px) + var(--i,0) * var(--wk-bar,36px) + var(--wk-off,0px))!important;height:calc(100vh - var(--wk-base,0px) - var(--wk-ih,0px) - var(--i,0) * var(--wk-bar,36px))!important;height:calc(100svh - var(--wk-base,0px) - var(--wk-ih,0px) - var(--i,0) * var(--wk-bar,36px))!important}
+.wk.wk-feat:first-child{border-top-color:transparent}
+/* Work: opens on a full-screen reel inside the frame, like the home page film */
+.wk-reel{padding:var(--frame) var(--frame) 0}
+.wk-reel .shot{display:block;height:calc(100vh - 2 * var(--frame));height:calc(100svh - 2 * var(--frame));overflow:hidden;border-radius:.25rem;background:#d9d4c8}
+.wk-reel video{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.wk-reel + .wk-list{margin-top:var(--frame)}
+.wk-list .wk.wk-feat:first-child{border-top-color:var(--ink)}   /* no intro above now, so the first row keeps its own rule */
+/* Work: the reel holds still and the projects slide up over it */
+.wk-reel{position:sticky;top:0;z-index:0}
+.wk-reel ~ *{position:relative;z-index:1}
+.wk-reel + .wk-list{margin-top:0}
+.wk-sel{background:var(--cream)}
+.wk-list.stuck .wk.wk-feat:first-child::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:var(--wk-base,0px);background:var(--cream)}
+/* Work: Selected Work slides up over the held featured stack (the list runs a screen longer so the rows stay pinned underneath) */
+.wk-list{margin-bottom:-100vh;margin-bottom:-100svh;border-bottom:0!important}
+.wk-hold{grid-column:1/-1;height:100vh;height:100svh}
+.wk-sel{position:relative;z-index:2!important;background:var(--cream);border-top:1px solid var(--ink)}
+.wk-list .wk.wk-feat:first-child{border-top-color:transparent!important}   /* no rule above the first project */
+/* featured rows like the Clients rows: number and name on the left, View case study / Coming soon right-aligned, nothing between */
+.wk.wk-feat .wk-cats,.wk.wk-feat .wk-line{display:none!important}
+.wk.wk-feat .wk-name{grid-column:1/span 8!important}
+.wk.wk-feat .wk.soon .wk-name::after,.wk.wk-feat.soon .wk-name::after{content:none!important}
+.wk.wk-feat .wk-more{grid-column:9/span 4!important;border-left:0!important;justify-content:flex-end!important;padding:0 var(--margin) 0 0!important;font-size:var(--small);white-space:nowrap}
+.wk.wk-feat .wk-more.soon{color:#8e8b86}
+/* Selected Work, image view: the section holds at the top and the thumbnails travel sideways (work/hs.js) */
+.wk-sel.wk-h .wk-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:var(--wk-pt,0px);background:var(--cream)}
+.wk-sel.wk-h .wk-pin > .sec-title{position:relative!important;top:auto!important}
+.wk-sel.wk-h .wk-pin > .sec-title::before{display:none}
+.wk-sel.wk-h .wk-grid3:not(.is-list){display:flex!important;flex-wrap:nowrap;align-items:flex-start;gap:var(--gutter);width:max-content;padding:0 var(--margin)!important;will-change:transform}
+.wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb{flex:0 0 auto;width:calc(var(--wk-ih) * .8)}
+.wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb.wk-big{width:calc(var(--wk-ih) * 1.4)}
+.wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb .wk-img{aspect-ratio:auto!important;height:var(--wk-ih)!important}
+.wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb .wk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb{width:calc(100vw - 2 * var(--margin) - 3rem)}
+  .wk-sel.wk-h .wk-grid3:not(.is-list) .wk.wk-thumb.wk-big{width:calc(100vw - 2 * var(--margin) - 3rem)}
+}
+.wk-sel{min-height:100vh;min-height:100svh}   /* a short list still covers the held stack beneath */
+/* Work intro over the reel: cream, above the film, holds at the top; on phones a cream strip fills under Avg / Joe once it holds */
+.wk-reel ~ .wk-intro{z-index:3;background:var(--cream)}
+@media (max-width:760px){.wk-intro.stuck::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:3.5rem;background:var(--cream)}}
+.wk-intro + .wk-list .wk.wk-feat:first-child::before{display:none}
+.wk-reel ~ .wk-intro{position:sticky!important}
+.wk-reel ~ .wk-sel{z-index:4!important}   /* Selected Work rides over the held line and stack */
+/* Work: all projects stack */
+.wk-list{margin-bottom:0!important}
+/* Work projects move like the Clients: short pictures (a third of the screen), rows stack under each other, no hold */
+.wk.wk-feat{height:auto!important}
+.wk.wk-feat > a,.wk.wk-feat > div{height:auto!important;grid-template-rows:auto auto!important}
+.wk.wk-feat .wk-img{height:33.333vh!important;height:33.333svh!important;position:relative}
+.wk.wk-feat .wk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.wk-reel ~ .wk-intro{padding-bottom:calc(var(--s3) + 2.4rem)}}   /* phones: the text clears the nav bar at the foot of the first screen */
+/* Information first screen: the line at the top, the film fills the rest (inside the frame), the page title laid over the film in white */
+.info-top{display:flex;flex-direction:column;height:100vh;height:100svh}
+.info-top .info-hero{flex:0 0 auto}
+.info-top .info-film{flex:1 1 auto;min-height:40vh;padding:0 var(--frame) var(--frame);display:flex}
+.info-top .info-film .shot{position:relative;flex:1;height:auto!important;aspect-ratio:auto!important}
+.info-top .info-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.info-label{position:absolute;left:0;right:0;top:0;z-index:2;margin:0;padding:var(--title-t) var(--margin) var(--title-b);font-size:var(--small);font-weight:500;line-height:1.35;letter-spacing:-.02em;color:#fff;border-bottom:1px solid rgba(255,255,255,.85)}
+.info-top .info-hero{padding-bottom:calc(var(--s1) * 1.8)!important}   /* headline to film matches the space above the headline */
+
+/* the opening film holds: the headline scrolls away, the film stays put and everything after slides up over it */
+.info-top{position:sticky;top:calc(-1 * var(--hero-h,0px));z-index:0}
+.info-top ~ *{position:relative;z-index:1;background:var(--cream)}
+.info-top ~ .wk-list{background:transparent}
+@media (max-width:760px){.info-top{top:calc(3.4rem - var(--hero-h,0px))}}   /* phones: the film holds just under the Avg / Joe bar */
+@media (max-width:760px){.info-top.held .info-hero{visibility:hidden}}   /* the headline tail would peek above the held film */
+.info-label{will-change:transform}
+/* the film never moves: the whole first screen holds from the start; headline and title scroll away (page.js) */
+.info-top{top:0!important}
+@media (max-width:760px){.info-top{top:3.4rem!important}}
+.info-top .info-hero{will-change:transform;position:relative;z-index:1}
+
+/* the film's picture covers the whole first screen and never moves; only its frame's top edge rises (clip), with the headline */
+.info-top{height:100vh;height:100svh;position:sticky}
+.info-top .info-film{position:absolute;left:0;right:0;top:0;bottom:0;min-height:0;padding:0 var(--frame) var(--frame)}
+.info-top .info-film .shot{clip-path:inset(var(--clip-t,100%) 0 0 0 round .25rem)}
+.info-top .info-label{top:0}
+@media (max-width:760px){.info-top .info-film{bottom:3.4rem}}
+
+/* opening film, CSS only: the film sits under everything, held at the top of the screen for the whole page; the cream headline block
+   and a clear window (with the page title) make up the first screen over it; everything after covers it */
+.if-film{position:sticky;top:0;z-index:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;padding:0 var(--frame) var(--frame);pointer-events:none}
+.if-film .shot{display:block;position:relative;height:100%;overflow:hidden;border-radius:.25rem;background:#d9d4c8}
+.if-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block}
+.if-front{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;height:100lvh}   /* lvh: the film window always reaches the bar, whatever the browser bars do */
+.if-front .info-hero{flex:0 0 auto;background:var(--cream);padding-bottom:calc(var(--s1) * 1.8)}
+.if-win{flex:1 1 auto;margin:0 var(--frame)}
+.if-win .info-label{position:static;transform:none}
+.if-front ~ *{position:relative;z-index:1;background:var(--cream)}
+.if-front ~ .wk-list{background:transparent}
+@media (max-width:760px){
+  .if-film{top:3.4rem;height:calc(100vh - 3.4rem);height:calc(100svh - 3.4rem);margin-bottom:calc(-100vh + 3.4rem);margin-bottom:calc(-100svh + 3.4rem)}
+  .if-front{height:calc(100vh - 3.4rem);height:calc(100lvh - 3.4rem)}
+}
+
+/* the last picture in each stack fills to the foot of the (small) screen, set in CSS so it never resizes as a phone's browser bar moves */
+.wk-list .wk.wk-feat:last-of-type .wk-img{height:max(33.333vh, calc(100vh - var(--wk-base,0px) - var(--wk-ih,0px) - var(--wk-n,1) * var(--wk-bar,36px) - var(--frame) - 1px))!important;height:max(33.333svh, calc(100svh - var(--wk-base,0px) - var(--wk-ih,0px) - var(--wk-n,1) * var(--wk-bar,36px) - var(--frame) - 1px))!important}
+
+/* placeholder projects: abstract graphics fill the picture slot like a photo */
+.wk-img.wk-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* opening film: held at the very top with the same thin border all round (Avg / Joe sit over it, as on the home page);
+   sized to the full screen so no cream gap shows under it when a phone's browser bar shrinks */
+.if-film{top:0!important;padding-top:var(--frame);height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh}
+@media (max-width:760px){
+  .if-film{margin-top:-3.4rem;height:100vh!important;height:100lvh!important;margin-bottom:calc(-100vh + 3.4rem)!important;margin-bottom:calc(-100lvh + 3.4rem)!important}
+  /* until you scroll, cream covers the strip under Avg / Joe; it rides up with the headline, opening the film's top edge */
+  .if-front::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:3.5rem;background:var(--cream)}
+}
+.ab-sec{margin-bottom:-1px}   /* as About Us leaves, its held title rule lands exactly on the next section's rule instead of doubling it */
+
+/* the organic pass (pilot, About Us statement): solid Nuckle, then paint sprayed over it (spray.js) */
+.ca-wrap{position:relative}
+.ca-state.ca-solid{font-weight:600;letter-spacing:-.06em}
+.spray-over{position:absolute;left:-6%;top:-18%;width:112%;height:136%;pointer-events:none;mix-blend-mode:multiply;z-index:1}
+.wd-pic.sprayed .s,svg.sprayed .s{display:none}
+.wd-spray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ca-wrap .spray-over{top:-90%;height:280%;left:-14%;width:128%}
+.st-spray{width:100%;height:100%;display:block;pointer-events:none;z-index:1;align-self:stretch}
+.ca-wrap .spray-strike{mix-blend-mode:normal;z-index:2}
+.hv-spray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.hv-half.dim .hv-spray{opacity:1}
+.hv-grad.sprayed::before{display:none}
+.hv-grad.sprayed{background:url(/img/spray/ai-bg.webp) center/cover no-repeat}
+.hv-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* still, full bleed */
+@media (prefers-reduced-motion:reduce){.hv-air{animation:none}}
+.ca-say{position:relative;overflow:hidden}
+.ca-pic{border-radius:.1em;object-fit:cover;width:1.45em;height:.95em;vertical-align:-.1em;margin:0 .12em}
+.ca-arr{font-weight:500}
+.ca-wrap .ca-state{position:relative;z-index:1}

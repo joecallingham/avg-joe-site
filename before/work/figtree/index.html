@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" class="page cs-page" style="--panel:#f15a24;--panel-ink:#ffffff">
+<head>
+<meta name="robots" content="noindex"><!-- snapshot of the site on 27 Nov 2026, before the 30 Nov changes -->
+<meta charset="utf-8"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Figtree — Avg Joe</title>
+<meta name="description" content="Figtree: a brand and website for build-to-rent pricing software. Branding, art direction, motion and web by Avg Joe.">
+<meta name="theme-color" content="#f1eee7">
+<link rel="stylesheet" href="/before/style.css?v=20261127y">
+<link rel="stylesheet" href="/before/work.css?v=20261126e4">
+<style>
+/* Figtree only: the hero film with the glowing icon over it, framed site clips, the product illustrations */
+.fg-hero{position:relative;overflow:hidden;background:#f0662a}
+.fg-hero video,.fg-hero>img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-hero figure img.fg-icon,.fg-icon{position:absolute;inset:auto;left:50%;top:50%;height:auto;object-fit:contain;width:clamp(11rem,46%,30rem);transform:translate(-50%,-50%);pointer-events:none;animation:fg-breathe 6s ease-in-out infinite}
+@keyframes fg-breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-51.5%) scale(1.03)}}
+.fg-wide{grid-column:1/-1}
+.fg-browser{background:#efe9e3;border-radius:.5rem;overflow:hidden}
+.fg-browser .bar{display:flex;gap:.4rem;padding:.7rem .9rem;background:#e4ddd5}
+.fg-browser .bar i{width:.6rem;height:.6rem;border-radius:50%;background:#cdc3b8}
+.fg-browser video,.fg-browser img{display:block;width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover}
+.fg-half{grid-column:span 6}
+.fg-phone{grid-column:1/span 4;display:grid;place-items:center;background:#f7e6da;padding:var(--s3) 0}
+.fg-phone .dev{width:min(17rem,70%);border-radius:2.2rem;padding:.55rem;background:#191816;box-shadow:0 30px 60px -30px rgba(90,40,15,.5)}
+.fg-phone video,.fg-phone img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;border-radius:1.7rem}
+.fg-side{grid-column:5/span 8;display:flex;flex-direction:column;justify-content:space-between}
+.fg-side .shot{flex:1;min-height:0}
+.fg-ui{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.fg-ui figure{margin:0;background:#fff;display:flex;flex-direction:column}
+.fg-ui video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:8%;background:#fff}
+.fg-ui figcaption{font-size:var(--small);letter-spacing:-.02em;padding:.7rem .9rem;border-top:var(--line)}
+.fg-art{grid-column:1/span 8;display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:start}
+.fg-art video,.fg-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.fg-leaf{grid-column:9/span 4;display:flex;flex-direction:column;gap:var(--gutter)}
+.fg-leaf video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.fg-type{grid-column:1/span 8;aspect-ratio:16/10;display:grid;place-items:center;background:var(--panel);transition:background .6s cubic-bezier(.2,.7,.2,1)}
+.fg-type i{display:block;width:88%;aspect-ratio:2400/1500;background:var(--panel-ink);-webkit-mask:url(/img/work/figtree/type-specimen.png) center/contain no-repeat;mask:url(/img/work/figtree/type-specimen.png) center/contain no-repeat;transition:background .6s cubic-bezier(.2,.7,.2,1)}
+.cs-page .fg-type+.cap,.cs-page .fg-leaf .cap{border-left:var(--line);padding:var(--in) var(--margin);max-width:none;align-self:stretch;grid-column:9/span 4}
+.cs-page .fg-leaf .cap{border-left:0;padding:0;grid-column:auto}
+@media (max-width:760px){
+  .fg-half,.fg-phone,.fg-side,.fg-art,.fg-leaf,.fg-type{grid-column:1/-1}
+  .fg-ui{grid-template-columns:1fr 1fr}
+  .fg-art{grid-template-columns:1fr}
+  .cs-page .fg-type+.cap{grid-column:1/-1;border-left:0;border-top:var(--line)}
+  .cs-hero figure .fg-hero{aspect-ratio:4/5}
+}
+
+/* editorial image runs, like a studio case study: full-bleed, offset and paired images on the 12-column grid */
+.fg-ed{padding-top:var(--gutter);row-gap:var(--gutter);align-items:start}
+.cs-sec>.grid.fg-ed{padding-top:var(--gutter)}
+.fg-ed .shot img{display:block;width:100%;height:auto}
+.fg-ed .shot img.fg-icon{width:clamp(12rem,24%,24rem);height:auto}
+.fg-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.x-full{grid-column:1/-1}.x-l8{grid-column:1/span 8}.x-r8{grid-column:5/span 8}.x-l7{grid-column:1/span 7}.x-r5{grid-column:8/span 5}
+.x-l6{grid-column:1/span 6}.x-r6{grid-column:7/span 6}.x-r4{grid-column:9/span 4}
+.x-r-cap{grid-column:9/span 4;align-self:end}.x-l-cap{grid-column:1/span 4;align-self:end}
+.fg-tall{align-self:stretch}.fg-tall img{height:100%!important;object-fit:cover}
+.fg-film{aspect-ratio:16/8.5}
+.fg-ed .fg-leaf{grid-column:9/span 4}
+.fg-ed .fg-browser{grid-column:auto}.fg-ed .fg-browser.x-full{grid-column:1/-1}.fg-ed .fg-browser.x-l6{grid-column:1/span 6}.fg-ed .fg-browser.x-r6{grid-column:7/span 6}
+.fg-ed .fg-type{grid-column:1/-1;aspect-ratio:16/7}
+.fg-ed .x-l8+.fg-type{margin-top:0}
+.fg-next{display:block;margin:0 var(--frame) var(--frame);overflow:hidden}
+.fg-next img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fg-next:hover img{transform:scale(1.02)}
+@media (max-width:760px){
+  .x-full,.x-l8,.x-r8,.x-l7,.x-r5,.x-l6,.x-r6,.x-r4,.x-r-cap,.x-l-cap,.fg-ed .fg-leaf,.fg-ed .fg-browser.x-l6,.fg-ed .fg-browser.x-r6{grid-column:1/-1}
+  .fg-tall img{height:auto!important}
+}
+@media (prefers-reduced-motion:reduce){.fg-icon{animation:none}}
+</style>
+<script>try{var q=location.search;if(/[?&]top\b/.test(q))localStorage.navtop=1;if(/[?&]notop\b/.test(q))localStorage.removeItem('navtop');if(localStorage.navtop&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/before/navtop.css?v=4">')}}catch(e){}</script>
+<script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
+</head>
+<body>
+<div class="pt" aria-hidden="true"></div>
+
+<main data-palette-stage style="--logo:url(/img/work/figtree/logo-wordmark.png);--logo-ar:3.1528">
+
+  <h2 class="sec-title"><a href="/before/work/" data-rot>Work</a><span class="hint">Figtree, 2026</span></h2>
+
+  <header class="cs-hero grid">
+    <div class="txt">
+      <h1 class="rv">Figtree: giving pricing software the warmth of the homes it prices.</h1>
+      <dl class="facts rv">
+        <div><dt>Client</dt><dd>Figtree Technology</dd></div>
+        <div><dt>Industry</dt><dd>Property Technology</dd></div>
+        <div><dt>What we did</dt><dd>Brand Identity, Typography, Colour, Art Direction, Motion, Website</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <span class="shot fg-hero">
+        <img class="poster" src="/img/work/figtree/bg.jpg" alt="" width="1600" height="788">
+        <video data-auto muted loop playsinline preload="auto" poster="/img/work/figtree/bg.jpg"><source src="/img/work/figtree/bg.mp4" type="/video/mp4"></video>
+        <img class="fg-icon" src="/img/work/figtree/icon-glow.png" alt="The Figtree icon glowing over the moving orange background from the website" width="1100" height="1100">
+        <span class="credit rv">Figtree</span>
+      </span>
+    </figure>
+  </header>
+
+  <section class="cs-sec">
+    <h2 class="sec-title"><span>Built by operators</span></h2>
+    <div class="grid cs-brief">
+      <p class="lab rv">The story</p>
+      <div class="copy rv">
+        <p>Figtree's founders didn't set out to start a software company. They spent more than ten years running build-to-rent buildings, and pricing every home in a spreadsheet.</p>
+        <p>That is still how most of the industry does it. Rents are set from spreadsheets and gut feel, decisions get argued over in meetings, and money is left on the table when demand moves. Figtree recommends a rent for every home, using machine learning inside rules the operator sets.</p>
+        <p>Figtree sells to asset managers and investors, and most of them meet it first through its website. So we built the brand from scratch with the site in mind, then built the site: credible enough for an investment committee, warm enough to feel like it's about homes.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-full rv"><img src="/img/work/figtree/art/wordmark.jpg" alt="The Figtree wordmark in white on the textured orange" width="1600" height="900" loading="lazy"></span>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <h2 class="sec-title"><span>A site that moves like the product</span></h2>
+    <div class="grid cs-brief">
+      <p class="lab rv">Website</p>
+      <div class="copy rv">
+        <p>Three pages: Home, How it works and Built by Operators. As you scroll, the product rises out of the orange, the benefits stack like cards and a glowing light walks you through how the pricing works.</p>
+        <p>We built it on Squarespace with custom code for the motion, so Figtree's team can change the words themselves without calling us.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <div class="fg-browser x-full rv">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/site/hero.jpg" aria-label="The Figtree homepage: the product rises out of the orange as you scroll"><source src="/img/work/figtree/site/hero.mp4" type="/video/mp4"></video>
+      </div>
+      <div class="fg-browser x-l6 rv">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/site/features.jpg" aria-label="Four benefit cards stacking as you scroll"><source src="/img/work/figtree/site/features.mp4" type="/video/mp4"></video>
+      </div>
+      <div class="fg-browser x-r6 rv">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/site/bento.jpg" aria-label="The feature grid, each card with its own animated illustration"><source src="/img/work/figtree/site/bento.mp4" type="/video/mp4"></video>
+      </div>
+      <span class="shot x-full rv"><img src="/img/work/figtree/comp/ph.jpg" alt="Three phones showing the Figtree homepage, the benefit cards and the feature grid" width="2400" height="1720" loading="lazy"><span class="credit">Mockup</span></span>
+      <div class="fg-browser x-l6 rv">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/site/how.jpg" aria-label="How it works: a glowing light follows the three steps"><source src="/img/work/figtree/site/how.mp4" type="/video/mp4"></video>
+      </div>
+      <div class="fg-browser x-r6 rv">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/site/team.jpg" aria-label="Built by Operators: the founders' cards stack up"><source src="/img/work/figtree/site/team.mp4" type="/video/mp4"></video>
+      </div>
+      <span class="shot x-l7 rv"><img src="/img/work/figtree/laptop.jpg" alt="Mockup: the Figtree dashboard on a laptop resting on an orange chair" width="2000" height="1500" loading="lazy"><span class="credit">Mockup</span></span>
+      <span class="shot x-r5 fg-tall rv"><img src="/img/work/figtree/comp/br.jpg" alt="The Figtree favicon in a browser tab at figtreetechnology.co.uk" width="2400" height="1400" loading="lazy"></span>
+    </div>
+      <div class="grid cs-brief">
+      <p class="lab rv">Illustration</p>
+      <div class="copy rv">
+        <p>Real dashboards are dense and change all the time, so we drew the product instead: simplified cards, charts and maps in the brand colours, each animated to show what a feature does. They explain the platform faster than a screenshot and don't go out of date.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-full rv"><img src="/img/work/figtree/comp/ui.jpg" alt="Product cards floating over the orange: a map of London, unit stats, a void-days chart, search and filters" width="2400" height="1640" loading="lazy"></span>
+      <div class="fg-ui x-full rv">
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-dashboard.mp4" type="/video/mp4"></video><figcaption>Performance dashboard</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-insights.mp4" type="/video/mp4"></video><figcaption>Market insight</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-availability-2.mp4" type="/video/mp4"></video><figcaption>Availability &amp; pricing</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-approvals.mp4" type="/video/mp4"></video><figcaption>Approval workflows</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-pricing-rules-2.mp4" type="/video/mp4"></video><figcaption>Pricing strategies &amp; rules</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-rent-review-support.mp4" type="/video/mp4"></video><figcaption>Rent review tracking</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/features-custom-report.mp4" type="/video/mp4"></video><figcaption>Custom reports</figcaption></figure>
+        <figure><video data-auto muted loop playsinline preload="none" aria-hidden="true"><source src="/img/work/figtree/ui/figtree-icon.mp4" type="/video/mp4"></video><figcaption>Digital assistant</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <h2 class="sec-title"><span>The brand behind it</span></h2>
+    <div class="grid cs-brief">
+      <p class="lab rv">Logo</p>
+      <div class="copy rv">
+        <p>The wordmark is built from Gilroy Bold, heavy and plain, with one change: the dot of the i is a leaf. It's the only flourish in the logo, so it carries the whole idea of steady growth.</p>
+        <p>On its own the leaf becomes the icon, cut out of a rounded square. It's simple enough to read as a favicon and bold enough to sign off a slide.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-full rv"><img src="/img/work/figtree/comp/leaf.jpg" alt="Close-up of the wordmark: the dot of the i is a small orange leaf" width="2400" height="1520" loading="lazy"></span>
+      <span class="shot x-l7 rv"><img src="/img/work/figtree/comp/lock.jpg" alt="The wordmark in four colourways: on orange, charcoal, white and peach" width="2400" height="1800" loading="lazy"></span>
+      <p class="cap x-r-cap rv">Four colourways cover almost every use. The leaf stays orange wherever the background allows it.</p>
+      <span class="shot x-r8 rv"><img src="/img/work/figtree/comp/icons.jpg" alt="The leaf icon at 300, 150, 80, 40 and 20 pixels" width="2400" height="1280" loading="lazy"></span>
+    </div>
+  
+    <div class="grid cs-brief">
+      <p class="lab rv">Colour</p>
+      <div class="copy rv">
+        <p>Property technology defaults to blue. We went the other way, with an orange that feels like warm light rather than a warning sign. Peach gives it room to breathe, amber picks out highlights and a near-black charcoal carries the text.</p>
+        <p>It took a few rounds to get there. We tried electric blues, then golds and greens, then a family of sub-brands in orange, cyan and purple. Each round we cut back, until one colour family was left.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-full rv"><img src="/img/work/figtree/comp/col.jpg" alt="The palette: Figtree Orange #F15A24, Amber #FBB03B, Peach #FFD9C0 and Charcoal #212121" width="2400" height="1640" loading="lazy"></span>
+    </div>
+    <div class="grid routes">
+      <div class="fader-wrap rv">
+        <div class="fader" data-fader="2400" role="img" aria-label="Eight early directions for Figtree, cross-fading">
+          <img src="/img/work/figtree/routes/b1.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b2.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b3.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b4.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b5.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b6.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b7.jpg" alt="" width="1600" height="900" loading="lazy">
+          <img src="/img/work/figtree/routes/b8.jpg" alt="" width="1600" height="900" loading="lazy">
+        </div>
+        <span class="fader-count"></span>
+      </div>
+      <p class="cap rv">Early rounds: blue gradients, gold and green, and a sub-brand system for Rent, Build, Tech and Home. The leaf survived every one.</p>
+    </div>
+  
+    <div class="grid cs-brief">
+      <p class="lab rv">Typography</p>
+      <div class="copy rv">
+        <p>With the colour doing the shouting, the type stays calm. Circular Std Light sets every headline and paragraph, large and with plenty of space around it. Gilroy Bold appears only in the wordmark, so the logo never competes with the words around it.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-l8 rv"><img src="/img/work/figtree/comp/head.jpg" alt="The homepage headline, Optimise your rental pricing, in Circular Light on charcoal" width="2400" height="1520" loading="lazy"></span>
+    </div>
+  
+    <div class="grid cs-brief">
+      <p class="lab rv">Art direction</p>
+      <div class="copy rv">
+        <p>We didn't want photos of buildings. Instead the brand uses soft orange gradients with fine contour lines drawn over them, part map of rising ground, part rising chart. On screen they move slowly, like light shifting across a wall.</p>
+        <p>The glowing icon sits on top as the brand's signature image. In the product it turns into a spark wherever Figtree's assistant is working.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot fg-hero x-full fg-film rv">
+        <video data-auto muted loop playsinline preload="none" poster="/img/work/figtree/bg.jpg" aria-label="The moving textured gradient behind the website, with the glowing icon"><source src="/img/work/figtree/bg.mp4" type="/video/mp4"></video>
+        <img class="fg-icon" src="/img/work/figtree/icon-glow.png" alt="" width="1100" height="1100" loading="lazy">
+      </span>
+      <span class="shot x-l6 rv"><img src="/img/work/figtree/art/light.jpg" alt="Light streaks: an orange gradient study" width="1600" height="900" loading="lazy"></span>
+      <span class="shot x-r6 rv"><img src="/img/work/figtree/art/gradient.jpg" alt="A soft orange gradient with a white glow" width="1600" height="900" loading="lazy"></span>
+      <div class="x-r4 fg-leaf rv">
+        <video data-auto muted loop playsinline preload="none" aria-label="The Figtree icon turning into a spark and back"><source src="/img/work/figtree/ui/figtree-icon.mp4" type="/video/mp4"></video>
+        <p class="cap">The icon becomes a spark for the digital assistant.</p>
+      </div>
+    </div>
+  
+    <div class="grid cs-brief">
+      <p class="lab rv">Stationery</p>
+      <div class="copy rv">
+        <p>Business cards, a letterhead and a laptop sticker. The sticker carries the team's six principles on the back, from "Every detail matters" to "Build with people who understand the problem", so the brand's values travel with the people who wrote them.</p>
+      </div>
+    </div>
+    <div class="grid fg-ed">
+      <span class="shot x-full rv"><img src="/img/work/figtree/stationery.jpg" alt="Mockup: Figtree letterhead, business cards and a laptop sticker" width="2400" height="1500" loading="lazy"><span class="credit">Mockup</span></span>
+      <p class="cap x-l-cap rv">Six principles, printed small enough to stick on a laptop.</p>
+      <span class="shot x-r8 rv"><img src="/img/work/figtree/comp/stk.jpg" alt="The laptop sticker: Figtree on orange, with six principles on charcoal" width="2400" height="1640" loading="lazy"></span>
+    </div>
+  
+  </section>
+
+  <section class="ca-say cs-say" aria-label="In short">
+    <p class="ca-state" data-lines>Warm enough for a home. Sharp enough for a spreadsheet.</p>
+  </section>
+
+  <footer class="cs-next">
+    <div><span class="lab">Next project</span><a class="big" href="/before/work/bison/" data-rot>Bison Coffee ↘</a></div>
+    <a class="lab" href="https://wa.me/447542068942" target="_blank" rel="noopener" data-rot>Want something like this? Say hello ↗</a>
+  </footer>
+  <a class="fg-next rv" href="/before/work/bison/" aria-label="Next project: Bison Coffee"><img src="/img/work/bison/cup.jpg" alt="" width="2000" height="1092" loading="lazy"></a>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="foot-mark" aria-label="Extra ordinary"><span class="fm-avg" aria-hidden="true">Extra</span><span class="fm-joe" aria-hidden="true">Ordinary</span></p>
+  <div class="foot-cols">
+    <div class="fc"><h3>Studio</h3><p>Based in the UK</p><p><time class="foot-time">--:--</time> here right now</p></div>
+    <div class="fc"><h3>Say hello</h3><p><a href="mailto:letschat@joecallingham.com">letschat@joecallingham.com</a><br><a href="https://wa.me/447542068942" target="_blank" rel="noopener">WhatsApp ↗</a><br><a href="https://www.instagram.com/avgjoe.studio/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+    <div class="fc"><h3>Pages</h3><p><a href="/before/work/">Work</a><br><a href="/before/information/">Information</a><br><a href="/before/">Studio</a></p></div>
+    <div class="fc fc-side"><h3>Good to know</h3><p>We tell you where AI was used.<br>Your data stays yours.<br>If it's better by hand, it's done by hand.</p></div>
+    <section class="bk-home foot-bk fc" aria-label="Book a call">
+    <div class="bk-body"></div>
+    <div class="bk-done" hidden><h2 class="bk-big">Thanks.</h2><p class="bk-done-txt"></p></div>
+    </section>
+    <div class="foot-base"><p class="foot-tag">Avg Joe never lets the robot have the last word.</p><p class="foot-c">© 2026 Avg Joe</p></div>
+  </div>
+</footer>
+
+<a id="logo-avg" class="logo" href="/before/" aria-label="Avg Joe, home">Avg</a>
+<a id="logo-joe" class="logo" href="/before/" aria-hidden="true" tabindex="-1">Joe</a>
+<nav id="nav" aria-label="Main">
+  <div class="notch">
+    <a class="nb nb-x" href="/before/" data-k="home" data-rot>Studio</a>
+    <a class="nb here" href="/before/work/" data-k="work" data-rot>Work</a>
+    <a class="nb on" href="#book" data-k="studio" data-say="Book call" aria-haspopup="dialog" aria-controls="book" aria-expanded="false" data-rot><span class="say">Book call</span></a>
+    <a class="nb" href="/before/information/" data-k="info" data-rot>Info</a>
+    <span class="nb-x nb-soc"><a class="nb-ic" href="https://www.instagram.com/avgjoe.studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a><a class="nb-ic" href="https://wa.me/447542068942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a></span>
+  </div>
+</nav>
+
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="/before/page.js?v=20261127w"></script>
+<script src="/before/spray.js?v=20261126e1" defer></script>
+<script src="/before/notch.js?v=20261127f"></script>
+<script src="/before/booking.js?v=20261127w"></script>
+<script src="/before/transition.js?v=20261130x"></script>
+<script src="/before/footer.js?v=20261130x"></script>
+<script src="/before/credits.js?v=20261130x"></script>
+</body>
+</html>

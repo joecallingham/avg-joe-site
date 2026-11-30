@@ -1,0 +1,72 @@
+/* Work: the line, then a strip of projects that bends out at the screen's edges (work/carousel.js) */
+html.wc-page,html.wc-page body{height:100%;overflow:hidden;overscroll-behavior:none}
+.wc-page .foot{display:none}
+.wc{position:fixed;inset:0;background:var(--cream);touch-action:none;user-select:none;-webkit-user-select:none}
+
+/* the line: small and centred; its picture is where the first project opens from */
+.wc-say{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:.28em;
+  font-size:1.45rem;font-weight:500;line-height:1;letter-spacing:-.035em;white-space:nowrap;pointer-events:none}   /* sizes measured off Joe's mockup */
+.wc-w{display:inline-block;transition:opacity .5s cubic-bezier(.33,1,.68,1),transform .9s cubic-bezier(.65,0,.35,1)}
+.wc-w .craft{display:inline-block}
+.wc-slot{display:inline-block;width:1.5em;height:1em;border-radius:.12em;overflow:hidden;flex:none}
+.wc-slot img{display:block;width:100%;height:100%;object-fit:cover}
+.wc.go .wc-w{opacity:0}
+.wc.go .wc-w1{transform:translateX(-4em)}
+.wc.go .wc-w2{transform:translateX(4em)}
+
+/* the strip */
+.wc-track{position:absolute;inset:0}
+.wc-card{position:absolute;left:0;top:0;display:block;visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wc-card.on{visibility:visible}
+.wc-media{display:block;position:relative;width:100%;height:100%;background:#d9d4c8}
+.wc-media img,.wc-media svg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.wc-card[hidden]{display:none}
+.wc-track{transition:opacity .35s}
+
+/* filters above, the name below: they arrive once the strip has opened */
+.wc-filters,.wc-cap{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:translateY(.6rem);transition:opacity .6s cubic-bezier(.33,1,.68,1),transform .6s cubic-bezier(.33,1,.68,1)}
+.wc.open .wc-filters,.wc.open .wc-cap{opacity:1;transform:none}
+.wc-filters{display:flex;justify-content:center;gap:1.2rem}
+.wc-filters button{appearance:none;border:0;background:none;padding:.3rem 0;margin:0;font:inherit;font-size:.76rem;font-weight:500;letter-spacing:-.01em;color:rgba(11,11,11,.4);cursor:pointer;transition:color .25s}
+.wc-filters button:hover,.wc-filters button.on{color:var(--ink)}
+.wc-reel{position:relative;height:1.15em;font-size:1.5rem;font-weight:500;line-height:1.1;letter-spacing:-.035em;cursor:grab;touch-action:none}
+.wc-nm{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity,filter}
+.wc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wc-type{margin:.4rem 0 0;font-size:.74rem;letter-spacing:-.02em;color:rgba(11,11,11,.55);min-height:1.35em}
+.wc-type{transition:opacity .25s}
+.wc-cap.flip .wc-type{opacity:0}
+
+@media (max-width:760px){
+  .wc-say{font-size:1.75rem}
+  .wc-reel{font-size:2rem}
+  .wc-filters{gap:1.1rem}
+  .wc-filters button,.wc-type{font-size:var(--small)}
+}
+@media (prefers-reduced-motion:reduce){.wc-w,.wc-filters,.wc-cap{transition:none}}
+
+
+
+/* Grid / List: the list is every project as a row, like the clients on Information */
+.wc-track,.wc-edge,.wc-cap{transition:opacity .4s cubic-bezier(.33,1,.68,1)}
+.wc.list .wc-track,.wc.list .wc-edge,.wc.list .wc-cap{opacity:0;pointer-events:none}
+.wl{position:absolute;left:0;right:0;bottom:calc(var(--frame) + 3.6rem);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;-webkit-user-select:text;
+  border-top:1px solid var(--ink);opacity:0;transform:translateY(.8rem);transition:opacity .4s cubic-bezier(.33,1,.68,1),transform .4s cubic-bezier(.33,1,.68,1);scrollbar-width:none}
+.wl::-webkit-scrollbar{display:none}
+.wc.list .wl{opacity:1;transform:none}
+.wl-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:baseline;border-bottom:1px solid var(--ink);color:var(--ink);font-size:var(--small);font-weight:500;line-height:1.35;letter-spacing:-.02em}
+.wl-row > *{padding:.9rem 0 .8rem}
+.wl-name{grid-column:1/span 5;padding-left:var(--margin)}
+.wl-no{color:#8e8b86;margin-right:.8em}
+.wl-ind{grid-column:6/span 4;color:#8e8b86}
+.wl-more{grid-column:10/span 3;text-align:right;padding-right:var(--margin)}
+.wl-row.soon .wl-more{color:#8e8b86}
+a.wl-row:hover .wl-name{text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:760px){.wl{bottom:calc(var(--frame) + 4.6rem)}.wl-name{grid-column:1/span 8}.wl-ind{display:none}.wl-more{grid-column:9/span 4}}
+@media (prefers-reduced-motion:reduce){.wl,.wc-track,.wc-edge,.wc-cap{transition:none}}
+
+/* the frame: two cream notches over the strip (carousel.js draws and moves them) */
+.wc-frame{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;visibility:hidden;will-change:transform}
+.wc-frame path{fill:var(--notch-bg,var(--cream))}
+.wc-filters,.wc-cap,.wl{z-index:4}
+.wc-edge{display:none}
+html.wc-grown .notch-fill{visibility:hidden}   /* the growing shape takes over from the nav's notch */
