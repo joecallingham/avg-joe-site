@@ -927,3 +927,5 @@ html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
   main:has(> .sec-title:first-child){padding-top:var(--hdr)}
   main:has(> .sec-title:first-child) > .sec-title:first-child{top:0}
 }
+/* 30 Nov: nothing but the big Avg/Joe-style marks (Extra Ordinary, Featured Work, Made by Hand, Hand Picked) is bigger than the services wheel; the wheel's size and weight is the top step */
+@media (min-width:761px){.big{font-size:var(--fs-head);line-height:1.1}}
