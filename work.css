@@ -1229,3 +1229,6 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 .ii-copy{align-self:start;padding-top:.5vw}
 .ii-copy p{font-size:1.06rem;line-height:1.32;letter-spacing:-.02em}
 @media (max-width:760px){.ii-copy p{font-size:var(--fs-title)}}
+/* Information (30 Nov, take 2): Made by … Hand runs the full width under the film; the intro is back in About Us */
+.ii .ii-mark{grid-column:1/-1;justify-content:space-between;font-size:9.4vw}
+@media (max-width:760px){.ii .ii-mark{font-size:12.4vw}}

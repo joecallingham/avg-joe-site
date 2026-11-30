@@ -76,7 +76,7 @@
   /* ---------- nav: Studio brings up the drum machine and says so ---------- */
   const say = $('.say'), studio = $('.nb[data-k="studio"]');
   let beatOpen = false, beatLoading = false, hovering = false;
-  const setSay = () => { const c = document.documentElement.classList; const t = c.contains('bk-on') ? (c.contains('navtop') && c.contains('bk-dirty') ? 'Send ↘' : 'Close') : hovering ? 'Pick a time' : 'Book call'; if (say.textContent !== t) { say.textContent = t; letters(say); } };
+  const setSay = () => { const c = document.documentElement.classList; const t = c.contains('bk-on') ? (c.contains('navtop') && c.contains('bk-dirty') ? 'Send ↘' : 'Close') : hovering ? 'Pick a time' : 'Book a Call'; if (say.textContent !== t) { say.textContent = t; letters(say); } };
   function loadBeat(cb) {
     if (window.AvgBeat) return cb();
     addEventListener('avgbeat-ready', cb, { once: true });

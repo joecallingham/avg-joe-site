@@ -195,7 +195,7 @@
   /* ---------- nav: stays on Studio ---------- */
   // The middle button talks: its words change with where you are (and with what you hover).
   // the middle of the notch always books a call now (hovering it says "Pick a time")
-  const SAYS = { top: 'Scroll down', big: 'Book call', wheel: 'Book call', pick: 'Book call', work: 'Book call', end: 'Book call', soon: 'Book call', play: 'Pick a time', beat: 'Book call', info: 'Book call' };
+  const SAYS = { top: 'Scroll down', big: 'Book a Call', wheel: 'Book a Call', pick: 'Book a Call', work: 'Book a Call', end: 'Book a Call', soon: 'Book a Call', play: 'Pick a time', beat: 'Book a Call', info: 'Book a Call' };
   let saying = 'Studio', sayTl = null, hoverSay = null;
   function say(text) {
     { const c = document.documentElement.classList; if (c.contains('bk-on')) text = c.contains('navtop') && c.contains('bk-dirty') ? 'Send ↘' : 'Close'; }   // while the form is open, the middle button closes it (?top: sends it once they've typed)
