@@ -1258,3 +1258,19 @@ html.cs4-lit .fw7-all,html.cs4-lit2 .fw7-no{color:var(--ink)}
 html.home-dark #s-cases,html.home-dark .fw7,html.home-dark .cs4{background:var(--ink)}
 html.home-dark .cs4-txt h2{color:var(--cream)}
 html.home-dark.cs4-lit .fw7-all,html.home-dark.cs4-lit2 .fw7-no{color:var(--cream)}
+/* 30 Nov (Joe): one rounded window 4px in from the screen edges; the pictures run edge to edge inside it with no gaps or frames of their own (main.js clips them) */
+@media (min-width:761px){
+  .fw7{padding:0;gap:0}
+  .fw7-pic{height:100vh;height:100svh;border-radius:0}
+  .cs4-pics{gap:0}
+  .cs4-pic:not(.cs4-lead){margin:0;border-radius:0}
+  .fw7-title{left:calc(4px + var(--margin))}
+  .fw7-all{right:calc(4px + 1.4rem)}
+  .fw7-nav{right:calc(4px + 1.4rem);bottom:calc(4px + 2rem)}
+  .cs4-txt h2{bottom:calc(4px + 2rem);right:calc(4px + 1.4rem)}
+}
+/* the frame: one rounded window 4px in from the screen edges, drawn over the pictures (they run edge to edge beneath it); its right edge moves across for the case studies */
+.fw7-frame{display:none}
+@media (min-width:761px){
+  .fw7-frame{display:block;position:absolute;top:4px;left:4px;bottom:4px;right:var(--fr,4px);border-radius:18px;box-shadow:0 0 0 12px var(--ink);pointer-events:none}
+}

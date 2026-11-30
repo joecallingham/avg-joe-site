@@ -778,13 +778,18 @@
   }
 })();
 
+// the screen window (Joe, 30 Nov): pictures are clipped to a rounded window 4px in from the screen edges, so the frame stays put and they move within it
+window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), H = innerHeight;
+  if (r.bottom < -10 || r.top > H + 10) return;
+  const t = Math.max(0, 4 - r.top), b = Math.max(0, r.bottom - (H - 4)), l = Math.max(0, 4 - r.left), rr = Math.max(0, r.right - (innerWidth - rightPx));
+  el.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 18px)`; };
 // Home Case Studies (1 Dec, Joe): the Featured Work movement. The film fills the screen while "Case Studies" and View more rise to the middle; then the frame
 // crops in from the right to three columns, uncovering the right column; then the pictures scroll up with no gaps. The copy changes line by line as each
 // picture reaches the middle (up going forwards, down going back), the list lights the current study and View more's link follows
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), fwNo = document.querySelector('.fw7-no'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
+    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), fwNo = document.querySelector('.fw7-no'), ov = document.querySelector('.fw7-ov'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
   const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
@@ -835,7 +840,8 @@
     const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
     panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
-    film.style.clipPath = PH.matches ? '' : `inset(12px ${(12 + e * W / 3).toFixed(1)}px 12px 12px round 22px)`;   // framed, and the frame crops in from the right
+    film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * W / 3).toFixed(1)}px 0 0)`;   // the film crops to the copy column...
+    if (ov) ov.style.setProperty('--fr', PH.matches ? '4px' : (4 + e * W / 3).toFixed(1) + 'px');   // ...and the frame's right edge comes across with it
     { const R = document.documentElement, done = lead.getBoundingClientRect().top < H * 0.5;
       R.classList.toggle('fw7-done', done); R.classList.toggle('cs4-lit2', e > 0.98);
       if (done && fwNo) fwNo.textContent = String(cur + 1).padStart(2, '0'); }   // the held number follows the case study
@@ -898,11 +904,13 @@
   if (!pics.length) return;
   let cur = -1, raf = 0;
   const light = p => { if (p === cur) return; cur = p; navs.forEach((a, i) => a.classList.toggle('on', i === p)); };
-  const tick = () => { raf = 0; if (document.documentElement.classList.contains('fw7-done')) return;
+  const tick = () => { raf = 0;
+    if (document.documentElement.classList.contains('fw7-done')) return;
     const H = innerHeight; let p = 0; pics.forEach(el => { if (el.getBoundingClientRect().top <= H / 2) p = +el.dataset.p || 0; });
     light(p); no.textContent = String(p + 1).padStart(2, '0'); };
   pics.forEach(el => el.addEventListener('pointerenter', () => light(+el.dataset.p || 0)));
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const hk = () => window.__avg && __avg.lenis ? __avg.lenis.on('scroll', () => { cancelAnimationFrame(raf); raf = 0; tick(); }) : setTimeout(hk, 300); hk();
   addEventListener('scroll', ask, { passive: true });
   const sc = document.getElementById('s-cases'); sc && sc.addEventListener('scroll', ask, { passive: true });
   tick();
