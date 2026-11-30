@@ -894,3 +894,15 @@ html.cases-off #s-cases > :not(.cases-tail){pointer-events:auto}
 #nav .nb,#nav .nb-ic,#nav .nb.on,#nav .nb:hover,#nav .nb-ic:hover,html.intro-dark #nav .nb,html.intro-dark #nav .nb-ic{color:#fff}
 /* Work (30 Nov): no filter column; the projects run the full width of the screen */
 .wk-fw .fw-body{grid-template-columns:1fr}
+/* ---- Home (30 Nov): everything above Featured Work is inverted: ink ground, cream type. Featured Work, the case studies and the footer stay cream ---- */
+html.home-dark,html.home-dark body,html.home-dark #stage{background:var(--ink)}
+html.home-dark #s-line,html.home-dark #s-big,html.home-dark #s-wheel,html.home-dark #wheel-list li{color:var(--cream)}
+html.home-dark #wheel-desc{color:rgba(241,238,231,.62)}
+html.home-dark .swallow{filter:invert(1) sepia(.12) brightness(.95)}
+html.home-dark .more-pill{background:var(--cream);color:var(--ink)}
+html.home-dark #wheel-bg{background:radial-gradient(45% 40% at 50% 105%,rgba(248,235,225,.10) 0%,rgba(248,235,225,0) 70%)}
+html.home-dark #veil{background:var(--ink)}
+html.home-dark .foot{background:var(--cream)}
+html.home-dark #s-cases{background:linear-gradient(to bottom,rgba(241,238,231,0) 0,rgba(241,238,231,.85) 22vh,var(--cream) 38vh)}
+/* Avg and Joe read on both grounds: white with a difference blend turns cream on the dark and near-black on the cream */
+html.home-dark .logo{color:#fff;mix-blend-mode:difference}
