@@ -27,3 +27,7 @@ html.navtop .bk .bk-go{display:none}
 html.navtop .bk .bk-form > .bk-foot{margin-top:1rem!important}
 html.navtop .bk .bk-say{max-width:15em;margin:0 auto}
 html.navtop .bk .bk-br{display:none}
+/* the notch at the top is the default on desktop now (30 Nov): Information opens straight on Made by Hand and the picture, no label over it */
+html.navtop .info-label{display:none}
+html.navtop main:has(> .sec-title:first-child){padding-top:var(--hdr)}   /* a page that opens on a held title starts below the notch, so nothing is hidden under it */
+html.navtop main:has(> .sec-title:first-child) > .sec-title:first-child{top:0}
