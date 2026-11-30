@@ -51,10 +51,12 @@
     if (dest) {
       pin = parseFloat(getComputedStyle(list).getPropertyValue('--st-js')) || 50;
       // phones: Steps is pulled up by Listen's graphic height, so Listen's text rises on the same scroll as the image
-      run.style.marginBottom = phone() ? -box.offsetHeight + 'px' : '';
-      if (phone()) list.style.setProperty('--c1', firstStep.querySelector('.st-copy').offsetHeight + 'px');   // Listen's text height, for the hold before 02 arrives   // phones: Listen's picture sits exactly on the Digital picture, so it carries on up as one image
+      // phones: no second picture. The Digital picture itself rises, holds under the title and Listen's text slides over it (tick)
+      run.style.marginBottom = phone() ? '0px' : '';
+      if (phone()) list.style.setProperty('--c1', firstStep.querySelector('.st-copy').offsetHeight + 'px');   // Listen's text height, for the hold before 02 arrives
       // one crop for every pattern here: sized by width, so a taller frame shows more of it rather than a bigger one
-      const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = Math.min(box.offsetHeight || w, dh || w);
+      const boxSeen = box.offsetHeight + Math.min(0, parseFloat(getComputedStyle(box).bottom) || 0);   // phones: the part above the screen's foot
+      const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = phone() ? boxSeen : Math.min(box.offsetHeight || w, dh || w);
       unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
       rise = phone() ? 0 : 0.3 * Math.max(0, boxTop - pin);         // desktop: how far the pattern drifts up on the way
       const vb = up => `0 ${(vy + up * unit).toFixed(1)} 1000 ${vH.toFixed(1)}`;
@@ -107,12 +109,12 @@
     // ---- the hand-off into Listen
     if (!dest) return;
     const st = stick.getBoundingClientRect().top;                      // 0 while the section holds, negative as it leaves
-    if (phone()) {   // phones: no fly-down. Listen's picture must sit exactly on the Digital one, so it reads as one image rising; if a phone measures it off, line it up once here
+    if (phone()) {   // phones: the Digital picture itself carries on up, holds under the title while Listen's text slides over it, then leaves with 02
       flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(box, 'off', false); flag(dest, 'off', false);
-      const b = box.getBoundingClientRect(), d = dest.getBoundingClientRect();
-      if (st < 0 && d.top > pin + 1 && d.top < H && b.bottom > 0 && Math.abs(d.top - b.top) > 1) {
-        run.style.marginBottom = ((parseFloat(run.style.marginBottom) || 0) - (d.top - b.top)).toFixed(1) + 'px';
-      }
+      const natural = box.getBoundingClientRect().top - (box._dy || 0);
+      const s2 = firstStep.nextElementSibling ? firstStep.nextElementSibling.getBoundingClientRect().top : pin;
+      const dy = st < 0 ? Math.max(0, Math.min(pin, s2) - natural) : 0;
+      if (Math.abs(dy - (box._dy || 0)) > 0.25 || (dy === 0 && box._dy)) { box._dy = dy; box.style.transform = dy ? `translate3d(0,${dy.toFixed(1)}px,0)` : ''; }
       return;
     }
     const d = dest.getBoundingClientRect();

@@ -1175,3 +1175,20 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .wd-sec .st-facts{margin-top:var(--s3)}
 }
 .wd-sec .st-txt{line-height:1.2}   /* a touch more leading on the big lines (Joe, 30 Nov) */
+/* phones (30 Nov, take 3): no second picture. The Digital picture runs on below the screen, so as What We Do lets go it keeps coming up
+   as one image; wd.js holds it under the title while Listen's text slides over it, then it leaves with 02 */
+@media (max-width:760px){
+  .wd .wd-stick{overflow-x:clip;overflow-y:visible}
+  .wd .wd-pics{bottom:-80svh}
+  .wd-sec .st:first-child .st-pat{display:none}
+  .wd-sec .st:first-child::after{height:calc(125svh - var(--st-js,90px))}
+  .wd-sec .st:nth-child(2){margin-top:calc(-1 * var(--c1,420px))}
+}
+@media (max-width:760px){.wd-sec .st:first-child{margin-top:calc(62svh - var(--st-js,90px))}}   /* Listen's text only arrives once the Digital picture has settled under the title */
+/* phones (30 Nov): more room inside each ruled line; text blocks get more space on top and a little less at the foot */
+@media (max-width:760px){
+  .wd-sec .st-facts div{padding:.85rem 0}
+  .st-facts div{padding:2.6vw 0}
+  .wd-sec .st-copy{padding-top:var(--s3);padding-bottom:calc(var(--s3) * .7)}
+}
+@media (max-width:760px){.wd-sec .st-copy{min-height:52svh}}
