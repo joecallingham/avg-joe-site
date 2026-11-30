@@ -5,7 +5,7 @@
   const logos = [...document.querySelectorAll('.logo')], foot = document.getElementById('foot');
   if (!logos.length || !foot) return;
   const MQ = matchMedia('(min-width: 761px)'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = RM ? 0 : 420;
+  const T = RM ? 0 : 560;
   let down = false, busy = 0, want = false;
   const xOf = el => (el.style.translate || '0px').split(' ')[0] || '0px';
   const setY = (el, y, anim) => {
@@ -31,7 +31,7 @@
   };
   const check = () => {
     if (!MQ.matches) { if (down) { down = false; logos.forEach(el => setY(el, 0, false)); } return; }
-    const hit = document.elementFromPoint(innerWidth * 0.3, innerHeight * 0.55), on = !!(hit && hit.closest('#foot'));   // the footer really is on screen there (Home keeps it behind the work until the end)
+    const hit = document.elementFromPoint(innerWidth * 0.3, innerHeight * 0.75), on = !!(hit && hit.closest('#foot'));   // the footer really is on screen there (Home keeps it behind the work until the end)
     want = on; if (on !== down) go(on);
   };
   let raf = 0; const q = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
