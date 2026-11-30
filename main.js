@@ -462,9 +462,9 @@
     endPx = pxOf(END);
     // a see-through tail after the last case study, so it scrolls all the way up under the held Case Studies bar before the
     // title and bar move off; the footer shows through the tail, exactly as when the section slid up
-    const tail = $('.cases-tail'), mk = $('.fw-mark'), cbar = $('.cases-over > .sec-title'), bkh = $('.bk-home');
+    const tail = $('.cases-tail'), mk = null, cbar = $('.cases-over > .sec-title'), bkh = $('.bk-home');
     let T = 0; held = 0;
-    if (tail && mk && cbar) { tail.style.height = '0px'; const pinned = (parseFloat(getComputedStyle(mk).top) || 0) + mk.offsetHeight + cbar.offsetHeight - 1; held = pinned; T = Math.max(0, Math.round(el.cases.clientHeight - (bkh && el.cases.contains(bkh) ? bkh.offsetHeight : 0) - pinned)); const lc = [...el.cases.querySelectorAll('article.case')].pop(); if (lc) T += Math.max(0, Math.round(lc.getBoundingClientRect().bottom - tail.getBoundingClientRect().top));   // the last case study's box runs past the tail's start: add that, so all of it clears the bar
+    if (tail && cbar) { tail.style.height = '0px'; const pinned = (parseFloat(getComputedStyle(cbar).top) || 0) + cbar.offsetHeight - 1;   // the Case Studies bar now holds on its own at the top held = pinned; T = Math.max(0, Math.round(el.cases.clientHeight - (bkh && el.cases.contains(bkh) ? bkh.offsetHeight : 0) - pinned)); const lc = [...el.cases.querySelectorAll('article.case')].pop(); if (lc) T += Math.max(0, Math.round(lc.getBoundingClientRect().bottom - tail.getBoundingClientRect().top));   // the last case study's box runs past the tail's start: add that, so all of it clears the bar
       tail.style.height = T + 'px'; }
     room = Math.max(0, el.cases.scrollHeight - el.cases.clientHeight - T);
     sroom = room + T;
@@ -776,39 +776,31 @@
   }
 })();
 
-// Home Featured Work: rows stack under the held title like the Work page; the last picture runs to the foot of the screen
+// Home Featured Work (30 Nov): the title and View all hold mid-screen. The Bison film fills the screen while the title rises, then its frame crops in from the
+// right (the cream column and the project names are uncovered underneath), then the projects scroll on; each name lights as its picture passes the middle
 (() => {
-  const sec = document.querySelector('.featured'), title = document.querySelector('.fw-mark'), stack = sec && sec.querySelector('.hf-stack');
-  if (!title || !stack) return;
-  const rows = [...stack.querySelectorAll('.hf')], scroller = document.getElementById('s-cases');
-  let base = 0, th = 0, raf = 0; const pic = document.querySelector('.fw-pic');
-  const pin = () => {
-    title.style.top = ''; base = parseFloat(getComputedStyle(title).top) || 0; th = title.getBoundingClientRect().height;
-    const bar = stack.querySelector('.hf-bar'), bh = bar ? bar.getBoundingClientRect().height : 36;
-    stack.style.setProperty('--hf-top', (base + th - 1).toFixed(2) + 'px');
-    stack.style.setProperty('--hf-bar', bh.toFixed(2) + 'px');
-    rows.forEach((r, i) => r.style.setProperty('--i', i));
-    stack.dataset.bar = bh;
-    { const cb = document.querySelector('.cases-over > .sec-title'); if (cb) (scroller || sec).style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px');  if (scroller) scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }   // the Case Studies bar, so the title lets go with it
-    (scroller || sec).style.setProperty('--fw-side', (base + th - 1).toFixed(2) + 'px');   // Good to know holds just under the big title
-    const wrap = title.parentElement; wrap.style.setProperty('--fwt', th.toFixed(2) + 'px'); wrap.style.setProperty('--fwb', base.toFixed(2) + 'px');   // the picture holds until the title reaches its place
-    tick();
-  };
+  const sec = document.querySelector('.fw2'), head = sec && sec.querySelector('.fw2-head');
+  if (!sec || !head) return;
+  const lead = sec.querySelector('.fw2-lead'), film = lead && lead.querySelector('.fwp-in'), all = sec.querySelector('.fw2-all'),
+    pics = [...sec.querySelectorAll('.fw2-pic')], links = [...sec.querySelectorAll('.fw2-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
+  let raf = 0, cur = -1, h = 0;
+  const pin = () => { h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
+    const cb = document.querySelector('.cases-over > .sec-title'); if (cb && scroller) { scroller.style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px'); scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }
+    tick(); };
   const tick = () => {
     raf = 0;
-    const off = 0;   // the stack no longer lifts: it holds and the case studies slide up over it
-    title.style.top = (base + off).toFixed(1) + 'px';
-    stack.style.setProperty('--hf-off', off.toFixed(1) + 'px');
-    if (pic) { const pb = pic.getBoundingClientRect().bottom, tr = title.getBoundingClientRect(), tx = title.querySelector('.fm-avg'), mid = tx ? (() => { const r = tx.getBoundingClientRect(); return r.top + r.height / 2; })() : tr.top + tr.height / 2;
-      title.classList.toggle('on-pic', pb > tr.top + 1);    // see-through while any of the picture is behind it, so the picture scrolls on off the top
-      title.classList.toggle('pic-ink', pb > mid);         // white words while the picture is behind them
-      // parallax, like the footer: the projects sit behind the picture and rise a little slower than it, so they're uncovered as it slides off
-      const lag = pb > tr.bottom ? -0.3 * (pb - tr.bottom) : 0;
-      sec.style.transform = lag ? `translate3d(0,${lag.toFixed(1)}px,0)` : ''; }
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = H * 0.7;
+    const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / crop)), e = p * p * (3 - 2 * p);   // eased
+    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
+    const edge = W * (1 - e / 3), ar = all.getBoundingClientRect();
+    all.classList.toggle('pic-ink', edge > ar.left && film.getBoundingClientRect().bottom > ar.top + ar.height / 2);   // white while the film is behind it
+    let on = -1; pics.forEach((el, i) => { const r = (i === 0 ? film : el).getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) on = i; });
+    if (on < 0) on = (pics[0] && (pics[0] === lead ? film : pics[0]).getBoundingClientRect().top > H / 2) ? 0 : pics.length - 1;
+    if (on !== cur) { cur = on; links.forEach((a, i) => a.classList.toggle('on', i === on)); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
   scroller && scroller.addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', (f => { let w = innerWidth; return () => { if (innerWidth === w && matchMedia('(pointer: coarse)').matches) return; w = innerWidth; f(); }; })(pin)); document.fonts && document.fonts.ready.then(pin);
+  addEventListener('resize', pin); document.fonts && document.fonts.ready.then(pin);
   pin();
 })();
