@@ -1143,3 +1143,9 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .wd-sec .st-pat{height:auto;aspect-ratio:3/2}
   .wd-sec .st-facts{margin-top:var(--s2)}
 }
+/* phones (30 Nov): text first, picture under it, so each step's text rises over the previous picture and holds under the What We Do title */
+@media (max-width:760px){
+  .wd-sec .st-copy{grid-row:1}
+  .wd-sec .st-pat{grid-row:2;border-bottom:0;border-top:1px solid var(--ink)}
+}
+@media (max-width:760px){.wd-sec .steps4{position:relative;z-index:4}}   /* the step cards ride over the held What We Do picture */

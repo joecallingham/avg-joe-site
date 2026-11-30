@@ -51,7 +51,7 @@
     if (dest) {
       pin = parseFloat(getComputedStyle(list).getPropertyValue('--st-js')) || 50;
       // phones: Steps is pulled up by Listen's graphic height, so Listen's text rises on the same scroll as the image
-      run.style.marginBottom = phone() ? -dest.getBoundingClientRect().height + 'px' : '';
+      run.style.marginBottom = phone() ? -(innerHeight - pin) + 'px' : '';   // phones: Listen's text rises over the held What We Do picture and pins under the title
       // one crop for every pattern here: sized by width, so a taller frame shows more of it rather than a bigger one
       const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = Math.min(box.offsetHeight || w, dh || w);
       unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
@@ -105,6 +105,7 @@
     }
     // ---- the hand-off into Listen
     if (!dest) return;
+    if (phone()) { flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(box, 'off', false); flag(dest, 'off', false); return; }   // phones: no fly-down, the text slides over instead
     const st = stick.getBoundingClientRect().top;                      // 0 while the section holds, negative as it leaves
     const d = dest.getBoundingClientRect();
     const going = st < 0 && d.top > pin + 0.5 && d.top < H;             // What We Do is leaving and Listen hasn't settled
