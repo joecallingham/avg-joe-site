@@ -784,7 +784,7 @@
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
+    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
   const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
@@ -842,8 +842,16 @@
       if (!m || r.bottom < -50 || r.top > H + 50) return;
       const y = el === lead ? Math.min(H, Math.max(0, -r.top)) * 0.3 : Math.min(2 * H, Math.max(0, H - r.top)) * 0.15;
       m.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; });
-    let idx = 0; pics.forEach((el, i) => { const r = (el === lead ? film : el).getBoundingClientRect(); if (r.top <= H / 2) idx = i; });   // the picture at the middle of the screen
-    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx;
+    // between studies (Joe, 2 Dec): the study's colour sweeps up over the copy, the copy changes underneath, then the colour pulls away upwards while the
+    // next study's colour rises from below to the middle. Scrubbed by the next picture coming up the screen
+    let k = 0, q = 0;
+    for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.95 - t) / (H * 0.7))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
+    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, a = sm(q / 0.45), b = sm((q - 0.45) / 0.45), c = sm((q - 0.5) / 0.5);
+    cols.forEach((l, i) => { let top = 100, bot = 0;
+      if (i === k) { top = 50 * (1 - a); bot = 100 * b; } else if (i === k + 1 && q > 0) { top = 100 - 50 * c; }
+      l.style.clipPath = `inset(${top.toFixed(2)}% 0 ${bot.toFixed(2)}% 0)`; });
+    const idx = Math.min(txts.length - 1, k + (q >= 0.45 ? 1 : 0));
+    if (idx !== cur) { txts.forEach((t, i) => { t.classList.remove('out-up', 'out-down'); t.classList.toggle('in', i === idx); }); cur = idx;
       navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };

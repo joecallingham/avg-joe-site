@@ -1130,3 +1130,16 @@ html.home-dark #wheel-bg{background:none!important}
   #pj-nav a.on,#pj-nav a:hover{color:#fff}
 }
 html.home-dark #s-cases{background:var(--ink)}   /* black behind the projects as they slide up over the categories (no light edge) */
+/* 2 Dec: each study has a colour in the lower half of the cream column; between studies it sweeps up over the copy, then pulls away as the next rises (main.js) */
+.cs4-cols{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cs4-panel > .cs4-cols{opacity:1!important;translate:none!important;transition:none!important}
+.cs4-cols i{position:absolute;inset:0;background:var(--c);clip-path:inset(100% 0 0 0)}
+.cs4-cols i:first-child{clip-path:inset(50% 0 0 0)}
+.cs4-nav{z-index:2}
+.cs4-li{transition:none!important}
+@media (min-width:761px){
+  .cs4 .cs4-head2{mix-blend-mode:normal;top:calc(50vh + 1.6rem);top:calc(50svh + 1.6rem)}
+  .cs4-more,.cs4-more.pic-ink{color:var(--ink)}
+  .cs4-nav a{color:rgba(10,10,10,.45)}
+  .cs4-nav a.on,.cs4-nav a:hover{color:var(--ink)}
+}
