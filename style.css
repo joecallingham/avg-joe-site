@@ -1274,3 +1274,5 @@ html.home-dark.cs4-lit .fw7-all,html.home-dark.cs4-lit2 .fw7-no{color:var(--crea
 @media (min-width:761px){
   .fw7-frame{display:block;position:absolute;top:4px;left:4px;bottom:4px;right:var(--fr,4px);border-radius:18px;box-shadow:0 0 0 12px var(--ink);pointer-events:none}
 }
+/* 30 Nov (Joe): the featured pictures stick at the top and the next slides up over the last */
+@media (min-width:761px){ .fw7-pic{position:sticky;top:0} }
