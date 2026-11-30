@@ -785,7 +785,7 @@
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
     pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = 0, h = 0, cropLen = 1;
+  let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1;
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
@@ -800,12 +800,13 @@
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     cropLen = H * 0.7;
-    lead.style.height = (H + (H / 2 - h / 2) + (PH.matches ? 0 : cropLen)) + 'px';   // the film holds while the title rises and the frame crops in
+    rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides all the way up to near the top
+    lead.style.height = (H + rise1 + (PH.matches ? 0 : cropLen)) + 'px';   // the film holds while the title rises and the cream column comes up
     txts.forEach(split); tick();
   };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2;
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = rise1;
     const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
     panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
