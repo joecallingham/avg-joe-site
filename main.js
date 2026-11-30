@@ -808,6 +808,7 @@
     const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
     film.style.clipPath = e ? `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)` : '';   // crops to two of the three columns
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
+    more.style.opacity = PH.matches ? '' : e.toFixed(3); more.style.pointerEvents = PH.matches || e > 0.5 ? '' : 'none';   // View more only appears as the cream column is revealed
     more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
     title.classList.toggle('on-cream', !pics.some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));
     // parallax: each picture's content moves slower than its frame (it carries 30vh of spare picture above), so the pictures pass with depth

@@ -1061,3 +1061,21 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   #logo-avg{font-size:var(--fs-sm)}
   #logo-joe{font-size:calc(var(--fs-sm) * 1.16)}
 }
+/* 2 Dec: sizes and spacing measured from Joe's Case Studies mock (ratios against the live page at the same width) */
+@media (min-width:761px){
+  #logo-avg{font-size:1.42rem}
+  #logo-joe{font-size:calc(1.42rem * 1.16)}
+  #nav .nb,html.navtop #nav .nb{font-size:1.14rem}
+  .cs4-head{font-size:1.4rem}
+  .cs4-more{font-size:.88rem}
+  .cs4-no{top:5.4rem;font-size:.85rem}
+  .cs4-txt h2{top:8.05rem;font-size:min(2.07rem,4.1vh)}
+  .cs4-nav{font-size:1.12rem}
+}
+/* 2 Dec: cream column spacing measured from Joe's mock (its screen is 2000x1050, so the same proportions as 1440x756) */
+@media (min-width:761px){
+  .cs4-no{left:1.6rem;top:5.9rem}
+  .cs4-txt h2{left:1.6rem;right:1.4rem;top:8rem;font-size:min(2.05rem,3.9vh);line-height:1.19}
+  .cs4-nav{left:1.6rem;right:1.4rem;bottom:2.5rem}
+  .cs4-head2 .cs4-more{padding-left:1.6rem}
+}
