@@ -1002,12 +1002,7 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   .fw2-lead .fwp-in{width:100%}
   .cases-over > .sec-title{top:3.4rem!important}
 }
-/* 4-column grid (1 Dec): the desktop notch's words sit on the column centres: Work in column 2, Info in column 3, Book a Call on the middle line */
-@media (min-width:761px){
-  #nav .notch,html.navtop #nav .notch{grid-template-columns:repeat(4,1fr);justify-items:center}
-  #nav .notch > .nb[data-k="work"]{grid-area:1 / 1 / 2 / 3}
-  #nav .notch > .nb[data-k="studio"]{grid-area:1 / 2 / 2 / 4}
-  #nav .notch > .nb[data-k="info"]{grid-area:1 / 3 / 2 / 5}
+/* 1 Dec: the notch's words spread evenly across its flat underside (three equal parts), not tied to the column centres */
 }
 /* 1 Dec: Avg, Joe and the notch words on desktop are the size of Featured Work / View all */
 @media (min-width:761px){
