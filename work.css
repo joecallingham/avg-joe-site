@@ -1286,3 +1286,8 @@ a.wg-card:hover .wg-media img,a.wg-card:hover .wg-media video{transform:scale(1.
   .wg-grid{grid-template-columns:1fr;gap:10px}
   .wg-no,.wg-name{font-size:4.4vw}
 }
+/* 30 Nov (Joe): each card's number and name hold in the middle of the screen while the card passes, then hand over to the next row; every fifth card is wide */
+.wg-card{overflow:clip}
+.wg-lab{position:sticky;top:calc(50vh - 1.6rem);top:calc(50svh - 1.6rem);z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 1.3rem}
+.wg-lab .wg-no,.wg-lab .wg-name{position:static}
+@media (min-width:761px){ .wg-grid > .wg-card:nth-child(5n+4){grid-column:span 2;aspect-ratio:auto} }
