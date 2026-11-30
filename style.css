@@ -1222,3 +1222,4 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4-no,.cs4-panel.shown .cs4-no{left:1.4rem;right:auto;font-size:1.4rem;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);line-height:1.2}
   .cs4-panel > .cs4-nav{left:1.4rem}
 }
+.cs4-pics{gap:.75rem}   /* 3 Dec: a small gap between the case study pictures again */
