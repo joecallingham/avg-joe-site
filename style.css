@@ -970,39 +970,34 @@ html.home-dark #s-cases{background:var(--cream)}   /* the picture now leads the 
 html.home-dark .fw-side{background:var(--cream)}
 html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:none!important}   /* the see-through title doesn't hide the picture from the corners */
 
-/* Featured Work v3 (1 Dec, Joe's mock): three columns on cream. Pictures in the first two (the second staggered), names at the foot of the third;
-   title + View all held mid-screen; the Bison film crops in from the right to the first column */
-.fw2{position:relative;z-index:1;background:var(--cream);color:var(--ink)}   /* its own layer, so Case Studies slides over the held title and names */
-.fw2-head{position:sticky;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);z-index:8;display:grid;grid-template-columns:repeat(3,1fr);align-items:baseline;pointer-events:none;
-  margin-top:calc(100vh - var(--fwt,3rem));margin-top:calc(100svh - var(--fwt,3rem));font-size:1.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+/* Featured Work v2 (30 Nov, Joe's mock): two columns; title + View all held mid-screen; the Bison film crops in from the right to uncover the names column */
+.fw2{position:relative}
+.fw2-head{position:sticky;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);z-index:8;display:grid;grid-template-columns:3fr 1fr;align-items:baseline;pointer-events:none;
+  margin-top:calc(100vh - var(--fwt,3rem));margin-top:calc(100svh - var(--fwt,3rem));font-size:1.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}   /* starts at the foot of the film */
 .fw2-title{margin:0;padding:0 var(--margin);font:inherit;color:#fff;display:flex;gap:.28em}
 .fw2-title .fm-joe{font-weight:300;letter-spacing:-.02em}
-.fw2-title.on-cream{color:var(--ink)}
-.fw2-all{grid-column:3;justify-self:end;padding:0 var(--margin);color:var(--ink);pointer-events:auto}
+.fw2-all{justify-self:end;padding:0 var(--margin);color:var(--ink);pointer-events:auto}
 .fw2-all.pic-ink{color:#fff}
 .fw2-all:hover{text-decoration:underline;text-underline-offset:.18em}
-.fw2-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.75rem;margin-top:-100vh;margin-top:-100svh;background:var(--cream)}
-.fw2-col{display:flex;flex-direction:column;gap:.75rem}
-.fw2-c2{padding-top:var(--c2,40vh)}
-.fw2-pic{display:block;height:72vh;height:72svh;overflow:hidden}
-.fw2-c2 .fw2-pic{height:88vh;height:88svh}
+.fw2-body{display:grid;grid-template-columns:3fr 1fr;margin-top:-100vh;margin-top:-100svh;background:var(--cream)}
+.fw2-pics{display:flex;flex-direction:column;gap:.75rem}
+.fw2-pic{display:block;height:92vh;height:92svh;overflow:hidden}
 .fw2-pic img{display:block;width:100%;height:100%;object-fit:cover}
-.fw2-lead{position:relative;z-index:2;overflow:visible}
-.fw2-lead .fwp-in{position:sticky;top:0;display:block;width:100vw;height:100vh;height:100svh;background:var(--ink)}
+/* the film: holds while the title rises (half a screen) and the frame crops (0.7 of a screen), then scrolls on */
+.fw2-lead{position:relative;z-index:2;overflow:visible;height:calc(220vh - var(--fwt,3rem) / 2);height:calc(220svh - var(--fwt,3rem) / 2)}
+.fw2-lead .fwp-in{position:sticky;top:0;display:block;width:133.3334%;height:100vh;height:100svh;background:var(--ink)}
 .fw2-lead video{display:block;width:100%;height:100%;object-fit:cover}
 .fw2-side{display:flex;flex-direction:column;justify-content:flex-end}
-.fw2-nav{position:sticky;bottom:var(--s2);max-width:24em;padding:0 var(--margin) 0 var(--gutter,1.4rem);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.fw2-nav{position:sticky;bottom:var(--s2);padding:0 var(--margin) 0 var(--gutter,1.4rem);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
 .fw2-nav a{color:rgba(10,10,10,.32);transition:color .35s ease}
 .fw2-nav a.on,.fw2-nav a:hover{color:var(--ink)}
 .cases-over > .sec-title{top:var(--hdr,3rem)!important}
 @media (max-width:760px){
   .fw2-head{grid-template-columns:1fr auto;font-size:4.4vw}
-  .fw2-all{grid-column:2}
   .fw2-all,.fw2-all.pic-ink{color:#fff}
   .fw2-body{grid-template-columns:1fr}
   .fw2-side{display:none}
-  .fw2-c2{padding-top:.75rem}
-  .fw2-pic,.fw2-c2 .fw2-pic{height:70svh}
+  .fw2-pic{height:70svh}
   .fw2-lead{height:calc(150svh - var(--fwt,3rem) / 2)}
   .fw2-lead .fwp-in{width:100%}
   .cases-over > .sec-title{top:3.4rem!important}
@@ -1014,6 +1009,3 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   #logo-avg,#logo-joe{font-size:1.1rem}
   #nav .nb{font-size:1.1rem}
 }
-/* 1 Dec: a cream cap fills the strip above the held Case Studies bar (under Avg, Joe and the notch), so the Featured Work title and names never show through */
-#s-cases .cases-over > .sec-title::before{content:'';display:block!important;position:absolute;left:0;right:0;bottom:100%;height:calc(var(--hdr,3rem) + 2px);background:var(--cream)}
-@media (max-width:760px){#s-cases .cases-over > .sec-title::before{height:calc(3.4rem + 2px)}}

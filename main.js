@@ -776,32 +776,30 @@
   }
 })();
 
-// Home Featured Work (1 Dec, three columns): the title and View all hold mid-screen. The Bison film fills the screen while the title rises, then its frame crops in
-// from the right to the first column, uncovering the second (staggered) picture column and the names in the third; each name lights as one of its pictures
-// passes the middle of the screen
+// Home Featured Work (30 Nov): the title and View all hold mid-screen. The Bison film fills the screen while the title rises, then its frame crops in from the
+// right (the cream column and the project names are uncovered underneath), then the projects scroll on; each name lights as its picture passes the middle
 (() => {
   const sec = document.querySelector('.fw2'), head = sec && sec.querySelector('.fw2-head');
   if (!sec || !head) return;
-  const lead = sec.querySelector('.fw2-lead'), film = lead && lead.querySelector('.fwp-in'), c1 = sec.querySelector('.fw2-c1'),
+  const lead = sec.querySelector('.fw2-lead'), film = lead && lead.querySelector('.fwp-in'), all = sec.querySelector('.fw2-all'),
     pics = [...sec.querySelectorAll('.fw2-pic')], links = [...sec.querySelectorAll('.fw2-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = -1, h = 0, cropLen = 1;
-  const pin = () => {
-    const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
-    const rise = H / 2 - h / 2; cropLen = H * 0.7;
-    lead.style.height = PH.matches ? '' : (H + rise + cropLen) + 'px';            // the film holds while the title rises and the frame crops in
-    sec.style.setProperty('--c2', PH.matches ? '0px' : (rise + cropLen + 4.4 * parseFloat(getComputedStyle(document.documentElement).fontSize)) + 'px');   // the second column's first picture sits just under the notch as the crop finishes, staggered against the first
+  let raf = 0, cur = -1, h = 0;
+  let top = 0, cropLen = 1;
+  const pin = () => { h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
+    top = parseFloat(getComputedStyle(head).top) || 0;
+    cropLen = Math.max(innerHeight * 0.7, innerHeight - h - top - (innerHeight / 2 - h / 2));
+    lead.style.height = (innerHeight + (innerHeight / 2 - h / 2) + cropLen) + 'px';   // the film holds while the title rises to the middle and the frame crops in
     const cb = document.querySelector('.cases-over > .sec-title'); if (cb && scroller) { scroller.style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px'); scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }
     tick(); };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2;
-    const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
-    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * (W - c1.getBoundingClientRect().right)).toFixed(1)}px 0 0)`;   // crops to the first column
-    const ar = sec.querySelector('.fw2-all').getBoundingClientRect(), fr = film.getBoundingClientRect(), edge = fr.left + fr.width - (PH.matches ? 0 : e * (W - c1.getBoundingClientRect().right));
-    sec.querySelector('.fw2-all').classList.toggle('pic-ink', edge > ar.left && fr.bottom > ar.top + ar.height / 2 && fr.top < ar.top);   // white while the film is behind it
-    let on = 0, best = -1; pics.forEach(el => { const r = (el === lead ? film : el).getBoundingClientRect(), w = el === lead ? Math.min(r.width, edge - r.left) : r.width, a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) * Math.max(0, w); if (a > best) { best = a; on = +el.dataset.p || 0; } });   // the picture filling most of the screen
-    const tt = sec.querySelector('.fw2-title').getBoundingClientRect(), ty = tt.top + tt.height / 2;
-    sec.querySelector('.fw2-title').classList.toggle('on-cream', ![...c1.querySelectorAll('.fw2-pic')].some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));   // black once no picture is behind it
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = cropLen;   // the frame crops in once the title is in the middle
+    const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / crop)), e = p * p * (3 - 2 * p);   // eased
+    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;   // crops to three of the four columns
+    const edge = W * (1 - e / 4), ar = all.getBoundingClientRect();
+    all.classList.toggle('pic-ink', edge > ar.left && film.getBoundingClientRect().bottom > ar.top + ar.height / 2);   // white while the film is behind it
+    let on = -1; pics.forEach((el, i) => { const r = (i === 0 ? film : el).getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) on = i; });
+    if (on < 0) on = (pics[0] && (pics[0] === lead ? film : pics[0]).getBoundingClientRect().top > H / 2) ? 0 : pics.length - 1;
     if (on !== cur) { cur = on; links.forEach((a, i) => a.classList.toggle('on', i === on)); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
