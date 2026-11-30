@@ -776,39 +776,43 @@
   }
 })();
 
-// Home Case Studies (1 Dec): the film fills the screen, crops in from the right to three columns (uncovering the right column), then each scroll step
-// slides the pictures sideways one study along while the copy changes line by line (up going forwards, down going back)
+// Home Case Studies (1 Dec, Joe): the Featured Work movement. The film fills the screen while "Case Studies" and View more rise to the middle; then the frame
+// crops in from the right to three columns, uncovering the right column; then the pictures scroll up with no gaps. The copy changes line by line as each
+// picture reaches the middle (up going forwards, down going back), the list lights the current study and View more's link follows
 (() => {
-  const sec = document.querySelector('.cs3'); if (!sec) return;
-  const frame = sec.querySelector('.cs3-frame'), track = sec.querySelector('.cs3-track'), txts = [...sec.querySelectorAll('.cs3-txt')], n = sec.querySelectorAll('.cs3-slide').length,
+  const sec = document.querySelector('.cs4'); if (!sec) return;
+  const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'),
+    pics = [...sec.querySelectorAll('.cs4-pic')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  const CROP = 0.8, STEP = 0.9, TAIL = 0.4, navs = [...sec.querySelectorAll('.cs3-nav a')], more = sec.querySelector('.cs3-more');
-  let raf = 0, cur = 0;
+  let raf = 0, cur = 0, h = 0, cropLen = 1;
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
-    t.querySelectorAll('.cs3-no, h2').forEach(el => {
-      if (!el.dataset.src) el.dataset.src = el.innerHTML;
-      el.innerHTML = el.dataset.src;
-      const host = el.querySelector('a') || el, words = host.textContent.trim().split(/\s+/);
-      host.innerHTML = words.map(w => `<span class="cw">${w}</span>`).join(' ');
+    t.querySelectorAll('.cs4-no, h2').forEach(el => {
+      if (!el.dataset.src) el.dataset.src = el.textContent.trim();
+      el.innerHTML = el.dataset.src.split(/\s+/).map(w => `<span class="cw">${w}</span>`).join(' ');
       const lines = []; let top = null;
-      host.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
-      host.innerHTML = lines.map(l => `<span class="cs3-ln"><span class="cs3-li">${l.join(' ')}</span></span>`).join('');
+      el.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
+      el.innerHTML = lines.map(l => `<span class="cs4-ln"><span class="cs4-li">${l.join(' ')}</span></span>`).join('');
     });
-    t.querySelectorAll('.cs3-li').forEach((li, i) => li.style.setProperty('--i', i));
+    t.querySelectorAll('.cs4-li').forEach((li, i) => li.style.setProperty('--i', i));
   };
   const show = (t, from) => { t.classList.remove('in', 'out-up', 'out-down'); t.classList.add(from); t.offsetWidth; t.classList.remove(from); t.classList.add('in'); };
-  const pin = () => { const H = innerHeight; sec.style.height = (H * (1 + CROP + (n - 1) * STEP + TAIL)) + 'px'; txts.forEach(split); tick(); };
-  const ss = x => x * x * (3 - 2 * x), cl = x => Math.min(1, Math.max(0, x));
+  const pin = () => {
+    const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
+    cropLen = H * 0.7;
+    lead.style.height = (H + (H / 2 - h / 2) + (PH.matches ? 0 : cropLen)) + 'px';   // the film holds while the title rises and the frame crops in
+    txts.forEach(split); tick();
+  };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -sec.getBoundingClientRect().top;
-    const e = ss(cl(s / (H * CROP)));
-    frame.style.clipPath = PH.matches ? `inset(0 0 ${(e * 42).toFixed(2)}% 0)` : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;
-    const q = Math.min(n - 1, Math.max(0, (s - H * CROP) / (H * STEP))), k = Math.floor(q), f = q - k;
-    const pos = q;   // follows the scroll directly, no hold at each study (Joe: the hold felt sticky)
-    track.style.transform = `translate3d(${(-pos * W).toFixed(1)}px,0,0)`;
-    const idx = Math.round(pos);
-    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (more && navs[idx]) more.href = navs[idx].getAttribute('href'); }
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2;
+    const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
+    film.style.clipPath = e ? `inset(0 ${(e * 25).toFixed(3)}% 0 0)` : '';
+    const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 4), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
+    more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
+    title.classList.toggle('on-cream', !pics.some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));
+    let idx = 0; pics.forEach((el, i) => { const r = (el === lead ? film : el).getBoundingClientRect(); if (r.top <= H / 2) idx = i; });   // the picture at the middle of the screen
+    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx;
+      navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });

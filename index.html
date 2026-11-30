@@ -7,8 +7,8 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261201t">
-<script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=16">')}}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=20261201v">
+<script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=17">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
 <body>
@@ -56,30 +56,26 @@
     <!-- featured work: the title holds, the projects stack beneath it like the Work page -->
     <div class="fw-wrap">
     <!-- the big pair, like the footer, with a sprayed doodle between; it holds while three projects slide up beneath it on the left, and Good to know stays still on the right -->
-    <!-- Case Studies (1 Dec, Joe's mock): the film fills the screen, then crops in from the right to three columns, uncovering the right column (number, copy,
-         View more, the list of studies). Scrolling on slides the pictures sideways; the copy changes line by line, the list lights the current study and
-         View more stays put while its link changes -->
-    <section class="cs3" aria-label="Case studies">
-      <div class="cs3-pin">
-        <div class="cs3-copy">
-          <div class="cs3-txt in"><p class="cs3-no">01</p><h2>Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</h2></div>
-          <div class="cs3-txt"><p class="cs3-no">02</p><h2>Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</h2></div>
-          <div class="cs3-txt"><p class="cs3-no">03</p><h2>620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</h2></div>
-          <a class="cs3-more" href="/work/bison/">View more ↘</a>
-          <nav class="cs3-nav" aria-label="Case studies">
+    <!-- Case Studies (1 Dec, Joe): the film fills the screen while "Case Studies" and View more rise to the middle; the frame crops in from the right to three
+         columns, uncovering the right column (number, copy, list of studies); then the pictures scroll up with no gaps and the copy changes line by line -->
+    <section class="cs4" aria-label="Case studies">
+      <div class="cs4-head"><h3 class="cs4-title">Case Studies</h3><a class="cs4-more" href="/work/bison/">View more ↘</a></div>
+      <div class="cs4-body">
+        <div class="cs4-pics">
+          <div class="cs4-pic cs4-lead"><a class="fwp-in" href="/work/bison/" tabindex="-1" aria-hidden="true"><video src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video></a></div>
+          <a class="cs4-pic" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/boon-sign.jpg" alt="" width="2200" height="1004" loading="lazy" style="object-position:42% 50%"></a>
+          <a class="cs4-pic" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/620-clean.jpg" alt="" width="1800" height="1805" loading="lazy"></a>
+        </div>
+        <aside class="cs4-side"><div class="cs4-panel">
+          <div class="cs4-txt in"><p class="cs4-no">01</p><h2>Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</h2></div>
+          <div class="cs4-txt"><p class="cs4-no">02</p><h2>Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</h2></div>
+          <div class="cs4-txt"><p class="cs4-no">03</p><h2>620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</h2></div>
+          <nav class="cs4-nav" aria-label="Case studies">
             <a class="on" href="/work/bison/">↘ Bison Coffee Company</a>
             <a href="/work/">↘ Brewed by Boon <span>design system &amp; art direction</span></a>
             <a href="/work/">↘ 620 Tennis <span>Branding &amp; booking automation system</span></a>
           </nav>
-        </div>
-        <div class="cs3-frame">
-          <div class="cs3-track">
-            <div class="cs3-slide"><video src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bison Coffee: mountain film"></video></div>
-            <div class="cs3-slide"><img src="img/boon-sign.jpg" alt="Brewed by Boon sign" width="2200" height="1004" loading="lazy" style="object-position:42% 50%"></div>
-            <div class="cs3-slide"><img src="img/620-clean.jpg" alt="Kids playing football at a 620 camp" width="1800" height="1805" loading="lazy"></div>
-          </div>
-        </div>
-        <h3 class="cs3-title">Case Studies</h3>
+        </div></aside>
       </div>
     </section>
 
@@ -124,9 +120,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="main.js?v=20261201m"></script>
+<script src="main.js?v=20261201n"></script>
 <script src="spray.js?v=20261126e1" defer></script>
-<script src="notch.js?v=20261201a"></script>
+<script src="notch.js?v=20261201b"></script>
 <script src="booking.js?v=20261127w"></script>
 <script src="transition.js?v=20261130x"></script>
 <script src="footer.js?v=20261130x"></script>

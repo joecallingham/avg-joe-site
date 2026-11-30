@@ -32,7 +32,7 @@ html.navtop .info-label{display:none}
 html.navtop main:has(> .sec-title:first-child){padding-top:var(--hdr)}   /* a page that opens on a held title starts below the notch, so nothing is hidden under it */
 html.navtop main:has(> .sec-title:first-child) > .sec-title:first-child{top:0}
 /* desktop notch (30 Nov): wide, three words only (Work, Book a Call, Info) at the size of Avg, spread evenly */
-html.navtop #nav .notch{width:calc(50vw + 4.06rem);height:2.9rem;--flank:.7;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:2.03rem;padding-right:2.03rem}
+html.navtop #nav .notch{width:calc(50vw + 5.22rem);height:2.9rem;--flank:.9;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:2.61rem;padding-right:2.61rem}
 html.navtop #nav .notch > .nb[data-k="home"],html.navtop #nav .nb-soc{display:none}
 html.navtop #nav .nb{font-size:1.4rem;letter-spacing:-.03em;line-height:1.2}
 html.navtop #nav .nb{font-size:var(--fs-ui,.95rem)}   /* 1 Dec: one small size for Avg, Joe, the notch words and the Case Studies labels */
