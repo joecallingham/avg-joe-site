@@ -339,7 +339,8 @@
   let shown = -2, lastWheelV = null;
   function onTime() {
     const t = tl.time();
-    document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
+    document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);
+    document.documentElement.classList.toggle('pj-wheel', t > 3.55);   // the project list shows from the categories onwards   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
     if (wp.v !== lastWheelV) { lastWheelV = wp.v; layoutWheel(); }        // the wheel only redraws when it turns
     // The frame's size and position come straight from the timeline (no measuring the page).
     const w = gsap.getProperty(el.hero, 'width'), h = gsap.getProperty(el.hero, 'height');
@@ -786,7 +787,7 @@
     pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
-  const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...sec.querySelectorAll('.cs4-pre-nav a')];
+  const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
   const plight = p => { if (p !== preOn) { preOn = p; pnavs.forEach((a, i) => a.classList.toggle('on', i === p)); } };
   pps.forEach(el => el.addEventListener('pointerenter', () => plight(+el.dataset.p || 0)));   // hovering a project lights its name
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
@@ -826,7 +827,10 @@
       let best = -1, on = 0; pps.forEach(el => { const r = el.getBoundingClientRect(), a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)); if (a > best) { best = a; on = +el.dataset.p || 0; } });
       if (sRaw > P1 - H * 0.3) on = 0;   // the film (Bison) once it arrives
       if (!preEl.matches(':hover')) plight(on);
-    } else if (film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
+      c1s.style.transform = `translate3d(0,${(Math.max(0, sRaw + H) * 0.16).toFixed(1)}px,0)`;   // the left column drifts a little slower than the middle one
+    }
+    document.documentElement.classList.toggle('pj-past', !pre || sRaw > P1 + X * 0.25);   // the project list leaves as the film opens up
+    if (pre && sRaw >= pre && film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
     const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise * 0.55) / cropLen)), e = p * p * (3 - 2 * p);
     panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;

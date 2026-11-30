@@ -1118,3 +1118,15 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 }
 .cs4{display:flow-root}   /* keeps the title row's top margin inside the section (it was collapsing through and shifting the whole section) */
 .cs4 .cs4-head2{margin-top:calc(-1 * var(--fwt,3rem))}   /* the View more row sits over the title row's start, not below it */
+/* 2 Dec: no glow under the categories, so they flow straight into the black projects */
+html.home-dark #wheel-bg{background:none!important}
+/* the project list (desktop): fixed in the third column from the categories until the film opens */
+#pj-nav{display:none}
+@media (min-width:761px){
+  #pj-nav{display:block;position:fixed;left:calc(200vw / 3 + 4px);right:0;top:calc(100vh - 7.5rem);top:calc(100svh - 7.5rem);z-index:30;padding:0 1.4rem 0 1.6rem;
+    font-size:1.12rem;font-weight:500;letter-spacing:-.02em;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .5s ease}
+  html.pj-wheel:not(.pj-past):not(.foot-in) #pj-nav{opacity:1;pointer-events:auto}
+  #pj-nav a{color:rgba(241,238,231,.4);transition:color .35s ease}
+  #pj-nav a.on,#pj-nav a:hover{color:#fff}
+}
+html.home-dark #s-cases{background:var(--ink)}   /* black behind the projects as they slide up over the categories (no light edge) */
