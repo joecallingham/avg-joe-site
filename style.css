@@ -1254,3 +1254,7 @@ html.cs4-lit .fw7-all,html.cs4-lit2 .fw7-no{color:var(--ink)}
   .fw7-all{right:calc(12px + 1rem)}
   .fw7-pic{height:80svh}
 }
+/* Home all dark (Joe): the big sentence, categories, Featured Work frame and the case studies column on black with light type */
+html.home-dark #s-cases,html.home-dark .fw7,html.home-dark .cs4{background:var(--ink)}
+html.home-dark .cs4-txt h2{color:var(--cream)}
+html.home-dark.cs4-lit .fw7-all,html.home-dark.cs4-lit2 .fw7-no{color:var(--cream)}
