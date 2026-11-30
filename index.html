@@ -7,7 +7,7 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261202l">
+<link rel="stylesheet" href="style.css?v=20261202m">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=18">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -56,22 +56,25 @@
     <!-- featured work: the title holds, the projects stack beneath it like the Work page -->
     <div class="fw-wrap">
     <!-- the big pair, like the footer, with a sprayed doodle between; it holds while three projects slide up beneath it on the left, and Good to know stays still on the right -->
-    <!-- Case Studies (1 Dec, Joe): the film fills the screen while "Case Studies" and View more rise to the middle; the frame crops in from the right to three
-         columns, uncovering the right column (number, copy, list of studies); then the pictures scroll up with no gaps and the copy changes line by line -->
-    <section class="cs4" aria-label="Case studies">
-      <div class="cs4-head"><h3 class="cs4-title">Case Studies</h3></div>
-      <div class="cs4-head cs4-head2"><a class="cs4-more" href="/work/bison/">View more ↘</a></div>
-      <div class="cs4-body">
-        <div class="cs4-pics">
-          <div class="cs4-pic cs4-lead"><a class="fwp-in" href="/work/bison/" tabindex="-1" aria-hidden="true"><video src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video></a></div>
-          <a class="cs4-pic" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/boon-sign.jpg" alt="" width="2200" height="1004" loading="lazy" style="object-position:42% 50%"></a>
-          <a class="cs4-pic" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/620-clean.jpg" alt="" width="1800" height="1805" loading="lazy"></a>
+    <!-- Featured Work (2 Dec, Joe): the film fills the screen while "Featured Work" and View all rise to the top; then the film shrinks (like the intro picture)
+         into a portrait box in the middle column, and the other pictures slide up into the first two columns. The third column lists the jobs; hovering a
+         picture lights its job -->
+    <section class="fw5" aria-labelledby="fw5-title">
+      <div class="fw5-head"><h3 class="fw5-title" id="fw5-title">Featured Work</h3></div>
+      <div class="fw5-head fw5-head2"><a class="fw5-all" href="/work/">View all ↘</a></div>
+      <div class="fw5-body">
+        <div class="fw5-col fw5-c1">
+          <a class="fw5-pic" data-p="1" href="/work/" aria-label="Brewed by Boon"><img src="img/boon-sign.jpg" alt="" width="2200" height="1004" loading="lazy" style="object-position:42% 50%"></a>
+          <a class="fw5-pic" data-p="2" href="/work/" aria-label="620 Tennis"><img src="img/620-clean.jpg" alt="" width="1800" height="1805" loading="lazy"></a>
+          <a class="fw5-pic" data-p="0" href="/work/bison/" aria-label="Bison Coffee"><img src="img/bison.jpg" alt="" width="1100" height="1650" loading="lazy"></a>
         </div>
-        <aside class="cs4-side"><div class="cs4-panel">
-          <div class="cs4-txt in"><p class="cs4-no">01</p><h2>Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">02</p><h2>Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">03</p><h2>620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</h2></div>
-          <nav class="cs4-nav" aria-label="Case studies">
+        <div class="fw5-col fw5-c2">
+          <div class="fw5-lead"><div class="fw5-stage"><a class="fw5-film fw5-pic fwp-in" data-p="0" href="/work/bison/" aria-label="Bison Coffee"><video src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video></a></div></div>
+          <a class="fw5-pic fw5-after" data-p="2" href="/work/" aria-label="620 Tennis"><img src="img/620.jpg" alt="" loading="lazy"></a>
+          <a class="fw5-pic" data-p="1" href="/work/" aria-label="Brewed by Boon"><img src="img/boon-van.jpg" alt="" loading="lazy"></a>
+        </div>
+        <aside class="fw5-side"><div class="fw5-panel">
+          <nav class="fw5-nav" aria-label="Featured work">
             <a class="on" href="/work/bison/">↘ Bison Coffee Company</a>
             <a href="/work/">↘ Brewed by Boon <span>design system &amp; art direction</span></a>
             <a href="/work/">↘ 620 Tennis <span>Branding &amp; booking automation system</span></a>
@@ -121,7 +124,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="main.js?v=20261202f"></script>
+<script src="main.js?v=20261202g"></script>
 <script src="spray.js?v=20261126e1" defer></script>
 <script src="notch.js?v=20261201c"></script>
 <script src="booking.js?v=20261127w"></script>

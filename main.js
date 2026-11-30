@@ -777,50 +777,40 @@
   }
 })();
 
-// Home Case Studies (1 Dec, Joe): the Featured Work movement. The film fills the screen while "Case Studies" and View more rise to the middle; then the frame
-// crops in from the right to three columns, uncovering the right column; then the pictures scroll up with no gaps. The copy changes line by line as each
-// picture reaches the middle (up going forwards, down going back), the list lights the current study and View more's link follows
+// Home Featured Work (2 Dec, Joe): the film fills the screen while the title rises to the top; then it shrinks (like the intro picture) into a portrait box in
+// the middle column, and the other pictures slide up into the first two columns. The third column lists the jobs; hovering a picture lights its job
 (() => {
-  const sec = document.querySelector('.cs4'); if (!sec) return;
-  const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
-    scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = 0, h = 0, cropLen = 1;
-  const split = t => {   // each line of the copy in its own mask, so it can slide on its own
-    t.querySelectorAll('.cs4-no, h2').forEach(el => {
-      if (!el.dataset.src) el.dataset.src = el.textContent.trim();
-      el.innerHTML = el.dataset.src.split(/\s+/).map(w => `<span class="cw">${w}</span>`).join(' ');
-      const lines = []; let top = null;
-      el.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
-      el.innerHTML = lines.map(l => `<span class="cs4-ln"><span class="cs4-li">${l.join(' ')}</span></span>`).join('');
-    });
-    t.querySelectorAll('.cs4-li').forEach((li, i) => li.style.setProperty('--i', i));
-  };
-  const show = (t, from) => { t.classList.remove('in', 'out-up', 'out-down'); t.classList.add(from); t.offsetWidth; t.classList.remove(from); t.classList.add('in'); };
+  const sec = document.querySelector('.fw5'); if (!sec) return;
+  const head = sec.querySelector('.fw5-head'), title = sec.querySelector('.fw5-title'), lead = sec.querySelector('.fw5-lead'), film = sec.querySelector('.fw5-film'),
+    c1 = sec.querySelector('.fw5-c1'), c2 = sec.querySelector('.fw5-c2'), after = sec.querySelector('.fw5-after'),
+    pics = [...sec.querySelectorAll('.fw5-pic')], navs = [...sec.querySelectorAll('.fw5-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
+  let raf = 0, h = 0, rise = 1, shrink = 1, box = null;
+  const ss = x => x * x * (3 - 2 * x), cl = x => Math.min(1, Math.max(0, x));
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
-    cropLen = H * 0.7;
-    lead.style.height = (H + (H / 2 - h / 2) + (PH.matches ? 0 : cropLen)) + 'px';   // the film holds while the title rises and the frame crops in
-    txts.forEach(split); tick();
+    const top = parseFloat(getComputedStyle(head).top) || 0;
+    rise = Math.max(1, H - h - top); shrink = PH.matches ? 1 : H * 0.8;
+    const cr = c2.getBoundingClientRect();
+    box = { x: cr.left - sec.getBoundingClientRect().left, y: H * 0.067, w: cr.width, h: H * 0.79 };   // the portrait box: the middle column, under the notch
+    lead.style.height = PH.matches ? (H + rise) + 'px' : (H + rise + shrink) + 'px';                   // the film holds while the title rises and the film shrinks
+    film.style.left = PH.matches ? '0px' : -box.x + 'px';                                               // the stage sits in the middle column; the film starts at the screen's left edge
+    sec.style.setProperty('--after', PH.matches ? '0px' : (-(H - (box.y + box.h)) + 12) + 'px');        // the next picture follows the box with the usual gap
+    sec.style.setProperty('--c1top', PH.matches ? '0px' : (rise + shrink * 0.55 + H * 0.35) + 'px');     // the first column's pictures slide up while the film shrinks
+    tick();
   };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2;
-    const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise) / cropLen)), e = p * p * (3 - 2 * p);
-    panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
-    const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
-    const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
-    more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
-    title.classList.toggle('on-cream', !pics.some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));
-    // parallax: each picture's content moves slower than its frame (it carries 30vh of spare picture above), so the pictures pass with depth
-    pics.forEach(el => { const r = (el === lead ? film : el).getBoundingClientRect(), m = el === lead ? fm : el.querySelector('img');
-      if (!m || r.bottom < -50 || r.top > H + 50) return;
-      const y = el === lead ? Math.min(H, Math.max(0, -r.top)) * 0.3 : Math.min(2 * H, Math.max(0, H - r.top)) * 0.15;
-      m.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; });
-    let idx = 0; pics.forEach((el, i) => { const r = (el === lead ? film : el).getBoundingClientRect(); if (r.top <= H / 2) idx = i; });   // the picture at the middle of the screen
-    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx;
-      navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top;
+    if (!PH.matches && box) {
+      const e = ss(cl((s - rise) / shrink));
+      const x = -box.x * (1 - e), y = box.y * e, w = W + (box.w - W) * e, hh = H + (box.h - H) * e;   // full screen -> the box (left is relative to the middle column)
+      film.style.left = x.toFixed(1) + 'px'; film.style.top = y.toFixed(1) + 'px'; film.style.width = w.toFixed(1) + 'px'; film.style.height = hh.toFixed(1) + 'px';
+    }
+    const tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2, tx = tr.left + 10;
+    title.classList.toggle('on-cream', !pics.some(el => { const r = el.getBoundingClientRect(); return r.top < ty && r.bottom > ty && r.left < tx && r.right > tx; }));   // black once no picture is behind it
   };
+  const light = p => navs.forEach((a, i) => a.classList.toggle('on', i === p));
+  pics.forEach(el => el.addEventListener('pointerenter', () => light(+el.dataset.p || 0)));   // hovering a picture lights its job
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
   scroller && scroller.addEventListener('scroll', ask, { passive: true });
