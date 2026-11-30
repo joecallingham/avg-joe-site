@@ -864,6 +864,7 @@
   // a gentle lock (Joe, 2 Dec): when the scroll comes to rest near a study's picture, glide it into place full screen
   let idleT = 0, snapping = false;
   const snap = () => {
+    return;   // off (Joe, 2 Dec): the projects scroll freely, no settling
     const L = window.__avg && __avg.lenis; if (!L || snapping || PH.matches) return;
     if (Math.abs(L.velocity || 0) > 1.2) return;
     const H = innerHeight; let best = null;

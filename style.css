@@ -1193,3 +1193,10 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4-panel .cs4-nav a,.cs4-panel.lit .cs4-nav a{color:rgba(10,10,10,.4)}
   .cs4-panel .cs4-nav a.on,.cs4-panel .cs4-nav a:hover{color:var(--ink)}
 }
+/* 2 Dec: half-and-half version to compare: film on the left half, cream on the right half */
+@media (min-width:761px){
+  .cs4-head,.cs4-body{grid-template-columns:1fr 1fr}
+  .cs4-lead .fwp-in{width:200%}
+  .cs4-head2 .cs4-more,.cs4-head2 .cs4-more.shown{padding-left:2.6rem}
+  .cs4-panel > .cs4-nav{left:2.6rem;right:auto;max-width:25rem}
+}
