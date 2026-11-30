@@ -44,7 +44,7 @@
   // Services on the wheel, each with the work that pops in beside it.
   // x/y are % of the screen, w is rem, ar is width/height. href is ready for case-study links.
   const SERVICES = [
-    { name: 'AI Content',      desc: "We art direct every frame, then AI handles the production, so your imagery and film keep up with how often you post.", works: [] },
+    { name: 'AI Production',   desc: "We art direct every frame, then AI handles the production, so your imagery and film keep up with how often you post.", works: [] },
     { name: 'Art Direction',   desc: "We set the look of every shoot, campaign and drop, so each frame feels like it came from the same hand.", works: [] },
     { name: 'Branding',        desc: "We find what makes you you, then shape it into a name, a mark and a voice people remember.", works: [] },
     { name: 'Design',          desc: "We curate every typeface, colour and grid around your brand, then build it into a design system that grows with you.", works: [] },
