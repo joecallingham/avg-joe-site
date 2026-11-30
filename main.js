@@ -782,7 +782,7 @@
   const sec = document.querySelector('.cs3'); if (!sec) return;
   const frame = sec.querySelector('.cs3-frame'), track = sec.querySelector('.cs3-track'), txts = [...sec.querySelectorAll('.cs3-txt')], n = sec.querySelectorAll('.cs3-slide').length,
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  const CROP = 0.8, STEP = 1.1, TAIL = 0.4, navs = [...sec.querySelectorAll('.cs3-nav a')], more = sec.querySelector('.cs3-more');
+  const CROP = 0.8, STEP = 0.9, TAIL = 0.4, navs = [...sec.querySelectorAll('.cs3-nav a')], more = sec.querySelector('.cs3-more');
   let raf = 0, cur = 0;
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
     t.querySelectorAll('.cs3-no, h2').forEach(el => {
@@ -805,7 +805,7 @@
     const e = ss(cl(s / (H * CROP)));
     frame.style.clipPath = PH.matches ? `inset(0 0 ${(e * 42).toFixed(2)}% 0)` : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;
     const q = Math.min(n - 1, Math.max(0, (s - H * CROP) / (H * STEP))), k = Math.floor(q), f = q - k;
-    const pos = k + ss(cl((f - 0.3) / 0.7));   // each study holds a moment, then slides
+    const pos = q;   // follows the scroll directly, no hold at each study (Joe: the hold felt sticky)
     track.style.transform = `translate3d(${(-pos * W).toFixed(1)}px,0,0)`;
     const idx = Math.round(pos);
     if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (more && navs[idx]) more.href = navs[idx].getAttribute('href'); }
