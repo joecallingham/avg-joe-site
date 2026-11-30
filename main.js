@@ -381,7 +381,7 @@
     }
     // the frame's corners round off gradually as it moves away from filling the screen
     const fullness = Math.min(1, w / geo.full);
-    put(el.hero, 'borderRadius', (Math.round(Math.min(0.16 * Math.min(w, h), Math.max(1.1 * rem(), (1 - fullness) * 1.8 * geo.r)) * 2) / 2) + 'px');
+    put(el.hero, 'borderRadius', (Math.round(Math.min(0.16 * Math.min(w, h), (1 - fullness) * 1.8 * geo.r) * 2) / 2) + 'px');
     // work pops in beside whichever word is in focus
     const wv = Math.round(wp.v);
     const wi = t > 3.6 && wv >= 0 && wv <= SERVICES.length - 1 ? wv : -1;
