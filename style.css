@@ -1306,3 +1306,7 @@ html.fw7-done .fw7-ctl{opacity:0;pointer-events:none}
   .cs4-pic:not(.cs4-lead){margin:0;border-radius:28px}
   .cs4-lead + .cs4-pic{margin-top:0}
 }
+/* 30 Nov (Joe): one frame. The lead frame holds the chosen project's picture (crossfade); the others follow as cards; the chosen one's card is left out */
+.cs4-lead .fwp-in .lm{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;opacity:0;transition:opacity .7s ease;transform:none!important}
+.cs4-lead .fwp-in .lm.on{opacity:1}
+.cs4-card.sel{display:none}

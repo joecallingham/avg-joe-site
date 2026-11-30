@@ -89,7 +89,7 @@
 
   /* odd bits of photography get a sprayed mark off one corner: a few at random each visit, the 620 picture always in lime */
   const imgs = [...document.querySelectorAll('img')].filter(img => {
-    if (img.closest('.logo, #intro, .wc-slot, .wd-pic, header, nav') || img.classList.contains('spray') || /swallow|portrait|cow|mushroom/.test(img.src)) return false;
+    if (img.closest('.logo, #intro, .wc-slot, .wd-pic, header, nav, .cs4-lead') || img.classList.contains('spray') || /swallow|portrait|cow|mushroom/.test(img.src)) return false;
     const p = img.parentElement, ps = p && getComputedStyle(p).position;
     return p && ps !== 'static' && (getComputedStyle(img).position === 'absolute' || (img.offsetWidth >= p.clientWidth - 2 && img.offsetHeight >= p.clientHeight - 2));
   });

@@ -784,19 +784,17 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   if (r.bottom < -10 || r.top > H + 10) return;
   const t = Math.max(0, 4 - r.top), b = Math.max(0, r.bottom - (H - 4)), l = Math.max(0, 4 - r.left), rr = Math.max(0, r.right - (innerWidth - rightPx));
   el.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 18px)`; };
-// Home Case Studies (1 Dec, Joe): the Featured Work movement. The film fills the screen while "Case Studies" and View more rise to the middle; then the frame
-// crops in from the right to three columns, uncovering the right column; then the pictures scroll up with no gaps. The copy changes line by line as each
-// picture reaches the middle (up going forwards, down going back), the list lights the current study and View more's link follows
+// Home Featured Work + case studies as one frame (30 Nov, Joe). The framed picture holds while you pick a project (dots, arrows, the list, or ← →);
+// scrolling on, that same frame crops in from the right to reveal the chosen project's copy; then the other projects follow as rounded cards
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
-  const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), fwNo = document.querySelector('.fw7-no'), ov = document.querySelector('.fw7-ov'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
-    scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
-  const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
-  const plight = p => { if (p !== preOn) { preOn = p; pnavs.forEach((a, i) => a.classList.toggle('on', i === p)); } };
-  pps.forEach(el => el.addEventListener('pointerenter', () => plight(+el.dataset.p || 0)));   // hovering a project lights its name
-  const split = t => {   // each line of the copy in its own mask, so it can slide on its own
+  const head = sec.querySelector('.cs4-head'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'),
+    media = [...film.querySelectorAll('.lm')], cards = [...sec.querySelectorAll('.cs4-card')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')],
+    fwNo = document.querySelector('.fw7-no'), dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next'),
+    onavs = [...document.querySelectorAll('.fw7-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
+  const N = media.length, sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  let raf = 0, h = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1;
+  const split = t => {   // each line of the copy in its own mask
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
       el.innerHTML = el.dataset.src.split(/\s+/).map(w => `<span class="cw">${w}</span>`).join(' ');
@@ -804,118 +802,61 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
       el.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
       el.innerHTML = lines.map(l => `<span class="cs4-ln"><span class="cs4-li">${l.join(' ')}</span></span>`).join('');
     });
-    t.querySelectorAll('.cs4-li').forEach((li, i) => li.style.setProperty('--i', i));
   };
-  const show = (t, from) => { t.classList.remove('in', 'out-up', 'out-down'); t.classList.add(from); t.offsetWidth; t.classList.remove(from); t.classList.add('in'); };
+  const reorder = () => {   // the chosen project leads; the others follow as cards
+    order = [sel]; for (let k = 1; k < N; k++) order.push((sel + k) % N);
+    cards.forEach(c => c.classList.toggle('sel', +c.dataset.p === sel));
+    const parent = lead.parentElement; order.slice(1).forEach(p => parent.appendChild(cards.find(c => +c.dataset.p === p)));
+    pics = [lead, ...order.slice(1).map(p => cards.find(c => +c.dataset.p === p))];
+  };
+  const setSel = n => {
+    if (e > 0.02) return;   // the choice is made before the frame comes across
+    sel = (n + N) % N;
+    media.forEach(m => m.classList.toggle('on', +m.dataset.p === sel)); dots.forEach((d, i) => d.classList.toggle('on', i === sel)); onavs.forEach((a, i) => a.classList.toggle('on', i === sel));
+    if (fwNo) fwNo.textContent = String(sel + 1).padStart(2, '0');
+    const v = media[sel].tagName === 'VIDEO' ? media[sel] : null; if (v && v.paused) v.play().catch(() => {});
+    reorder(); cur = -1; tick();
+  };
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
-    cropLen = H * 0.7;
-    rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides up to the middle
-    lead.style.height = (H + (PH.matches ? rise1 : Math.max(rise1, rise1 * 0.75 + H * 0.5) + H * 0.05)) + 'px';   // the crop starts while the title is still rising, over half a screen: no long hold (Joe, 2 Dec)
-    // the projects before the case studies (desktop): the film arrives last in the middle column, settles, then opens up to fill the screen
-    if (preEl && !PH.matches) {
-      const W = innerWidth, g = 12, st2 = preEl.querySelector('.cs4-pre-c2 .cs4-pre-stack');
-      box = { x: W / 3 + g / 2, y: H * 0.095, w: W / 3 - g, h: H * 0.81 };
-      P1 = st2.offsetHeight + g; X = H * 0.8; pre = P1 + X;
-      sec.style.setProperty('--pre', pre + 'px'); sec.style.setProperty('--pre-top', box.y + 'px');
-      sec.style.setProperty('--c1-off', (H * 0.35) + 'px');
-    } else { pre = 0; sec.style.setProperty('--pre', '0px'); }
-    lead.style.height = (parseFloat(lead.style.height) + pre) + 'px';
+    rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));
+    lead.style.height = (H + (PH.matches ? rise1 : rise1 * 0.75 + H * 0.4 + H * 0.5 + H * 0.05)) + 'px';   // holds a while to pick a project, then the frame crops in
     txts.forEach(split); tick();
   };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, sRaw = -lead.getBoundingClientRect().top, s = sRaw - pre, rise = rise1;
-    if (pre && sRaw < pre) {   // the film as a box in the middle column, rising with the projects, then opening to the full screen
-      const e2 = sRaw < P1 ? 0 : (x => x * x * (3 - 2 * x))(Math.min(1, (sRaw - P1) / X));
-      const y0 = box.y + Math.max(0, P1 - sRaw), x = box.x * (1 - e2), y = y0 * (1 - e2), w = box.w + (W - box.w) * e2, hh = box.h + (H - box.h) * e2;
-      film.style.top = y.toFixed(1) + 'px'; film.style.width = w.toFixed(1) + 'px'; film.style.height = hh.toFixed(1) + 'px'; film.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      let best = -1, on = 0; pps.forEach(el => { const r = el.getBoundingClientRect(), a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)); if (a > best) { best = a; on = +el.dataset.p || 0; } });
-      if (sRaw > P1 - H * 0.3) on = 0;   // the film (Bison) once it arrives
-      if (!preEl.matches(':hover')) plight(on);
-      c1s.style.transform = `translate3d(0,${(Math.max(0, sRaw + H) * 0.16).toFixed(1)}px,0)`;   // the left column drifts a little slower than the middle one
-    }
-    document.documentElement.classList.toggle('pj-past', !pre || sRaw > P1 + X * 0.25);   // the project list leaves as the film opens up
-    if (pre && sRaw >= pre && film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
-    const sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-    const e = PH.matches ? 1 : sm0((s - rise * 0.75) / (H * 0.5));
-    panel.style.setProperty('--hl-y', '0px'); panel.style.setProperty('--hl-o', '1');
-    // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
-    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // no border, larger corners to match the notch (Joe, 30 Nov)   // the film keeps its own rounded frame and crops to the copy column...
-    if (ov) ov.classList.toggle('frame-off', !PH.matches && lead.getBoundingClientRect().top <= 0);   // once the film fills the screen the case studies carry their own corners
-    if (ov) ov.style.setProperty('--fr', PH.matches ? '4px' : (4 + e * W / 3).toFixed(1) + 'px');   // ...and the frame's right edge comes across with it
-    { const R = document.documentElement, done = lead.getBoundingClientRect().top < H * 0.5;
-      R.classList.toggle('fw7-done', done); R.classList.toggle('cs4-lit2', e > 0.98);
-      if (done && fwNo) fwNo.textContent = String(cur + 1).padStart(2, '0'); }   // the held number follows the case study
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top;
+    e = PH.matches ? 1 : sm0((s - rise1 * 0.75 - H * 0.4) / (H * 0.5));
+    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // the same frame crops in from the right
     panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
-    panel.classList.toggle('lit', e > 0.45); document.documentElement.classList.toggle('cs4-lit', W * (1 - e / 3) < more.getBoundingClientRect().left + 4);   // View more turns dark once the cream is behind it   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
-    const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
-    const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
-    more.classList.toggle('pic-ink', edge > mr.left && fr.top < ty && fr.bottom > ty);   // white while the film is behind it
-    title.classList.toggle('on-cream', !pics.some(el => { const r = (el === lead ? film : el).getBoundingClientRect(); return r.top < ty && r.bottom > ty; }));
-    // parallax: each picture's content moves slower than its frame (it carries 30vh of spare picture above), so the pictures pass with depth
-    pics.forEach(el => { const r = (el === lead ? film : el).getBoundingClientRect(), m = el === lead ? fm : el.querySelector('img');
+    R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
+    R.classList.toggle('cs4-lit', W * (1 - e / 3) < more.getBoundingClientRect().left + 4);
+    panel.classList.toggle('lit', e > 0.45);
+    const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
+    // the cards' pictures drift a little slower than their frames
+    pics.forEach(el => { if (el === lead) return; const r = el.getBoundingClientRect(), m = el.querySelector('img');
       if (!m || r.bottom < -50 || r.top > H + 50) return;
-      const y = el === lead ? Math.min(H, Math.max(0, -r.top)) * 0.3 : Math.min(2 * H, Math.max(0, H - r.top)) * 0.15;
-      m.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; });
-    // between studies (Joe, 2 Dec): the study's colour sweeps up over the copy, the copy changes underneath, then the colour pulls away upwards while the
-    // next study's colour rises from below to the middle. Scrubbed by the next picture coming up the screen
+      m.style.transform = `translate3d(0,${(Math.min(2 * H, Math.max(0, H - r.top)) * 0.15).toFixed(1)}px,0)`; });
+    // which study: the next card coming up the screen fades one copy out and the next in
     let k = 0, q = 0;
     for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.55 - t) / (H * 0.55))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
-    // the outgoing colour rises and slims as it goes (its bottom edge climbs faster than its top) until it vanishes at the top; the next rises from below
-    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, g = sm(q), c = sm((q - 0.35) / 0.65);
-    cols.forEach((l, i) => { let top = 100, bot = 0;
-      if (i === k) { top = 50 * (1 - g); const edge = top + 50 * Math.pow(1 - g, 1.6); bot = 100 - edge; }
-      else if (i === k + 1 && q > 0) { top = 100 - 50 * c; }
-      l.style.clipPath = `inset(${top.toFixed(2)}% 0 ${Math.max(0, bot).toFixed(2)}% 0)`; });
-    // the copy fades out as the colour passes and the next study's fades in
-    const idx = Math.min(txts.length - 1, k + (q >= 0.45 ? 1 : 0)), op = q < 0.45 ? 1 - sm(q / 0.4) : sm((q - 0.45) / 0.4);
-    txts.forEach((t, i) => { t.style.opacity = i === idx ? op.toFixed(3) : '0'; });
-    if (idx !== cur) { txts.forEach((t, i) => { t.classList.remove('out-up', 'out-down'); t.classList.toggle('in', i === idx); }); cur = idx;
-      navs.forEach((l, i) => l.classList.toggle('on', i === idx)); }
+    const idx = Math.min(pics.length - 1, k + (q >= 0.45 ? 1 : 0)), op = q < 0.45 ? 1 - sm0(q / 0.4) : sm0((q - 0.45) / 0.4), T = txts[order[idx]];
+    txts.forEach(t => { t.style.opacity = t === T ? op.toFixed(3) : '0'; });
+    if (idx !== cur) { cur = idx; txts.forEach(t => t.classList.toggle('in', t === T)); }
+    if (e > 0.02 && fwNo) fwNo.textContent = String(order[idx] + 1).padStart(2, '0');
   };
-  // a gentle lock (Joe, 2 Dec): when the scroll comes to rest near a study's picture, glide it into place full screen
-  let idleT = 0, snapping = false;
-  const snap = () => {
-    return;   // off (Joe, 2 Dec): the projects scroll freely, no settling
-    const L = window.__avg && __avg.lenis; if (!L || snapping || PH.matches) return;
-    if (Math.abs(L.velocity || 0) > 1.2) return;
-    const H = innerHeight; let best = null;
-    pics.forEach(el => { if (el === lead && film.style.width) return; const r = (el === lead ? lead : el).getBoundingClientRect(), top = el === lead ? r.bottom - H : r.top;
-      if (Math.abs(top) < H * 0.42 && Math.abs(top) > 2 && (!best || Math.abs(top) < Math.abs(best))) best = top; });
-    if (best === null) return;
-    snapping = true; L.scrollTo(L.scroll + best, { duration: 0.75, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { snapping = false; } });
-    setTimeout(() => { snapping = false; }, 1000);
-  };
+  prev && prev.addEventListener('click', () => setSel(sel - 1));
+  next && next.addEventListener('click', () => setSel(sel + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => setSel(i)));
+  onavs.forEach((a, i) => a.addEventListener('pointerenter', () => setSel(i)));
+  addEventListener('keydown', ev => { if (e > 0.02) return; const r = lead.getBoundingClientRect(); if (r.top > innerHeight * 0.5 || r.bottom < innerHeight) return;
+    if (ev.key === 'ArrowRight') setSel(sel + 1); if (ev.key === 'ArrowLeft') setSel(sel - 1); });
   let hooked = false;
-  const hook = () => { if (hooked || !window.__avg || !__avg.lenis) return; hooked = true; __avg.lenis.on('scroll', () => { cancelAnimationFrame(raf); raf = 0; tick(); }); };   // same frame as the scroll, not one behind
-  const ask = () => { hook(); if (!hooked && !raf) raf = requestAnimationFrame(tick);
-    if (snapping || !window.__avg) return;
-    const v = Math.abs(__avg.lenis.velocity || 0);   // the smooth scroll trails on with tiny moves for a while, so act once it has slowed right down
-    if (v > 1.2) { clearTimeout(idleT); idleT = 0; } else if (!idleT) idleT = setTimeout(() => { idleT = 0; snap(); }, 90); };
+  const hook = () => { if (hooked || !window.__avg || !__avg.lenis) return; hooked = true; __avg.lenis.on('scroll', () => { cancelAnimationFrame(raf); raf = 0; tick(); }); };
+  const ask = () => { hook(); if (!hooked && !raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
   scroller && scroller.addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', pin); document.fonts && document.fonts.ready.then(pin);
-  pin(); setTimeout(hook, 0); setTimeout(hook, 1500);
+  reorder(); setSel(0); pin(); setTimeout(hook, 0); setTimeout(hook, 1500);
 })();
 
-
-// Home Featured Work (30 Nov, Joe): one framed screen showing one project at a time; dots and arrows at the foot switch it (the number and the list follow)
-(() => {
-  const pics = [...document.querySelectorAll('.fw7-pic')], no = document.querySelector('.fw7-no'), navs = [...document.querySelectorAll('.fw7-nav a')],
-    dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next');
-  if (!pics.length) return;
-  let cur = 0;
-  const set = n => { cur = (n + pics.length) % pics.length;
-    pics.forEach((el, i) => el.classList.toggle('on', i === cur)); dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-    navs.forEach((a, i) => a.classList.toggle('on', i === cur));
-    if (!document.documentElement.classList.contains('fw7-done')) no.textContent = String(cur + 1).padStart(2, '0');
-    const v = pics[cur].querySelector('video'); if (v && v.paused) v.play().catch(() => {}); };
-  prev && prev.addEventListener('click', () => set(cur - 1));
-  next && next.addEventListener('click', () => set(cur + 1));
-  dots.forEach((d, i) => d.addEventListener('click', () => set(i)));
-  navs.forEach((a, i) => a.addEventListener('pointerenter', () => set(i)));   // hovering a project in the list shows it too
-  addEventListener('keydown', e => { if (document.documentElement.classList.contains('fw7-done')) return; const r = document.querySelector('.fw7').getBoundingClientRect();
-    if (r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return; if (e.key === 'ArrowRight') set(cur + 1); if (e.key === 'ArrowLeft') set(cur - 1); });
-  set(0);
-})();
