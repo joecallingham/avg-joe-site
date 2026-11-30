@@ -1202,3 +1202,12 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
 }
 /* 2 Dec: the film crops in from the right instead of the cream rising (main.js); the cream is the section behind it */
 @media (min-width:761px){ .cs4-pbg{display:none} }
+/* 2 Dec: back to four columns: film over three, cream in the fourth. View more rises a touch behind the title (its row starts 12vh lower) */
+@media (min-width:761px){
+  .cs4-head,.cs4-body{grid-template-columns:3fr 1fr}
+  .cs4-lead .fwp-in{width:133.3334%}
+  .cs4-head2 .cs4-more,.cs4-head2 .cs4-more.shown{padding-left:1.6rem}
+  .cs4-panel > .cs4-nav{left:1.6rem;right:1.4rem;max-width:none}
+  .cs4 .cs4-head2{margin-top:calc(12vh - var(--fwt,3rem));margin-top:calc(12svh - var(--fwt,3rem))}
+  .cs4-body{margin-top:calc(-112vh - var(--pre,0px));margin-top:calc(-112svh - var(--pre,0px))}
+}
