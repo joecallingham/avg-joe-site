@@ -784,7 +784,7 @@
 (() => {
   const sec = document.querySelector('.cs4'); if (!sec) return;
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
-    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), mask = sec.querySelector('.cs4-mask'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
+    pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), pbg = sec.querySelector('.cs4-pbg'), cols = [...sec.querySelectorAll('.cs4-cols i')], txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
   const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...document.querySelectorAll('#pj-nav a')], c1s = sec.querySelector('.cs4-pre-c1 .cs4-pre-stack');
@@ -837,7 +837,6 @@
     // the film's frame crops in from the right, uncovering the cream half; the number and list are uncovered with it (Joe, 2 Dec)
     film.style.clipPath = PH.matches || !e ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
     panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
-    if (mask) mask.style.opacity = PH.matches ? '' : e.toFixed(3);   // the blue layer with oval windows comes in with the crop
     panel.classList.toggle('lit', e > 0.45); document.documentElement.classList.toggle('cs4-lit', W * (1 - e / 3) < more.getBoundingClientRect().left + 4);   // View more turns dark once the cream is behind it   // the headline turns dark once the cream is behind it   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);   // once the cream column is fully up, its text (and View more) fades up slowly
