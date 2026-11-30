@@ -1232,3 +1232,4 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 /* Information (30 Nov, take 2): Made by … Hand runs the full width under the film; the intro is back in About Us */
 .ii .ii-mark{grid-column:1/-1;justify-content:space-between;font-size:9.4vw}
 @media (max-width:760px){.ii .ii-mark{font-size:12.4vw}}
+@media (min-width:761px){.wd-sec > .sec-title,.ab-sec > .sec-title{top:var(--hdr,3rem)}}   /* under Avg and Joe at the top */

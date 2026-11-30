@@ -337,6 +337,7 @@
   let shown = -2, lastWheelV = null;
   function onTime() {
     const t = tl.time();
+    document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
     if (wp.v !== lastWheelV) { lastWheelV = wp.v; layoutWheel(); }        // the wheel only redraws when it turns
     // The frame's size and position come straight from the timeline (no measuring the page).
     const w = gsap.getProperty(el.hero, 'width'), h = gsap.getProperty(el.hero, 'height');

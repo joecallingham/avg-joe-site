@@ -910,3 +910,20 @@ html.home-dark .logo{color:#fff;mix-blend-mode:difference}
 @media (min-width:761px){.page .logo{top:calc(var(--frame) + .5rem);bottom:auto}}
 html.home-dark #intro{color:var(--cream)}
 html.home-dark #intro .bird{filter:invert(1) sepia(.12) brightness(.95)}
+/* Home: the notch waits off screen until the opening picture has expanded (main.js toggles html.nav-wait) */
+html.nav-wait #nav{transform:translate(-50%,calc(100% + var(--frame) + 1rem))}
+html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
+/* desktop notch (30 Nov): back at the bottom, kept wide with three words (Work, Book a Call, Info) at the intro line's size, spread evenly */
+@media (min-width:761px){
+  #nav .notch{width:64vw;height:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:7vw;padding-right:7vw}
+  #nav .notch > .nb[data-k="home"],#nav .nb-soc{display:none}
+  #nav .nb{font-size:var(--fs-sm);letter-spacing:-.03em;line-height:1.2}
+}
+/* desktop (30 Nov): Avg and Joe live at the top, so anything that holds at the top of the screen holds just under them, with cream above */
+@media (min-width:761px){
+  :root{--hdr:3rem}
+  .sec-title,#s-cases .sec-title,.wd-sec > .sec-title,.ab-sec > .sec-title,.wk-intro{top:var(--hdr)}
+  .sec-title::before,.wd-sec > .sec-title::before,.ab-sec > .sec-title::before,.wk-intro.stuck::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:var(--hdr);background:var(--cream)}
+  main:has(> .sec-title:first-child){padding-top:var(--hdr)}
+  main:has(> .sec-title:first-child) > .sec-title:first-child{top:0}
+}
