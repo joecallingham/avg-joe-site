@@ -1251,3 +1251,18 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
   .ii-more:hover{text-decoration:underline;text-underline-offset:.18em}
 }
 @media (max-width:760px){ .ii-more{display:none} }
+
+/* 30 Nov (Joe): /information-new/: the Information page in the new homepage style. Black ground, light type, 28px rounded pictures, the homepage's label size */
+html.info-dark,html.info-dark body,html.info-dark main{background:var(--ink);color:var(--cream)}
+html.info-dark .sec-title,html.info-dark .cl-title,html.info-dark li.st,html.info-dark article.clp{background:var(--ink);color:var(--cream)}
+html.info-dark main *{border-color:rgba(241,238,231,.22)!important}
+html.info-dark .wd-rule,html.info-dark .wd-vline{background:rgba(241,238,231,.14)}
+html.info-dark .wd-rule-b{background:var(--cream)}
+html.info-dark .clp-img{background:#1b1b1b}
+html.info-dark main .shot,html.info-dark .clp-img,html.info-dark .wd-pic,html.info-dark .ca-pic,html.info-dark .st-pic,html.info-dark main video,html.info-dark main img:not(.swallow):not(.photo-spray){border-radius:28px}
+html.info-dark main a{color:inherit}
+@media (min-width:761px){ html.info-dark .sec-title{font-size:var(--ui,1.25rem)} }
+html.info-dark .sec-title::before,html.info-dark .sec-title::after{background:var(--ink)!important}
+/* type that was set dark on purpose turns light here; the AI mark keeps its own colour */
+html.info-dark main *:not(.ai):not(.ai *){color:inherit!important}
+html.info-dark main .lab,html.info-dark main .st-dl,html.info-dark main .credit,html.info-dark main .st li,html.info-dark main .clp-meta{color:rgba(241,238,231,.62)!important}
