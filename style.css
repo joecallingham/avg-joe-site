@@ -935,9 +935,9 @@ html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
 .fw-mark .fm-joe,.info-mark .fm-joe{font-weight:300;letter-spacing:-.02em}
 .fw-mark .foot-draw,.info-mark .foot-draw{display:none!important}
 .fw-mark{padding:var(--s2) var(--margin) var(--s2)!important;align-items:baseline}
-.fw-all{margin-left:auto;font-size:1.6rem;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+.fw-all{margin-left:auto;font-size:1em;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
 .fw-all:hover{text-decoration:underline;text-underline-offset:.18em}
-@media (max-width:760px){.fw-mark,.info-mark{font-size:4.8vw!important}.fw-all{font-size:5.4vw}}
+@media (max-width:760px){.fw-mark,.info-mark{font-size:4.8vw!important}}
 /* ---- Home case studies (30 Nov): copy on one side, the picture full bleed on the other with rounded corners on black;
    the label set like the page titles (Nuckle + Riccione), the line at title size, no dividers, no link line ---- */
 .case.cp{height:100vh;height:100svh;border-bottom:0}
@@ -963,8 +963,9 @@ html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
 .fwp-in img,.fwp-in video{display:block;width:100%;height:100%;object-fit:cover}
 .fw-pic + .fw-mark + .featured{margin-top:calc(50vh - var(--fwt,4rem));margin-top:calc(50svh - var(--fwt,4rem))}   /* the projects start below the picture, never under it */
 .fw-pic + .fw-mark{margin-top:-50vh;margin-top:-50svh}
-html.home-dark .fw-mark.on-pic,html.home-dark .fw-mark.on-pic::before{background:transparent;color:#fff;border-bottom-color:transparent!important}   /* white over the picture; back to black on cream once it's gone */
-html.home-dark .fw-mark.on-pic .fw-all{color:#fff}
+html.home-dark .fw-mark.on-pic,html.home-dark .fw-mark.on-pic::before{background:transparent;border-bottom-color:transparent!important}   /* see-through while the picture passes behind */
+html.home-dark .fw-mark.pic-ink,html.home-dark .fw-mark.pic-ink .fw-all{color:#fff}   /* white over the picture; black on cream once it's gone */
 html.pe-probe img,html.pe-probe video,html.pe-probe canvas,html.pe-probe #hero,html.pe-probe .fwp-in{pointer-events:auto!important}
 html.home-dark #s-cases{background:var(--cream)}   /* the picture now leads the section, so no see-through fade at its top */
 html.home-dark .fw-side{background:var(--cream)}
+html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:none!important}   /* the see-through title doesn't hide the picture from the corners */

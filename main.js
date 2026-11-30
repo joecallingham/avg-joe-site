@@ -799,7 +799,9 @@
     const off = 0;   // the stack no longer lifts: it holds and the case studies slide up over it
     title.style.top = (base + off).toFixed(1) + 'px';
     stack.style.setProperty('--hf-off', off.toFixed(1) + 'px');
-    if (pic) title.classList.toggle('on-pic', pic.getBoundingClientRect().bottom > title.getBoundingClientRect().bottom - 1);   // see-through while it rides over the picture
+    if (pic) { const pb = pic.getBoundingClientRect().bottom, tr = title.getBoundingClientRect(), tx = title.querySelector('.fm-avg'), mid = tx ? (() => { const r = tx.getBoundingClientRect(); return r.top + r.height / 2; })() : tr.top + tr.height / 2;
+      title.classList.toggle('on-pic', pb > tr.top + 1);    // see-through while any of the picture is behind it, so the picture scrolls on off the top
+      title.classList.toggle('pic-ink', pb > mid); }        // white words while the picture is behind them
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
