@@ -793,7 +793,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     fwNo = document.querySelector('.fw7-no'), ov = document.querySelector('.fw7-ov'), dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next'),
     onavs = [...document.querySelectorAll('.fw7-nav a')], t1 = document.querySelector('.fw7-title:not(.fw7-title2)'), t2 = document.querySelector('.fw7-title2'), scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
   const N = media.length, sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-  let raf = 0, h = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1;
+  let raf = 0, h = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1, remPx = 16, moreL = 0;
   const split = t => {   // each line of the copy in its own mask
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
@@ -820,17 +820,19 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));
-    lead.style.height = (H + (PH.matches ? rise1 : rise1 * 0.75 + H * 0.4 + H * 0.5 + H * 0.05)) + 'px';   // holds a while to pick a project, then the frame crops in
+    lead.style.height = (H + (PH.matches ? rise1 : rise1 * 0.55 + H * 0.12 + H * 0.65 + H * 0.04)) + 'px';   // a short hold, then the frame comes straight in (no dead zone, Joe 30 Nov)
+    remPx = parseFloat(getComputedStyle(R).fontSize);
+    moreL = (document.querySelector('.fw7-all') || more).getBoundingClientRect().left;
     txts.forEach(split); tick();
   };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top;
-    e = PH.matches ? 1 : sm0((s - rise1 * 0.75 - H * 0.4) / (H * 0.5));
+    const H = innerHeight, W = innerWidth, lr = lead.getBoundingClientRect(), s = -lr.top;
+    e = PH.matches ? 1 : sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
     film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // the same frame crops in from the right
     panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
     R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
-    R.classList.toggle('cs4-lit', W * (1 - e / 3) < more.getBoundingClientRect().left + 4);
+    R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
     // the cards' pictures drift a little slower than their frames
@@ -845,7 +847,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     if (idx !== cur) { cur = idx; txts.forEach(t => t.classList.toggle('in', t === T)); }
     if (e > 0.02 && fwNo) fwNo.textContent = String(order[idx] + 1).padStart(2, '0');
     // the title, 01 and View all ride in near the top of the picture, then stick in the middle while the picture carries on (Joe, 30 Nov)
-    if (ov) { const ovTop = ov.getBoundingClientRect().top, want = Math.max(H / 2, lead.getBoundingClientRect().top + 4.2 * parseFloat(getComputedStyle(R).fontSize)); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
+    if (ov) { const ovTop = ov.getBoundingClientRect().top, want = Math.max(H / 2, lr.top + 4.2 * remPx); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
     // the title: as the first card slides up past it, its edge wipes "Featured Work" into "Case Studies"
     if (t1 && t2 && pics[1]) { const tr = t1.getBoundingClientRect(), cut = Math.min(tr.height, Math.max(0, pics[1].getBoundingClientRect().top - tr.top));
       t1.style.clipPath = `inset(0 0 ${(tr.height - cut).toFixed(1)}px 0)`; t2.style.clipPath = `inset(${cut.toFixed(1)}px 0 0 0)`; }
