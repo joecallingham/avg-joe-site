@@ -7,7 +7,7 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261202n">
+<link rel="stylesheet" href="style.css?v=20261202q">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=18">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -59,6 +59,23 @@
     <!-- Case Studies (1 Dec, Joe): the film fills the screen while "Case Studies" and View more rise to the middle; the frame crops in from the right to three
          columns, uncovering the right column (number, copy, list of studies); then the pictures scroll up with no gaps and the copy changes line by line -->
     <section class="cs4" aria-label="Case studies">
+      <!-- before the case studies: projects scroll up on black through the first two columns, their names stuck at the foot of the third; the Bison film
+           arrives last in the middle column, settles, then opens up to fill the screen and carries on as the case studies' film -->
+      <div class="cs4-pre" aria-label="Projects">
+        <div class="cs4-pre-col cs4-pre-c1"><div class="cs4-pre-stack">
+          <a class="cs4-pp" data-p="2" href="/work/"><img src="img/620-clean.jpg" alt="620 Tennis Multicamp" loading="lazy"></a>
+          <a class="cs4-pp" data-p="1" href="/work/"><img src="img/boon-van.jpg" alt="Brewed by Boon" loading="lazy"></a>
+        </div></div>
+        <div class="cs4-pre-col cs4-pre-c2"><div class="cs4-pre-stack">
+          <a class="cs4-pp" data-p="0" href="/work/bison/"><img src="img/bison.jpg" alt="Bison Coffee" loading="lazy"></a>
+          <a class="cs4-pp" data-p="1" href="/work/"><img src="img/boon-sign.jpg" alt="Brewed by Boon" loading="lazy" style="object-position:42% 50%"></a>
+        </div></div>
+        <div class="cs4-pre-side"><nav class="cs4-pre-nav" aria-label="Projects">
+          <a href="/work/bison/">↘ Bison Coffee Company</a>
+          <a href="/work/">↘ Brewed by Boon <span>design system &amp; art direction</span></a>
+          <a href="/work/">↘ 620 Tennis <span>Branding &amp; booking automation system</span></a>
+        </nav></div>
+      </div>
       <div class="cs4-head"><h3 class="cs4-title">Case Studies</h3></div>
       <div class="cs4-head cs4-head2"><a class="cs4-more" href="/work/bison/">View more ↘</a></div>
       <div class="cs4-body">
@@ -121,7 +138,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="main.js?v=20261202i"></script>
+<script src="main.js?v=20261202j"></script>
 <script src="spray.js?v=20261126e1" defer></script>
 <script src="notch.js?v=20261201c"></script>
 <script src="booking.js?v=20261127w"></script>

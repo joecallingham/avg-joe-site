@@ -785,7 +785,10 @@
   const head = sec.querySelector('.cs4-head'), title = sec.querySelector('.cs4-title'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'), fm = film.querySelector('video'),
     pics = [...sec.querySelectorAll('.cs4-pic')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')], navs = [...sec.querySelectorAll('.cs4-nav a')],
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1;
+  let raf = 0, cur = 0, h = 0, cropLen = 1, rise1 = 1, pre = 0, P1 = 0, X = 1, box = null, preOn = -1;
+  const preEl = sec.querySelector('.cs4-pre'), pps = [...sec.querySelectorAll('.cs4-pp')], pnavs = [...sec.querySelectorAll('.cs4-pre-nav a')];
+  const plight = p => { if (p !== preOn) { preOn = p; pnavs.forEach((a, i) => a.classList.toggle('on', i === p)); } };
+  pps.forEach(el => el.addEventListener('pointerenter', () => plight(+el.dataset.p || 0)));   // hovering a project lights its name
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
@@ -802,11 +805,28 @@
     cropLen = H * 0.7;
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));   // the title rides all the way up to near the top
     lead.style.height = (H + (PH.matches ? rise1 : Math.max(rise1, rise1 * 0.55 + cropLen))) + 'px';   // the film holds while the title rises and the cream column comes up (it starts before the title arrives)
+    // the projects before the case studies (desktop): the film arrives last in the middle column, settles, then opens up to fill the screen
+    if (preEl && !PH.matches) {
+      const W = innerWidth, g = 12, st2 = preEl.querySelector('.cs4-pre-c2 .cs4-pre-stack');
+      box = { x: W / 3 + g / 2, y: H * 0.095, w: W / 3 - g, h: H * 0.81 };
+      P1 = st2.offsetHeight + g; X = H * 0.8; pre = P1 + X;
+      sec.style.setProperty('--pre', pre + 'px'); sec.style.setProperty('--pre-top', box.y + 'px');
+      sec.style.setProperty('--c1-off', (H * 0.35) + 'px');
+    } else { pre = 0; sec.style.setProperty('--pre', '0px'); }
+    lead.style.height = (parseFloat(lead.style.height) + pre) + 'px';
     txts.forEach(split); tick();
   };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = rise1;
+    const H = innerHeight, W = innerWidth, sRaw = -lead.getBoundingClientRect().top, s = sRaw - pre, rise = rise1;
+    if (pre && sRaw < pre) {   // the film as a box in the middle column, rising with the projects, then opening to the full screen
+      const e2 = sRaw < P1 ? 0 : (x => x * x * (3 - 2 * x))(Math.min(1, (sRaw - P1) / X));
+      const y0 = box.y + Math.max(0, P1 - sRaw), x = box.x * (1 - e2), y = y0 * (1 - e2), w = box.w + (W - box.w) * e2, hh = box.h + (H - box.h) * e2;
+      film.style.top = y.toFixed(1) + 'px'; film.style.width = w.toFixed(1) + 'px'; film.style.height = hh.toFixed(1) + 'px'; film.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      let best = -1, on = 0; pps.forEach(el => { const r = el.getBoundingClientRect(), a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)); if (a > best) { best = a; on = +el.dataset.p || 0; } });
+      if (sRaw > P1 - H * 0.3) on = 0;   // the film (Bison) once it arrives
+      if (!preEl.matches(':hover')) plight(on);
+    } else if (film.style.width) { film.style.top = film.style.width = film.style.height = film.style.transform = ''; }
     const p = PH.matches ? 0 : Math.min(1, Math.max(0, (s - rise * 0.55) / cropLen)), e = p * p * (3 - 2 * p);
     panel.style.transform = PH.matches ? '' : `translate3d(0,${((1 - e) * 100).toFixed(3)}%,0)`;   // the cream column rises from below over the film's right third (Joe, 2 Dec)
     const fr = film.getBoundingClientRect(), edge = fr.left + fr.width * (1 - e / 3), mr = more.getBoundingClientRect(), tr = title.getBoundingClientRect(), ty = tr.top + tr.height / 2;

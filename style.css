@@ -1097,3 +1097,24 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
   .cs4-head{top:8.4rem}
   .cs4-head2{top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2)}
 }
+/* 2 Dec: projects before the case studies (desktop): on black, two columns of pictures scroll up with the names stuck at the foot of the third;
+   the film arrives last in the middle column then opens to the full screen (main.js); the case studies follow on from that same film */
+.cs4-pre{display:none}
+@media (min-width:761px){
+  .cs4-head{margin-top:calc(var(--pre,0px) + 100vh - var(--fwt,3rem));margin-top:calc(var(--pre,0px) + 100svh - var(--fwt,3rem))}
+  .cs4-body{margin-top:calc(-100vh - var(--pre,0px));margin-top:calc(-100svh - var(--pre,0px))}
+  .cs4-pre{display:grid;position:absolute;left:0;right:0;top:0;height:calc(var(--pre,0px) + 100vh);z-index:1;background:var(--ink);color:var(--cream);
+    grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;align-items:start}
+  .cs4-pre-col{padding-top:var(--pre-top,10vh)}
+  .cs4-pre-c1{padding-top:calc(var(--pre-top,10vh) + var(--c1-off,30vh))}
+  .cs4-pre-stack{display:flex;flex-direction:column;gap:12px}
+  .cs4-pp{display:block;height:81vh;height:81svh;overflow:hidden}
+  .cs4-pp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+  .cs4-pp:hover img{transform:scale(1.03)}
+  .cs4-pre-side{position:relative;height:100%}
+  .cs4-pre-nav{position:sticky;top:calc(100vh - 7.5rem);top:calc(100svh - 7.5rem);padding:0 1.4rem 0 1.6rem;font-size:1.12rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+  .cs4-pre-nav a{color:rgba(241,238,231,.4);transition:color .35s ease}
+  .cs4-pre-nav a.on,.cs4-pre-nav a:hover{color:#fff}
+}
+.cs4{display:flow-root}   /* keeps the title row's top margin inside the section (it was collapsing through and shifting the whole section) */
+.cs4 .cs4-head2{margin-top:calc(-1 * var(--fwt,3rem))}   /* the View more row sits over the title row's start, not below it */
