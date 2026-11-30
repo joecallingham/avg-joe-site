@@ -70,3 +70,5 @@ a.wl-row:hover .wl-name{text-decoration:underline;text-underline-offset:.2em}
 .wc-filters,.wc-cap,.wl{z-index:4}
 .wc-edge{display:none}
 html.wc-grown .notch-fill{visibility:hidden}   /* the growing shape takes over from the nav's notch */
+/* 30 Nov: the notch now sits at the top, so it stays visible while the frame grows (the frame no longer grows out of it) */
+html.navtop.wc-grown .notch-fill{visibility:visible}
