@@ -1211,3 +1211,8 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4 .cs4-head2{margin-top:calc(12vh - var(--fwt,3rem));margin-top:calc(12svh - var(--fwt,3rem))}
   .cs4-body{margin-top:calc(-112vh - var(--pre,0px));margin-top:calc(-112svh - var(--pre,0px))}
 }
+/* 2 Dec: three columns after all: film over two, cream in the third */
+@media (min-width:761px){
+  .cs4-head,.cs4-body{grid-template-columns:2fr 1fr}
+  .cs4-lead .fwp-in{width:150%}
+}
