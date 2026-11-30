@@ -776,31 +776,39 @@
   }
 })();
 
-// Home Featured Work (30 Nov): the title and View all hold mid-screen. The Bison film fills the screen while the title rises, then its frame crops in from the
-// right (the cream column and the project names are uncovered underneath), then the projects scroll on; each name lights as its picture passes the middle
+// Home Case Studies (1 Dec): the film fills the screen, crops in from the right to three columns (uncovering the right column), then each scroll step
+// slides the pictures sideways one study along while the copy changes line by line (up going forwards, down going back)
 (() => {
-  const sec = document.querySelector('.fw2'), head = sec && sec.querySelector('.fw2-head');
-  if (!sec || !head) return;
-  const lead = sec.querySelector('.fw2-lead'), film = lead && lead.querySelector('.fwp-in'), all = sec.querySelector('.fw2-all'),
-    pics = [...sec.querySelectorAll('.fw2-pic')], links = [...sec.querySelectorAll('.fw2-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  let raf = 0, cur = -1, h = 0;
-  let top = 0, cropLen = 1;
-  const pin = () => { h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
-    top = parseFloat(getComputedStyle(head).top) || 0;
-    cropLen = Math.max(innerHeight * 0.7, innerHeight - h - top - (innerHeight / 2 - h / 2));
-    lead.style.height = (innerHeight + (innerHeight / 2 - h / 2) + cropLen) + 'px';   // the film holds while the title rises to the middle and the frame crops in
-    const cb = document.querySelector('.cases-over > .sec-title'); if (cb && scroller) { scroller.style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px'); scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }
-    tick(); };
+  const sec = document.querySelector('.cs3'); if (!sec) return;
+  const frame = sec.querySelector('.cs3-frame'), track = sec.querySelector('.cs3-track'), txts = [...sec.querySelectorAll('.cs3-txt')], n = sec.querySelectorAll('.cs3-slide').length,
+    scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
+  const CROP = 0.8, STEP = 1.1, TAIL = 0.4, navs = [...sec.querySelectorAll('.cs3-nav a')], more = sec.querySelector('.cs3-more');
+  let raf = 0, cur = 0;
+  const split = t => {   // each line of the copy in its own mask, so it can slide on its own
+    t.querySelectorAll('.cs3-no, h2').forEach(el => {
+      if (!el.dataset.src) el.dataset.src = el.innerHTML;
+      el.innerHTML = el.dataset.src;
+      const host = el.querySelector('a') || el, words = host.textContent.trim().split(/\s+/);
+      host.innerHTML = words.map(w => `<span class="cw">${w}</span>`).join(' ');
+      const lines = []; let top = null;
+      host.querySelectorAll('.cw').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
+      host.innerHTML = lines.map(l => `<span class="cs3-ln"><span class="cs3-li">${l.join(' ')}</span></span>`).join('');
+    });
+    t.querySelectorAll('.cs3-li').forEach((li, i) => li.style.setProperty('--i', i));
+  };
+  const show = (t, from) => { t.classList.remove('in', 'out-up', 'out-down'); t.classList.add(from); t.offsetWidth; t.classList.remove(from); t.classList.add('in'); };
+  const pin = () => { const H = innerHeight; sec.style.height = (H * (1 + CROP + (n - 1) * STEP + TAIL)) + 'px'; txts.forEach(split); tick(); };
+  const ss = x => x * x * (3 - 2 * x), cl = x => Math.min(1, Math.max(0, x));
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = cropLen;   // the frame crops in once the title is in the middle
-    const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / crop)), e = p * p * (3 - 2 * p);   // eased
-    film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;   // crops to three of the four columns
-    const edge = W * (1 - e / 4), ar = all.getBoundingClientRect();
-    all.classList.toggle('pic-ink', edge > ar.left && film.getBoundingClientRect().bottom > ar.top + ar.height / 2);   // white while the film is behind it
-    let on = -1; pics.forEach((el, i) => { const r = (i === 0 ? film : el).getBoundingClientRect(); if (r.top <= H / 2 && r.bottom > H / 2) on = i; });
-    if (on < 0) on = (pics[0] && (pics[0] === lead ? film : pics[0]).getBoundingClientRect().top > H / 2) ? 0 : pics.length - 1;
-    if (on !== cur) { cur = on; links.forEach((a, i) => a.classList.toggle('on', i === on)); }
+    const H = innerHeight, W = innerWidth, s = -sec.getBoundingClientRect().top;
+    const e = ss(cl(s / (H * CROP)));
+    frame.style.clipPath = PH.matches ? `inset(0 0 ${(e * 42).toFixed(2)}% 0)` : `inset(0 ${(e * 25).toFixed(3)}% 0 0)`;
+    const q = Math.min(n - 1, Math.max(0, (s - H * CROP) / (H * STEP))), k = Math.floor(q), f = q - k;
+    const pos = k + ss(cl((f - 0.3) / 0.7));   // each study holds a moment, then slides
+    track.style.transform = `translate3d(${(-pos * W).toFixed(1)}px,0,0)`;
+    const idx = Math.round(pos);
+    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (more && navs[idx]) more.href = navs[idx].getAttribute('href'); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
