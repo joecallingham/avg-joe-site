@@ -1195,3 +1195,5 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 /* "01 Listen" headlines match the "AI is the fastest…" statement size (Joe, 30 Nov) */
 .wd-sec .st-no,.wd-sec .st-word{font-size:var(--fs-head)}
 @media (max-width:760px){.wd-sec .st-no,.wd-sec .st-word{font-size:var(--fs-display)}}
+/* phones: while held, the Digital picture is fixed under the title (wd.js only flips the class), so there's no per-frame nudging */
+@media (max-width:760px){.wd .wd-pics.hold{position:fixed;top:var(--wd-pin,85px);bottom:auto;height:var(--wd-boxh,100svh);left:0;width:100%}}

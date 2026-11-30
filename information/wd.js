@@ -57,7 +57,8 @@
       // one crop for every pattern here: sized by width, so a taller frame shows more of it rather than a bigger one
       const boxSeen = box.offsetHeight + Math.min(0, parseFloat(getComputedStyle(box).bottom) || 0);   // phones: the part above the screen's foot
       const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = phone() ? boxSeen : Math.min(box.offsetHeight || w, dh || w);
-      unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
+      flag(box, 'hold', false); unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
+      if (phone()) { run.style.setProperty('--wd-pin', pin + 'px'); run.style.setProperty('--wd-boxh', box.offsetHeight + 'px'); }
       rise = phone() ? 0 : 0.3 * Math.max(0, boxTop - pin);         // desktop: how far the pattern drifts up on the way
       const vHb = phone() ? 1000 * box.offsetHeight / w : vH;   // phones: the viewBox runs the full height of the frame (which carries on below the screen), so the picture is full bleed as it rises
       const vb = up => `0 ${(vy + up * unit).toFixed(1)} 1000 ${vHb.toFixed(1)}`;
@@ -110,12 +111,13 @@
     // ---- the hand-off into Listen
     if (!dest) return;
     const st = stick.getBoundingClientRect().top;                      // 0 while the section holds, negative as it leaves
-    if (phone()) {   // phones: the Digital picture itself carries on up, holds under the title while Listen's text slides over it, then leaves with 02
-      flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(box, 'off', false); flag(dest, 'off', false);
-      const natural = box.getBoundingClientRect().top - (box._dy || 0);
-      const s2 = firstStep.nextElementSibling ? firstStep.nextElementSibling.getBoundingClientRect().top : pin;
-      const dy = st < 0 ? Math.max(0, Math.min(pin, s2) - natural) : 0;
-      if (Math.abs(dy - (box._dy || 0)) > 0.25 || (dy === 0 && box._dy)) { box._dy = dy; box.style.transform = dy ? `translate3d(0,${dy.toFixed(1)}px,0)` : ''; }
+    if (phone()) {   // phones: the Digital picture itself carries on up with the page, pins under the title while Listen's text slides over it,
+      // and hides once 02 has covered it. Only classes flip at those moments; the moving is all the browser's own scrolling, so it stays smooth
+      flag(run, 'flying', false); flag(run, 'gone', false); flag(fly, 'on', false); flag(dest, 'off', false);
+      const natural = st + boxTop;                                     // where the picture would be if it simply scrolled with What We Do
+      const s2 = firstStep.nextElementSibling ? firstStep.nextElementSibling.getBoundingClientRect().top : H;
+      flag(box, 'hold', st < 0 && natural <= pin);
+      flag(box, 'off', st < 0 && natural <= pin && s2 <= pin + 0.5);
       return;
     }
     const d = dest.getBoundingClientRect();
