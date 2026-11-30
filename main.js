@@ -784,15 +784,16 @@
   const lead = sec.querySelector('.fw2-lead'), film = lead && lead.querySelector('.fwp-in'), all = sec.querySelector('.fw2-all'),
     pics = [...sec.querySelectorAll('.fw2-pic')], links = [...sec.querySelectorAll('.fw2-nav a')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
   let raf = 0, cur = -1, h = 0;
-  let top = 0;
+  let top = 0, cropLen = 1;
   const pin = () => { h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     top = parseFloat(getComputedStyle(head).top) || 0;
-    lead.style.height = (innerHeight + Math.max(0, innerHeight - h - top)) + 'px';   // the film holds until the title has ridden up to the top
+    cropLen = Math.max(innerHeight * 0.7, innerHeight - h - top - (innerHeight / 2 - h / 2));
+    lead.style.height = (innerHeight + (innerHeight / 2 - h / 2) + cropLen) + 'px';   // the film holds while the title rises to the middle and the frame crops in
     const cb = document.querySelector('.cases-over > .sec-title'); if (cb && scroller) { scroller.style.setProperty('--cs-bar', cb.getBoundingClientRect().height.toFixed(2) + 'px'); scroller.style.setProperty('--sc-h', scroller.clientHeight + 'px'); }
     tick(); };
   const tick = () => {
     raf = 0;
-    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = Math.max(1, H - h - top - rise);   // the frame crops in while the title rides from the middle to the top
+    const H = innerHeight, W = innerWidth, s = -lead.getBoundingClientRect().top, rise = H / 2 - h / 2, crop = cropLen;   // the frame crops in once the title is in the middle
     const p = PH.matches ? 1 : Math.min(1, Math.max(0, (s - rise) / crop)), e = p * p * (3 - 2 * p);   // eased
     film.style.clipPath = PH.matches ? '' : `inset(0 ${(e * 100 / 3).toFixed(3)}% 0 0)`;
     const edge = W * (1 - e / 3), ar = all.getBoundingClientRect();

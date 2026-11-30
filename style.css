@@ -972,7 +972,7 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 
 /* Featured Work v2 (30 Nov, Joe's mock): two columns; title + View all held mid-screen; the Bison film crops in from the right to uncover the names column */
 .fw2{position:relative}
-.fw2-head{position:sticky;top:7rem;z-index:8;display:grid;grid-template-columns:2fr 1fr;align-items:baseline;pointer-events:none;
+.fw2-head{position:sticky;top:calc(50vh - var(--fwt,3rem) / 2);top:calc(50svh - var(--fwt,3rem) / 2);z-index:8;display:grid;grid-template-columns:2fr 1fr;align-items:baseline;pointer-events:none;
   margin-top:calc(100vh - var(--fwt,3rem));margin-top:calc(100svh - var(--fwt,3rem));font-size:1.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}   /* starts at the foot of the film */
 .fw2-title{margin:0;padding:0 var(--margin);font:inherit;color:#fff;display:flex;gap:.28em}
 .fw2-title .fm-joe{font-weight:300;letter-spacing:-.02em}
@@ -993,7 +993,7 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 .fw2-nav a.on,.fw2-nav a:hover{color:var(--ink)}
 .cases-over > .sec-title{top:var(--hdr,3rem)!important}
 @media (max-width:760px){
-  .fw2-head{grid-template-columns:1fr auto;font-size:4.4vw;top:6rem}
+  .fw2-head{grid-template-columns:1fr auto;font-size:4.4vw}
   .fw2-all,.fw2-all.pic-ink{color:#fff}
   .fw2-body{grid-template-columns:1fr}
   .fw2-side{display:none}
