@@ -846,11 +846,15 @@
     // next study's colour rises from below to the middle. Scrubbed by the next picture coming up the screen
     let k = 0, q = 0;
     for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.55 - t) / (H * 0.55))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
-    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, a = sm(q / 0.45), b = sm((q - 0.45) / 0.45), c = sm((q - 0.5) / 0.5);
+    // the outgoing colour rises and slims as it goes (its bottom edge climbs faster than its top) until it vanishes at the top; the next rises from below
+    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, g = sm(q), c = sm((q - 0.35) / 0.65);
     cols.forEach((l, i) => { let top = 100, bot = 0;
-      if (i === k) { top = 50 * (1 - a); bot = 100 * b; } else if (i === k + 1 && q > 0) { top = 100 - 50 * c; }
-      l.style.clipPath = `inset(${top.toFixed(2)}% 0 ${bot.toFixed(2)}% 0)`; });
-    const idx = Math.min(txts.length - 1, k + (q >= 0.45 ? 1 : 0));
+      if (i === k) { top = 50 * (1 - g); const edge = top + 50 * Math.pow(1 - g, 1.6); bot = 100 - edge; }
+      else if (i === k + 1 && q > 0) { top = 100 - 50 * c; }
+      l.style.clipPath = `inset(${top.toFixed(2)}% 0 ${Math.max(0, bot).toFixed(2)}% 0)`; });
+    // the copy fades out as the colour passes and the next study's fades in
+    const idx = Math.min(txts.length - 1, k + (q >= 0.45 ? 1 : 0)), op = q < 0.45 ? 1 - sm(q / 0.4) : sm((q - 0.45) / 0.4);
+    txts.forEach((t, i) => { t.style.opacity = i === idx ? op.toFixed(3) : '0'; });
     if (idx !== cur) { txts.forEach((t, i) => { t.classList.remove('out-up', 'out-down'); t.classList.toggle('in', i === idx); }); cur = idx;
       navs.forEach((l, i) => l.classList.toggle('on', i === idx)); if (navs[idx]) more.href = navs[idx].getAttribute('href'); }
   };
