@@ -915,7 +915,7 @@ html.nav-wait #nav{transform:translate(-50%,calc(100% + var(--frame) + 1rem))}
 html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
 /* desktop notch (30 Nov): back at the bottom, kept wide with three words (Work, Book a Call, Info) at the intro line's size, spread evenly */
 @media (min-width:761px){
-  #nav .notch{width:54vw;height:2.9rem;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:6.09rem;padding-right:6.09rem}   /* the flat underside spans exactly the middle two columns; the curved sides (2.1 x the height each) sit outside them */
+  #nav .notch{width:54vw;height:3.75rem;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:0;padding-left:7.875rem;padding-right:7.875rem}   /* the flat underside spans exactly the middle two columns; the curved sides (2.1 x the height each) sit outside them */
   #nav .notch > .nb[data-k="home"],#nav .nb-soc{display:none}
   #nav .nb{font-size:var(--fs-sm);letter-spacing:-.03em;line-height:1.2}
 }
