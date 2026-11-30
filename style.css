@@ -889,3 +889,4 @@ html.cases-off #s-cases > :not(.cases-tail){pointer-events:auto}
    small step (labels, bars, captions, footer): 1.4 · title step (case study intros, home line): 1.2 · head step statements: 1.2 */
 .sec-title,.sec-title span,.lab,.cap,.hint,dt,dd,.hf-bar,.fw-side,.fc,.foot-cols,.foot-base p,.bk-lab,.wd-desc,.wd-count,.hv-lab,.hv-mine-say,.clp-bar,figcaption,.cp-lab,.fader-count,.pal-hex,.slider span,.slider output{line-height:1.4}
 .cases-over > .sec-title{line-height:1.4}
+.cp-img video{width:100%;height:100%;object-fit:cover;display:block}   /* a film can sit in a case panel like a still */
