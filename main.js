@@ -340,7 +340,7 @@
   function onTime() {
     const t = tl.time();
     document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);
-    document.documentElement.classList.toggle('pj-wheel', t > 3.55);   // the project list shows from the categories onwards   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
+    document.documentElement.classList.toggle('big-light', t > 1 + EXPAND + 0.04);   // off-white from "blending craft & AI" through the categories; it switches while the film fills the screen (Joe, 2 Dec)   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
     if (wp.v !== lastWheelV) { lastWheelV = wp.v; layoutWheel(); }        // the wheel only redraws when it turns
     // The frame's size and position come straight from the timeline (no measuring the page).
     const w = gsap.getProperty(el.hero, 'width'), h = gsap.getProperty(el.hero, 'height');

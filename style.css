@@ -1143,3 +1143,10 @@ html.home-dark #s-cases{background:var(--ink)}   /* black behind the projects as
   .cs4-nav a{color:rgba(10,10,10,.45)}
   .cs4-nav a.on,.cs4-nav a:hover{color:var(--ink)}
 }
+/* 2 Dec: "blending craft & AI…" and the categories back on off-white with dark type (the opening line and film stay dark) */
+html.home-dark.big-light,html.home-dark.big-light body,html.home-dark.big-light #stage,html.home-dark.big-light #veil{background:var(--cream)}
+html.home-dark.big-light #s-big,html.home-dark.big-light #s-wheel,html.home-dark.big-light #wheel-list li{color:var(--ink)}
+html.home-dark.big-light #wheel-desc{color:rgba(10,10,10,.6)}
+html.home-dark.big-light .swallow{filter:none}
+html.home-dark.big-light .more-pill{background:var(--ink);color:var(--cream)}
+html.home-dark.big-light #s-cases{background:var(--cream)}
