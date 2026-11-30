@@ -1169,3 +1169,13 @@ html.home-dark.big-light #s-cases{background:var(--cream)}
   .cs4 .cs4-head2{top:calc(100vh - 3.6rem);top:calc(100svh - 3.6rem)}
   .cs4-head2 .cs4-more{padding-left:3rem;font-size:.95rem}
 }
+/* 2 Dec: it's the project list that slides up over the film first (white), then the cream comes in and it turns dark; the copy fades up after the cream is up */
+@media (min-width:761px){
+  .cs4-txt h2{transform:translateY(1.4rem);opacity:0;color:var(--ink);transition:opacity .3s ease,transform .3s ease}
+  .cs4-panel.shown .cs4-txt h2{transform:none;opacity:1;transition:opacity 1.2s ease .15s,transform 1.2s cubic-bezier(.22,1,.36,1) .15s}
+  .cs4-panel > .cs4-nav{opacity:var(--hl-o,1)!important;translate:0 var(--hl-y,0)!important;transition:color .4s ease!important;pointer-events:auto}
+  .cs4-panel .cs4-nav a{color:rgba(255,255,255,.55)}
+  .cs4-panel .cs4-nav a.on{color:#fff}
+  .cs4-panel.lit .cs4-nav a{color:rgba(10,10,10,.45)}
+  .cs4-panel.lit .cs4-nav a.on,.cs4-panel.lit .cs4-nav a:hover{color:var(--ink)}
+}
