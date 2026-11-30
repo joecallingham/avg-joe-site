@@ -6,7 +6,7 @@
   const logos = [...document.querySelectorAll('.logo')], root = document.documentElement;
   if (!logos.length) return;
   const MQ = matchMedia('(min-width: 761px)'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = RM ? 0 : 600, EASE = 'cubic-bezier(.65,0,.35,1)';   // the notch's own move
+  const T = 600, EASE = 'cubic-bezier(.65,0,.35,1)';   // the notch's own move
   const xOf = el => (el.style.translate || '0px').split(' ')[0] || '0px';
   const yNow = el => parseFloat((el.style.translate || '0px 0px').split(' ')[1]) || 0;
   const setY = (el, y, anim, ms = T) => { el.style.transition = anim ? `translate ${ms}ms ${EASE}, opacity .3s ease` : 'none'; el.style.translate = `${xOf(el)} ${y.toFixed(1)}px`; };

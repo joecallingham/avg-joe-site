@@ -7,7 +7,7 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261130l">
+<link rel="stylesheet" href="style.css?v=20261130o">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=10">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -57,7 +57,7 @@
     <!-- the Featured Work title holds over both the featured projects and the case studies, which slide up and stick beneath it -->
     <div class="fw-wrap">
     <!-- the big pair, like the footer, with a sprayed doodle between; it holds while three projects slide up beneath it on the left, and Good to know stays still on the right -->
-    <h3 class="fw-mark" id="fw-title" aria-label="Featured Work"><span class="fm-avg" aria-hidden="true">Featured</span><span class="fm-joe" aria-hidden="true">Work</span></h3>
+    <h3 class="fw-mark" id="fw-title"><span class="fm-avg">Featured</span> <span class="fm-joe">Work</span><a class="fw-all" href="/work/">View all</a></h3>
     <section class="featured" aria-labelledby="fw-title">
       <div class="fw-body">
         <div class="hf-stack">
@@ -86,18 +86,18 @@
     <div class="cases-over">
     <!-- case studies: one ruled panel each, the image filling one half and the copy in the other (sides alternate), as on Information -->
     <h3 class="sec-title">Case Studies</h3>
-    <article class="case cp" id="case-inhouse">
+    <article class="case cp flip" id="case-inhouse">
       <figure class="cp-img"><span class="shot"><video class="rv" src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" width="1600" height="670" autoplay muted loop playsinline aria-label="Bison Coffee: mountain film"></video><span class="credit rv">Bison Coffee</span></span></figure>
       <div class="cp-copy">
-        <p class="cp-lab">In-House</p>
+        <p class="cp-lab">In <span>House</span></p>
         <h2>Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</h2>
         <a class="more rv" href="#">See In-House ↘</a>
       </div>
     </article>
-    <article class="case cp flip" id="case-620">
+    <article class="case cp" id="case-620">
       <figure class="cp-img"><span class="shot"><img class="rv" src="img/620-clean.jpg" alt="Kids playing football at a 620 camp" width="1800" height="1805"><span class="credit rv">620 Tennis Multicamp</span></span></figure>
       <div class="cp-copy">
-        <p class="cp-lab">620 Tennis Multicamp</p>
+        <p class="cp-lab">620 Tennis <span>Multicamp</span></p>
         <h2>620 Tennis wanted more time coaching. So we gave them a <span class="cycle" id="cy-brand" data-final=",snell-black,avebury,iowan-black,iowan-black-italic">brand</span> worth seeing and an automated <span class="sys">system</span> that promotes their camps for them.</h2>
         <a class="more rv" href="#">View Case Study ↘</a>
       </div>
@@ -151,6 +151,6 @@
 <script src="transition.js?v=20261130x"></script>
 <script src="footer.js?v=20261130x"></script>
 <script src="credits.js?v=20261130x"></script>
-<script src="/logos.js?v=6" defer></script>
+<script src="/logos.js?v=7" defer></script>
 </body>
 </html>

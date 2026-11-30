@@ -929,3 +929,30 @@ html.navtop.nav-wait #nav{transform:translate(-50%,calc(-100% - 1rem))}
 }
 /* 30 Nov: nothing but the big Avg/Joe-style marks (Extra Ordinary, Featured Work, Made by Hand, Hand Picked) is bigger than the services wheel; the wheel's size and weight is the top step */
 @media (min-width:761px){.big{font-size:var(--fs-head);line-height:1.1}}
+/* ---- 30 Nov design rule: page titles (Featured Work, Hand Picked, Made by Hand) are small, set like the nav; only the footer's Extra Ordinary stays big ---- */
+.fw-mark,.info-mark{font-size:1.35rem!important;font-weight:500;letter-spacing:-.03em;line-height:1.2;justify-content:flex-start!important;gap:.28em;white-space:nowrap}
+.fw-mark .fm-avg,.fw-mark .fm-joe,.info-mark .fm-avg,.info-mark .fm-joe{translate:none!important}
+.fw-mark .fm-joe,.info-mark .fm-joe{font-weight:300;letter-spacing:-.02em}
+.fw-mark .foot-draw,.info-mark .foot-draw{display:none!important}
+.fw-mark{padding:var(--s2) var(--margin) var(--s2)!important;align-items:baseline}
+.fw-all{margin-left:auto;font-size:1.6rem;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+.fw-all:hover{text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:760px){.fw-mark,.info-mark{font-size:4.8vw!important}.fw-all{font-size:5.4vw}}
+/* ---- Home case studies (30 Nov): copy on one side, the picture full bleed on the other with rounded corners on black;
+   the label set like the page titles (Nuckle + Riccione), the line at title size, no dividers, no link line ---- */
+.case.cp{height:100vh;height:100svh;border-bottom:0}
+.cp-img,.case.cp.flip .cp-img{border:0!important;background:var(--ink)}
+.cp-img .shot{border-radius:1.1rem;overflow:hidden}
+.cp-copy{padding:calc(var(--hdr,3rem) + var(--s2)) var(--margin) var(--s2)}
+.cp-lab{font-size:1.35rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.cp-lab span{font-family:"Riccione",Georgia,serif;font-weight:300;letter-spacing:-.02em}
+.case.cp h2{font-size:var(--fs-title)!important;line-height:1.2!important;letter-spacing:-.045em;margin-top:var(--s3);max-width:16em}
+.case.cp .more{display:none}
+@media (max-width:760px){
+  .case.cp{height:auto}
+  .cp-img,.case.cp.flip .cp-img{height:56svh}
+  .cp-copy,.case.cp.flip .cp-copy{padding:var(--s2) var(--margin) var(--s3)}
+  .cp-lab{font-size:4.8vw}
+}
+@media (min-width:761px){.fw-mark{padding-top:calc(var(--hdr,3rem) + var(--s1))!important}}   /* the small title sits below Avg, Joe and the notch */
+@media (max-width:760px){.fw-mark .fm-avg,.fw-mark .fm-joe,.info-mark .fm-avg,.info-mark .fm-joe{font-size:inherit!important}}

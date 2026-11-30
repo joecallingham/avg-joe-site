@@ -1234,3 +1234,6 @@ a.clp-more:hover{text-decoration:underline;text-underline-offset:.2em}
 @media (max-width:760px){.ii .ii-mark{font-size:12.4vw}}
 @media (min-width:761px){.wd-sec > .sec-title,.ab-sec > .sec-title{top:var(--hdr,3rem)}}   /* under Avg and Joe at the top */
 @media (min-width:761px){.hv-word{font-size:var(--fs-head)!important}}   /* Craft / AI words capped at the wheel's size */
+.ii .ii-mark{font-size:1.35rem;justify-content:flex-start;gap:.28em;font-weight:500;letter-spacing:-.03em;line-height:1.2}
+@media (max-width:760px){.ii .ii-mark{font-size:4.8vw}}
+@media (min-width:761px){.ii-film{flex:1 1 auto;height:auto;min-height:0}.ii-row{flex:0 0 auto;padding:var(--s1) 0 var(--s2)}}   /* small title now, so the film takes the rest of the first screen */
