@@ -51,7 +51,8 @@
     if (dest) {
       pin = parseFloat(getComputedStyle(list).getPropertyValue('--st-js')) || 50;
       // phones: Steps is pulled up by Listen's graphic height, so Listen's text rises on the same scroll as the image
-      run.style.marginBottom = phone() ? -(innerHeight - pin) + 'px' : '';   // phones: Listen's text rises over the held What We Do picture and pins under the title
+      run.style.marginBottom = phone() ? -box.offsetHeight + 'px' : '';
+      if (phone()) list.style.setProperty('--c1', firstStep.querySelector('.st-copy').offsetHeight + 'px');   // Listen's text height, for the hold before 02 arrives   // phones: Listen's picture sits exactly on the Digital picture, so it carries on up as one image
       // one crop for every pattern here: sized by width, so a taller frame shows more of it rather than a bigger one
       const w = box.offsetWidth || 1, dh = dest.getBoundingClientRect().height, h = Math.min(box.offsetHeight || w, dh || w);
       unit = 1000 / w; vH = 1000 * h / w; vy = (1000 - vH) / 2; boxTop = box.offsetTop;
