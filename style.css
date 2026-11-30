@@ -1014,10 +1014,13 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 .cs2{position:relative;z-index:1;background:var(--cream)}
 .cs2-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .cs2-title{position:absolute;left:var(--margin);top:50%;transform:translateY(-50%);margin:0;font-size:1.4rem;font-weight:500;letter-spacing:-.03em;line-height:1.2}
-.cs2-copy{position:absolute;left:calc(75% + var(--margin));right:var(--margin);top:calc(50% - .7rem)}
-.cs2-txt{position:absolute;left:0;right:0;top:0}
-.cs2-lab{margin:0 0 2.2rem;font-size:.95rem;font-weight:500;letter-spacing:-.02em}
-.cs2-lab a{color:inherit}
+.cs2-copy{position:absolute;left:75%;right:0;top:0;bottom:0;padding:0 var(--margin) 0 var(--margin)}
+.cs2-txt{position:absolute;inset:0;padding:inherit}
+.cs2-no{position:absolute;top:4.4rem;margin:0;font-size:.95rem;font-weight:500;letter-spacing:-.02em}
+.cs2-txt h2{position:absolute;top:calc(50% - .9rem);left:var(--margin);right:var(--margin)}
+.cs2-nav{position:absolute;left:var(--margin);right:var(--margin);bottom:var(--s2);font-size:1.05rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.cs2-nav a{color:rgba(10,10,10,.32);transition:color .35s ease}
+.cs2-nav a.on,.cs2-nav a:hover{color:var(--ink)}
 .cs2-txt h2{margin:0;font-size:1.7rem;font-weight:500;letter-spacing:-.03em;line-height:1.18}
 .cs2-ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .cs2-li{display:block;transform:translateY(110%);transition:transform .75s cubic-bezier(.65,0,.35,1) calc(var(--i,0) * 70ms)}
@@ -1033,7 +1036,8 @@ html.pe-probe .fw-mark.on-pic,html.pe-probe .fw-mark.on-pic *{pointer-events:non
 .cs2-slide img,.cs2-slide video{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){
   .cs2-title{top:calc(58% + 1rem);transform:none;font-size:5vw}
-  .cs2-copy{left:var(--margin);top:calc(58% + 5.4rem)}
-  .cs2-txt h2{font-size:6.2vw}
-  .cs2-lab{margin-bottom:1rem}
+  .cs2-copy{left:0;top:calc(58% + 2.6rem)}
+  .cs2-txt h2{font-size:6.2vw;top:2.2rem}
+  .cs2-no{top:-1.6rem;left:auto;right:var(--margin)}
+  .cs2-nav{display:none}
 }

@@ -815,10 +815,10 @@
   const sec = document.querySelector('.cs2'); if (!sec) return;
   const frame = sec.querySelector('.cs2-frame'), track = sec.querySelector('.cs2-track'), txts = [...sec.querySelectorAll('.cs2-txt')], n = sec.querySelectorAll('.cs2-slide').length,
     scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)');
-  const CROP = 0.8, STEP = 1.1, TAIL = 0.4;
+  const CROP = 0.8, STEP = 1.1, TAIL = 0.4, navs = [...sec.querySelectorAll('.cs2-nav a')];
   let raf = 0, cur = 0;
   const split = t => {   // each line of the copy in its own mask, so it can slide on its own
-    t.querySelectorAll('.cs2-lab, h2').forEach(el => {
+    t.querySelectorAll('.cs2-no, h2').forEach(el => {
       if (!el.dataset.src) el.dataset.src = el.innerHTML;
       el.innerHTML = el.dataset.src;
       const host = el.querySelector('a') || el, words = host.textContent.trim().split(/\s+/);
@@ -841,7 +841,7 @@
     const pos = k + ss(cl((f - 0.3) / 0.7));   // each study holds a moment, then slides
     track.style.transform = `translate3d(${(-pos * W).toFixed(1)}px,0,0)`;
     const idx = Math.round(pos);
-    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; }
+    if (idx !== cur) { const fwd = idx > cur; txts[cur].classList.remove('in'); txts[cur].classList.add(fwd ? 'out-up' : 'out-down'); show(txts[idx], fwd ? 'pre-down' : 'pre-up'); cur = idx; navs.forEach((l, i) => l.classList.toggle('on', i === idx)); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', ask, { passive: true });
