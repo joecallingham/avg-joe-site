@@ -1373,7 +1373,7 @@ a[href^="/work/bison"] .csn-more{color:var(--cream)}
 @media (max-width:760px){
   .cs-news{padding:12vh 1rem 10vh}
   .csn-grid{grid-template-columns:1fr;row-gap:var(--s3)}
-  .csn-img{border-radius:18px}
+  .csn-img{border-radius:28px}
   .csn-h{font-size:1.35rem}
 }
 /* 2 Dec: the column is a white box again (Joe's mock): rounded, held 4px inside the screen with a small dark gap from the picture */

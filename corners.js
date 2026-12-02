@@ -1,7 +1,7 @@
 // Screen corners (Joe, 30 Nov): full-bleed pictures aren't rounded themselves; the corners of the screen mask them.
 // A dark quarter-round sits in each screen corner and shows only while a picture or film is underneath it.
 (() => {
-  const R = '1.1rem', INK = '#0b0b0b', pos = [['top', 'left', '100% 100%'], ['top', 'right', '0 100%'], ['bottom', 'left', '100% 0'], ['bottom', 'right', '0 0']];
+  const R = '28px', INK = '#0b0b0b', pos = [['top', 'left', '100% 100%'], ['top', 'right', '0 100%'], ['bottom', 'left', '100% 0'], ['bottom', 'right', '0 0']];
   const cs = pos.map(([v, h, at]) => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true');
     d.style.cssText = `position:fixed;${v}:0;${h}:0;width:${R};height:${R};z-index:55;pointer-events:none;opacity:0;background:radial-gradient(circle at ${at},transparent calc(${R} - .5px),${INK} ${R})`;
     document.body.appendChild(d); return d; });

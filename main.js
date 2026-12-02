@@ -783,7 +783,7 @@
 window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), H = innerHeight;
   if (r.bottom < -10 || r.top > H + 10) return;
   const t = Math.max(0, 4 - r.top), b = Math.max(0, r.bottom - (H - 4)), l = Math.max(0, 4 - r.left), rr = Math.max(0, r.right - (innerWidth - rightPx));
-  el.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 18px)`; };
+  el.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 28px)`; };
 // Home Featured Work + case studies as one frame (30 Nov, Joe). The framed picture holds while you pick a project (dots, arrows, the list, or ← →);
 // scrolling on, that same frame crops in from the right to reveal the chosen project's copy; then the other projects follow as rounded cards
 (() => {
@@ -830,7 +830,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     const H = innerHeight, W = innerWidth, lr = lead.getBoundingClientRect(), s = -lr.top;
     e = PH.matches ? 1 : sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
     film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // the same frame crops in from the right
-    panel.style.clipPath = PH.matches ? '' : `inset(4px 4px 4px calc(${((1 - e) * 100).toFixed(3)}% + 8px) round 28px)`;
+    panel.style.clipPath = PH.matches ? '' : `inset(0px 0px 0px calc(${((1 - e) * 100).toFixed(3)}% + 8px) round 28px)`;
     R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
     R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);

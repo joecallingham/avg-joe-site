@@ -65,7 +65,7 @@ html.info-dark .n2{--k:#8e8b86;--r:28px;display:grid;grid-template-columns:repea
 a.n2-cl .n2-clmore{color:var(--cream)}
 
 @media (max-width:760px){
-  html.info-dark .n2{grid-template-columns:1fr;row-gap:var(--s2);margin-bottom:14vh;--r:18px}
+  html.info-dark .n2{grid-template-columns:1fr;row-gap:var(--s2);margin-bottom:14vh}
   .n2 > *,.n2-big,.n2-c2,.n2-c3,.n2-side,.n2-list,.n2-half{grid-column:1/-1!important}
   .n2-side{border-left:0;padding-left:0}
   .n2-big{font-size:2.1rem}

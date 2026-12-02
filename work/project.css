@@ -1,0 +1,74 @@
+/* Project pages (30 Nov), laid out after malvah.co: split hero, a quiet intro row, full-bleed pictures with a few short text blocks, and every other project listed on black at the end */
+.pj{--g:var(--frame);background:var(--cream);padding-top:var(--g)}
+.pj-m{margin:0;position:relative;overflow:hidden;background:#e3dfd6}
+.pj-m img,.pj-m video{display:block;width:100%;height:100%;object-fit:cover}
+.pj-hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:0 var(--g);height:62vh;height:62svh}
+.pj-hero.one{grid-template-columns:1fr}
+.pj-intro{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding:var(--s2) var(--margin) var(--s4)}
+.pj-name{grid-column:1/span 6}
+.pj-name h1{margin:0;font-weight:500;font-size:var(--fs-title);line-height:1.1;letter-spacing:-.045em}
+.pj-name p{margin:0;font-size:var(--fs-title);line-height:1.1;letter-spacing:-.045em;color:#8e8b86}
+.pj-cols{grid-column:7/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gutter)}
+.pj-cols > div{border-top:1px solid var(--ink);padding-top:.6rem}
+.pj-cols h2{margin:0 0 .9rem;font-weight:500;font-size:var(--small);line-height:1.4;letter-spacing:-.02em}
+.pj-cols p{margin:0;font-size:var(--small);line-height:1.4;letter-spacing:-.02em;color:#6f6c67}
+.pj-cols a{display:block;color:var(--ink)}
+.pj-row{padding:0 var(--g);margin-bottom:var(--g)}
+.pj-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.pj-offset{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.pj-offset .pj-m{grid-column:2}
+.pj-text{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding:var(--s4) var(--margin);margin:0}
+.pj-lab{grid-column:1/span 6;margin:0;font-size:var(--small);line-height:1.4;letter-spacing:-.02em}
+.pj-body{grid-column:7/span 5}
+.pj-body p{margin:0 0 .8em;font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.03em}
+.pj-credit{margin:0;padding:var(--s3) var(--margin) var(--s4);font-size:var(--small);line-height:1.4;color:#8e8b86}
+/* the end: every project on black, the hovered one's picture top left */
+.pj-end{position:relative;background:var(--ink);color:var(--cream);padding:var(--s2) var(--margin) var(--s4);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.pj-count{margin:0 0 auto;text-align:center;font-size:var(--fs-title);letter-spacing:-.045em;line-height:1.1}
+.pj-peek{position:absolute;left:var(--margin);top:var(--s2);width:20%;aspect-ratio:4/3;margin:0;overflow:hidden;opacity:0;transition:opacity .25s}
+.pj-peek img{width:100%;height:100%;object-fit:cover;display:block}
+.pj-end.peek .pj-peek{opacity:1}
+.pj-list{margin-top:var(--s4)}
+.pj-li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding:.55rem 0;border-top:1px solid rgba(241,238,231,.22);font-size:var(--small);line-height:1.4;letter-spacing:-.02em;color:var(--cream)}
+.pj-li span:nth-child(1){grid-column:1/span 2}
+.pj-li span:nth-child(2){grid-column:7/span 3}
+.pj-li span:nth-child(3){grid-column:10/span 3;text-align:right}
+.pj-li.soon{color:rgba(241,238,231,.45)}
+.pj-li span{transition:background .15s,color .15s;justify-self:start}
+.pj-li span:nth-child(3){justify-self:end}
+a.pj-li:hover span{background:var(--cream);color:var(--ink)}
+@media (max-width:760px){
+  .pj-hero{grid-template-columns:1fr;height:auto}
+  .pj-hero .pj-m{aspect-ratio:4/5}
+  .pj-hero .pj-m + .pj-m{display:none}
+  .pj-intro{display:block;padding:var(--s2) var(--margin) var(--s3)}
+  .pj-cols{grid-template-columns:1fr 1fr;row-gap:var(--s2);margin-top:var(--s2)}
+  .pj-cols > div:nth-child(2){grid-column:1/-1;grid-row:1}
+  .pj-pair{grid-template-columns:1fr}
+  .pj-offset .pj-m{grid-column:1/-1}
+  .pj-offset{grid-template-columns:1fr}
+  .pj-text{display:block;padding:var(--s3) var(--margin)}
+  .pj-lab{margin-bottom:var(--s1)}
+  .pj-body p{font-size:var(--fs-body)}
+  .pj-li span:nth-child(1){grid-column:1/span 2}
+  .pj-li span:nth-child(2){grid-column:3/span 10}
+  .pj-li span:nth-child(3){display:none}
+  .pj-peek{display:none}
+}
+/* opening screen, after the Sandstone page: one wide film or picture under the notch, then the name and its code in grey on the left, Areas / Overview / Credits + Links on the right */
+.pj{padding-top:0}
+.pj-top{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:calc(var(--hdr,3.3rem) + .4rem) var(--margin) 0}
+.pj-film{flex:0 0 auto;height:62vh;height:62svh}
+.pj-film .pj-m{height:100%;border-radius:.25rem}
+.pj-top .pj-intro{padding:var(--s2) 0 var(--s3)}
+.pj-name h1,.pj-name p{font-size:3.6rem;line-height:1.05;letter-spacing:-.035em}
+.pj-cols h2{font-size:1.06rem;margin:0 0 .5rem;padding-bottom:.5rem;border-bottom:1px solid var(--ink)}
+.pj-cols > div{border-top:0;padding-top:0}
+.pj-cols p{font-size:1.06rem;line-height:1.32;letter-spacing:-.02em}
+.pj-cols .pj-links{margin-top:var(--s2)}
+.pj-cols a{display:inline}
+@media (max-width:760px){
+  .pj-top{min-height:0;padding-top:calc(3.4rem + .4rem)}
+  .pj-film{height:auto;aspect-ratio:4/5}
+  .pj-name h1,.pj-name p{font-size:2.6rem}
+}
