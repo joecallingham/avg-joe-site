@@ -835,10 +835,10 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
-    // the cards' pictures drift a little slower than their frames
-    pics.forEach(el => { if (el === lead) return; const r = el.getBoundingClientRect(), m = el.querySelector('img, video');
+    // 2 Dec (Joe): the pictures hold still on the screen and only their frames move, so each frame scrolls up over a still picture with its copy
+    pics.forEach(el => { const box = el === lead ? film : el, r = box.getBoundingClientRect(), m = box.querySelector(el === lead ? '.lm.on, video' : 'img, video');
       if (!m || r.bottom < -50 || r.top > H + 50) return;
-      m.style.transform = `translate3d(0,${(Math.min(2 * H, Math.max(0, H - r.top)) * 0.15).toFixed(1)}px,0)`; });
+      m.style.translate = `0 ${(-r.top).toFixed(1)}px`; });
     // 2 Dec (Joe): each step's copy rides on its picture, so the next copy comes up with the next picture; the number and the step's name change
     // when that picture reaches the middle of the screen
     const tops = pics.map(el => (el === lead ? film : el).getBoundingClientRect().top);

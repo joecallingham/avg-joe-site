@@ -1389,3 +1389,5 @@ a[href^="/work/bison"] .csn-more{color:var(--cream)}
   .cs4-cap{display:block;position:absolute;left:1rem;right:1rem;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));z-index:2;color:#fff;font-size:1.15rem;line-height:1.22;letter-spacing:-.025em;font-weight:500;text-shadow:0 1px 14px rgba(0,0,0,.35);pointer-events:none}
   .cs4-capt{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:1rem}
 }
+/* 2 Dec: still pictures, moving frames (main.js holds each picture at the top of the screen) */
+.cs4-pic img,.cs4-pic video,.cs4-lead video,.cs4-lead .fwp-in .lm{height:100vh!important;height:100svh!important;margin-top:0!important;will-change:transform}
