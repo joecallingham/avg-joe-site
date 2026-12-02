@@ -1430,3 +1430,7 @@ html.home-dark .fw7-st{color:var(--cream)}
 .cnp{padding-top:0;border-top:0}
 .cnp-cols{margin-top:0}
 .cnp-img{aspect-ratio:4/5}
+/* 2 Dec (Joe): no open space under the posts; a line closes the section instead */
+.cnp{padding-bottom:0;border-bottom:1px solid var(--ink)}
+@media (max-width:760px){ .cnp{padding-bottom:0} }
+.cnp-img{aspect-ratio:1}   /* square (Joe, 2 Dec) */
