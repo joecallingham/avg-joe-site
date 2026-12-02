@@ -7,7 +7,7 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261205e">
+<link rel="stylesheet" href="style.css?v=20261205f">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=19">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -91,14 +91,32 @@
     </section>
 
     </div>
-    <!-- Case Studies (2 Dec, Joe): their own section under Featured Work, laid out like news posts, three across -->
-    <section class="cs-news" aria-labelledby="csn-t">
-      <div class="csn-head"><h3 id="csn-t">Case Studies</h3><a href="/work/">View all ↘</a></div>
-      <div class="csn-grid">
-        <a class="csn-post" href="/work/bison/"><span class="csn-img"><img src="img/bison.jpg" alt="" loading="lazy"></span><span class="csn-meta"><span>Bison Coffee Company</span><span>Brand site</span></span><span class="csn-h">Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</span><span class="csn-more">Read ↘</span></a>
-        <a class="csn-post" href="/work/"><span class="csn-img"><img src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span><span class="csn-meta"><span>Brewed by Boon</span><span>Design system &amp; art direction</span></span><span class="csn-h">Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</span><span class="csn-more">Coming soon</span></a>
-        <a class="csn-post" href="/work/"><span class="csn-img"><img src="img/620-clean.jpg" alt="" loading="lazy"></span><span class="csn-meta"><span>620 Tennis</span><span>Branding &amp; booking automation</span></span><span class="csn-h">620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</span><span class="csn-more">Coming soon</span></a>
+    <!-- Case Studies (2 Dec, Joe): editorial, after the Information page and the footer: the label in the first column, a lead story, two smaller
+         stories, and a side column behind the footer's one vertical divider holding the lead's copy and an index of every study -->
+    <section class="ced" aria-labelledby="ced-t">
+      <h3 class="ced-lab" id="ced-t">Case Studies</h3>
+      <a class="ced-lead" href="/work/bison/" aria-label="Bison Coffee Company"><span class="ced-img"><img src="img/bison.jpg" alt="" loading="lazy"></span></a>
+      <div class="ced-side">
+        <a class="ced-story" href="/work/bison/">
+          <span class="ced-meta"><span>01</span><span>Brand site</span></span>
+          <span class="ced-name">Bison Coffee Company</span>
+          <span class="ced-h ced-h1">Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</span>
+          <span class="ced-more">Read the case study ↘</span>
+        </a>
+        <div class="ced-index">
+          <p class="ced-k">Index</p>
+          <a href="/work/bison/"><span>Bison Coffee Company</span><span>Read ↘</span></a>
+          <a href="/work/"><span>Brewed by Boon</span><span class="ced-soon">Soon</span></a>
+          <a href="/work/"><span>620 Tennis</span><span class="ced-soon">Soon</span></a>
+          <a href="/work/" class="ced-all"><span>View all work</span><span>↘</span></a>
+        </div>
       </div>
+      <a class="ced-post ced-p2" href="/work/"><span class="ced-img"><img src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span>
+        <span class="ced-meta"><span>02</span><span>Design system &amp; art direction</span></span><span class="ced-name">Brewed by Boon</span>
+        <span class="ced-h">Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</span></a>
+      <a class="ced-post ced-p3" href="/work/"><span class="ced-img"><img src="img/620-clean.jpg" alt="" loading="lazy"></span>
+        <span class="ced-meta"><span>03</span><span>Branding &amp; booking automation</span></span><span class="ced-name">620 Tennis</span>
+        <span class="ced-h">620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</span></a>
     </section>
     <div class="cases-tail" aria-hidden="true"></div>
   </section>

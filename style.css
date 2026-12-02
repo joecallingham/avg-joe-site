@@ -1354,28 +1354,43 @@ html.home-dark .fw7-st{color:var(--cream)}
 }
 @media (max-width:760px){ .fw7-st{display:none} }
 
-/* Case Studies as news posts, three across */
-.cs-news{position:relative;z-index:1;background:var(--ink);color:var(--cream);padding:18vh calc(4px + 1.4rem) 14vh;font-size:var(--ui,1.25rem);letter-spacing:-.025em;line-height:1.3}
-.csn-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s3)}
-.csn-head h3{margin:0;font:inherit}
-.csn-head a,.csn-post{color:inherit;text-decoration:none}
-.csn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter)}
-.csn-post{display:flex;flex-direction:column}
-.csn-img{display:block;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#1a1a1a;margin-bottom:1rem}
-.csn-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-.csn-post:hover .csn-img img{transform:scale(1.04)}
-.csn-meta{display:flex;justify-content:space-between;gap:1rem;color:#8e8b86;margin-bottom:.6rem}
-.csn-h{font-size:1.55rem;line-height:1.15;letter-spacing:-.035em;font-weight:500;margin-bottom:1rem;text-wrap:pretty}
-.csn-more{margin-top:auto;color:#8e8b86}
-a[href^="/work/bison"] .csn-more{color:var(--cream)}
-.csn-post:hover .csn-more{text-decoration:underline;text-underline-offset:.18em}
-.csn-head img.photo-spray,.cs-news img.photo-spray{display:none}
+/* Case Studies, editorial (2 Dec): the Information page x the footer. Label in column 1, lead story in 4–9, a side column behind the footer's
+   single divider (10–12) with the lead's copy and an index; two smaller stories under the lead. No other rules */
+.ced{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--gutter);row-gap:12vh;
+  padding:20vh var(--margin) 16vh;background:var(--ink);color:var(--cream);font-size:var(--ui,1.25rem);letter-spacing:-.025em;line-height:1.3}
+.ced a{color:inherit;text-decoration:none}
+.ced p{margin:0}
+.ced-lab{grid-column:1/span 3;grid-row:1;margin:0;font:inherit;color:#8e8b86}
+.ced-lead{grid-column:4/span 6;grid-row:1}
+.ced-img{display:block;overflow:hidden;border-radius:28px;background:#1a1a1a}
+.ced-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.ced a:hover .ced-img img,.ced-lead:hover img{transform:scale(1.03)}
+.ced-lead .ced-img{aspect-ratio:4/3}
+.ced-side{grid-column:10/span 3;grid-row:1/span 2;border-left:1px solid rgba(241,238,231,.22);padding-left:var(--gutter);display:flex;flex-direction:column;justify-content:space-between;gap:12vh}
+.ced-story{display:flex;flex-direction:column}
+.ced-meta{display:flex;justify-content:space-between;gap:1rem;color:#8e8b86}
+.ced-name{margin:.15rem 0 1.4rem}
+.ced-h{font-size:1.35rem;line-height:1.18;letter-spacing:-.035em;font-weight:500;text-wrap:pretty}
+.ced-h1{font-size:2.05rem;line-height:1.08;letter-spacing:-.045em}
+.ced-more{margin-top:1.6rem;color:#8e8b86}
+.ced-story:hover .ced-more,.ced-index a:hover{color:var(--cream)}
+.ced-k{color:#8e8b86;margin-bottom:.5rem!important}
+.ced-index a{display:flex;justify-content:space-between;gap:1rem;padding:.12rem 0;transition:color .3s ease}
+.ced-index .ced-soon{color:#8e8b86}
+.ced-index .ced-all{margin-top:1.1rem;color:#8e8b86}
+.ced-post{grid-row:2;display:flex;flex-direction:column}
+.ced-p2{grid-column:4/span 3}
+.ced-p3{grid-column:7/span 3}
+.ced-post .ced-img{aspect-ratio:4/5;margin-bottom:1rem}
+.ced img.photo-spray{display:none}
 @media (max-width:760px){
-  .cs-news{padding:12vh 1rem 10vh}
-  .csn-grid{grid-template-columns:1fr;row-gap:var(--s3)}
-  .csn-img{border-radius:28px}
-  .csn-h{font-size:1.35rem}
+  .ced{grid-template-columns:1fr;row-gap:var(--s3);padding:12vh 1rem 10vh}
+  .ced > *,.ced-p2,.ced-p3{grid-column:1!important;grid-row:auto!important}
+  .ced-side{border-left:0;padding-left:0;gap:var(--s3)}
+  .ced-h1{font-size:1.6rem}
+  .ced-lead .ced-img,.ced-post .ced-img{aspect-ratio:4/3}
 }
+
 /* 2 Dec: the column is a white box again (Joe's mock): rounded, held 4px inside the screen with a small dark gap from the picture */
 @media (min-width:761px){
   html.home-dark .cs4-panel{background:#f4f3f0}
