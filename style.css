@@ -1445,3 +1445,6 @@ html.home-dark .fw7-st{color:var(--cream)}
 /* the Case Studies banner, back as a slim strip with a line under it */
 .cnp{border-top:1px solid var(--ink)}
 .cnp-head{padding:var(--s2) var(--margin) var(--s1)}
+/* 2 Dec (Joe): no black strip under How We Work */
+.cs4{padding-bottom:0!important}
+@media (max-width:760px){ .cs4-lead .fwp-in{overflow:hidden} .cs4-cap{will-change:transform} }
