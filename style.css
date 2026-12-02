@@ -1415,3 +1415,14 @@ html.home-dark .fw7-st{color:var(--cream)}
 .cnp-img{margin:calc(-1 * var(--s1)) calc(-1 * var(--margin)) var(--s1)}
 .cnp-post + .cnp-post .cnp-img{margin-left:calc(-1 * var(--margin))}
 @media (max-width:760px){ .cnp-post + .cnp-post .cnp-img{margin-top:calc(-1 * var(--s2))} }
+/* 2 Dec (Joe): smaller main line, more air around the copy */
+.cnp-post{padding:var(--s2) calc(var(--margin) * 1.6) var(--s3)}
+.cnp-img{margin:calc(-1 * var(--s2)) calc(-1.6 * var(--margin)) var(--s2)!important}
+.cnp-meta{margin-bottom:var(--s2)}
+.cnp-x{font-size:clamp(1.1rem,1.35vw,1.5rem);line-height:1.18;letter-spacing:-.03em;margin-bottom:var(--s3);max-width:26em}
+.cnp-more{margin-top:.35em}
+@media (max-width:760px){
+  .cnp-post{padding:var(--s2) var(--margin) var(--s3)}
+  .cnp-img{margin:calc(-1 * var(--s2)) calc(-1 * var(--margin)) var(--s2)!important}
+  .cnp-x{font-size:1.2rem}
+}
