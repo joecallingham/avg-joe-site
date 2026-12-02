@@ -1426,3 +1426,7 @@ html.home-dark .fw7-st{color:var(--cream)}
   .cnp-img{margin:calc(-1 * var(--s2)) calc(-1 * var(--margin)) var(--s2)!important}
   .cnp-x{font-size:1.2rem}
 }
+/* 2 Dec (Joe): no heading strip; the posts start at the top of the section, with taller pictures */
+.cnp{padding-top:0;border-top:0}
+.cnp-cols{margin-top:0}
+.cnp-img{aspect-ratio:4/5}
