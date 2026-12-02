@@ -829,8 +829,8 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     raf = 0;
     const H = innerHeight, W = innerWidth, lr = lead.getBoundingClientRect(), s = -lr.top;
     e = PH.matches ? 1 : sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
-    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // the same frame crops in from the right
-    panel.style.clipPath = PH.matches ? '' : `inset(0px 0px 0px calc(${((1 - e) * 100).toFixed(3)}% + 8px) round 28px)`;
+    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 0px)`;   // the same frame crops in from the right
+    panel.style.clipPath = PH.matches ? '' : `inset(0px 0px 0px calc(${((1 - e) * 100).toFixed(3)}% + 1px) round 0px)`;
     R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
     R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);

@@ -1434,3 +1434,14 @@ html.home-dark .fw7-st{color:var(--cream)}
 .cnp{padding-bottom:0;border-bottom:1px solid var(--ink)}
 @media (max-width:760px){ .cnp{padding-bottom:0} }
 .cnp-img{aspect-ratio:1}   /* square (Joe, 2 Dec) */
+/* 2 Dec (Joe): How We Work styled like Case Studies: square, full-bleed pictures with hairline black dividers between them and the white column
+   (the movement is untouched) */
+@media (min-width:761px){
+  .cs4-pics{gap:1px}
+  .cs4-pic:not(.cs4-lead){margin:0;border-radius:0}
+  html.home-dark .cs4-panel{border-radius:0}
+}
+@media (max-width:760px){ .cs4-pics{gap:1px} .cs4-pic:not(.cs4-lead){border-radius:0;margin:0} }
+/* the Case Studies banner, back as a slim strip with a line under it */
+.cnp{border-top:1px solid var(--ink)}
+.cnp-head{padding:var(--s2) var(--margin) var(--s1)}
