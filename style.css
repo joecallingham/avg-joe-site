@@ -1392,3 +1392,14 @@ html.home-dark .fw7-st{color:var(--cream)}
 }
 /* 2 Dec: still pictures, moving frames (main.js holds each picture at the top of the screen) */
 .cs4-pic img,.cs4-pic video,.cs4-lead video,.cs4-lead .fwp-in .lm{height:100vh!important;height:100svh!important;margin-top:0!important;will-change:transform}
+/* 2 Dec (Joe): Case Studies get the footer's divider lines, and square pictures */
+.cnp{border-top:1px solid var(--ink)}
+.cnp-head{margin:0 calc(-1 * var(--margin));padding:0 var(--margin) var(--s1);border-bottom:1px solid var(--ink)}
+.cnp-cols{column-gap:0;margin:0 calc(-1 * var(--margin))}
+.cnp-post{padding:var(--s1) var(--margin) 0}
+.cnp-post + .cnp-post{border-left:1px solid var(--ink)}
+.cnp-img{border-radius:0}
+@media (max-width:760px){
+  .cnp-post + .cnp-post{border-left:0;border-top:1px solid var(--ink);padding-top:var(--s2)}
+  .cnp-cols{row-gap:var(--s2)}
+}
