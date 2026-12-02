@@ -791,8 +791,8 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const head = sec.querySelector('.cs4-head'), more = sec.querySelector('.cs4-more'), lead = sec.querySelector('.cs4-lead'), film = lead.querySelector('.fwp-in'),
     media = [...film.querySelectorAll('.lm')], cards = [...sec.querySelectorAll('.cs4-card')], panel = sec.querySelector('.cs4-panel'), txts = [...sec.querySelectorAll('.cs4-txt')],
     fwNo = document.querySelector('.fw7-no'), ov = document.querySelector('.fw7-ov'), dots = [...document.querySelectorAll('.fw7-dots button')], prev = document.querySelector('.fw7-prev'), next = document.querySelector('.fw7-next'),
-    onavs = [...document.querySelectorAll('.fw7-nav a')], t1 = document.querySelector('.fw7-title:not(.fw7-title2)'), t2 = document.querySelector('.fw7-title2'), scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
-  const N = media.length, sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    onavs = [...document.querySelectorAll('.fw7-nav a')], t1 = document.querySelector('.fw7-title:not(.fw7-title2)'), t2 = document.querySelector('.fw7-title2'), allEl = document.querySelector('.fw7-all'), stEl = document.querySelector('.fw7-st'), stl = [...document.querySelectorAll('.fw7-st span')], scroller = document.getElementById('s-cases'), PH = matchMedia('(max-width:760px)'), R = document.documentElement;
+  const N = Math.max(media.length, cards.length + 1), sm0 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   let raf = 0, h = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1, remPx = 16, moreL = 0;
   const split = t => {   // each line of the copy in its own mask
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
@@ -830,22 +830,27 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     const H = innerHeight, W = innerWidth, lr = lead.getBoundingClientRect(), s = -lr.top;
     e = PH.matches ? 1 : sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
     film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 28px)`;   // the same frame crops in from the right
-    panel.style.clipPath = PH.matches ? '' : `inset(0 0 0 ${((1 - e) * 100).toFixed(3)}%)`;
+    panel.style.clipPath = PH.matches ? '' : `inset(4px 4px 4px calc(${((1 - e) * 100).toFixed(3)}% + 8px) round 28px)`;
     R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
     R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);
     const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
     // the cards' pictures drift a little slower than their frames
-    pics.forEach(el => { if (el === lead) return; const r = el.getBoundingClientRect(), m = el.querySelector('img');
+    pics.forEach(el => { if (el === lead) return; const r = el.getBoundingClientRect(), m = el.querySelector('img, video');
       if (!m || r.bottom < -50 || r.top > H + 50) return;
       m.style.transform = `translate3d(0,${(Math.min(2 * H, Math.max(0, H - r.top)) * 0.15).toFixed(1)}px,0)`; });
-    // which study: the next card coming up the screen fades one copy out and the next in
-    let k = 0, q = 0;
-    for (let i = 1; i < pics.length; i++) { const t = pics[i].getBoundingClientRect().top, qi = Math.min(1, Math.max(0, (H * 0.55 - t) / (H * 0.55))); if (qi >= 1) k = i; else if (qi > 0) { k = i - 1; q = qi; break; } else break; }
-    const idx = Math.min(pics.length - 1, k + (q >= 0.45 ? 1 : 0)), op = q < 0.45 ? 1 - sm0(q / 0.4) : sm0((q - 0.45) / 0.4), T = txts[order[idx]];
-    txts.forEach(t => { t.style.opacity = t === T ? op.toFixed(3) : '0'; });
-    if (idx !== cur) { cur = idx; txts.forEach(t => t.classList.toggle('in', t === T)); }
-    if (e > 0.02 && fwNo) fwNo.textContent = String(order[idx] + 1).padStart(2, '0');
+    // 2 Dec (Joe): each step's copy rides on its picture, so the next copy comes up with the next picture; the number and the step's name change
+    // when that picture reaches the middle of the screen
+    const tops = pics.map(el => (el === lead ? film : el).getBoundingClientRect().top);
+    let idx = 0; tops.forEach((t, i) => { if (t <= H * 0.5) idx = i; });
+    txts.forEach((t, i) => { t.style.opacity = '1'; t.style.transform = `translate3d(0,${Math.max(-H, Math.min(H * 1.2, tops[i] || 0)).toFixed(1)}px,0)`; });
+    if (idx !== cur) { cur = idx; txts.forEach((t, i) => t.classList.toggle('in', i === idx)); stl.forEach((x, i) => x.classList.toggle('on', i === idx)); }
+    if (fwNo) fwNo.textContent = String(idx + 1).padStart(2, '0');
+    // View all is wiped into the step's name by the white column's edge as it comes across
+    if (allEl && stEl) { const edge = W * (1 - e / 3), ar = allEl.getBoundingClientRect(), sr = stEl.getBoundingClientRect();
+      allEl.style.clipPath = `inset(0 ${Math.max(0, Math.min(ar.width, ar.right - edge)).toFixed(1)}px 0 0)`;
+      stEl.style.clipPath = `inset(0 0 0 ${Math.max(0, Math.min(sr.width, edge - sr.left)).toFixed(1)}px)`;
+      allEl.style.pointerEvents = e > 0.5 ? 'none' : ''; }
     // the title, 01 and View all ride in near the top of the picture, then stick in the middle while the picture carries on (Joe, 30 Nov)
     if (ov) { const ovTop = ov.getBoundingClientRect().top, want0 = Math.max(H / 2, lr.top + 4.2 * remPx), lastR = pics[pics.length - 1].getBoundingClientRect(), want = Math.min(want0, (lastR.top + lastR.bottom) / 2); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
     // the title: as the first card slides up past it, its edge wipes "Featured Work" into "Case Studies"

@@ -7,7 +7,7 @@
 <meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
 <meta name="theme-color" content="#f1eee7">
 <link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261204a">
+<link rel="stylesheet" href="style.css?v=20261205c">
 <script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=19">')}}catch(e){}</script>
 <script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
 </head>
@@ -55,20 +55,16 @@
   <section id="s-cases" class="layer" aria-label="Work">
     <!-- featured work: the title holds, the projects stack beneath it like the Work page -->
     <div class="fw-wrap">
-    <!-- Featured Work (3 Dec, Joe): framed full-screen pictures scroll up under a held layer of white type (title, number, View all, project list);
+    <!-- 2 Dec (Joe): Featured Work is a showreel (the Bison edit for now). The white column comes in from the right with step 01 already on it, and
+         View all is wiped into the step's name by the column's edge; then each step's picture scrolls up with its copy riding on it.
+         Featured Work (3 Dec, Joe): framed full-screen pictures scroll up under a held layer of white type (title, number, View all, project list);
          then the case studies follow: the framed film crops in from the right to reveal its copy. The held layer carries through both -->
     <div class="fw7-ov">
       <i class="fw7-frame" aria-hidden="true"></i>
       <h3 class="fw7-title">Featured Work</h3>
-      <p class="fw7-title fw7-title2" aria-hidden="true">Case Studies</p>
       <p class="fw7-no">01</p>
       <a class="fw7-all" href="/work/">View all ↘</a>
-      <div class="fw7-ctl"><button class="fw7-arr fw7-prev" type="button" aria-label="Previous project">←</button><span class="fw7-dots"><button type="button" class="on" aria-label="Bison Coffee"></button><button type="button" aria-label="Brewed by Boon"></button><button type="button" aria-label="620 Tennis"></button></span><button class="fw7-arr fw7-next" type="button" aria-label="Next project">→</button></div>
-      <nav class="fw7-nav" aria-label="Featured work">
-        <a class="on" href="/work/bison/">↘ Bison Coffee Company</a>
-        <a href="/work/">↘ Brewed by Boon <span>design system &amp; art direction</span></a>
-        <a href="/work/">↘ 620 Tennis <span>Branding &amp; booking automation system</span></a>
-      </nav>
+      <p class="fw7-st" aria-hidden="true"><span class="on">The Natter</span><span>Meat &amp; Greet</span><span>The Graft</span></p>
     </div>
     <!-- the big pair, like the footer, with a sprayed doodle between; it holds while three projects slide up beneath it on the left, and Good to know stays still on the right -->
     <!-- Case Studies (1 Dec, Joe): the film fills the screen while "Case Studies" and View more rise to the middle; the frame crops in from the right to three
@@ -79,30 +75,31 @@
       <div class="cs4-body">
         <div class="cs4-pics">
           <div class="cs4-pic cs4-lead"><a class="fwp-in" href="/work/" tabindex="-1" aria-hidden="true">
-            <video class="lm on" data-p="0" src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video>
-            <img class="lm" data-p="1" src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%">
-            <img class="lm" data-p="2" src="img/620-clean.jpg" alt="" loading="lazy">
+            <video class="lm on" data-p="0" src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cs4-cap"><span class="cs4-capt"><span>01</span><span>The Natter</span></span>It starts with a cup of Joe. A quick call or coffee where you tell me what's getting in the way.</span>
           </a></div>
-          <a class="cs4-pic cs4-card" data-p="0" href="/work/bison/" tabindex="-1" aria-hidden="true"><img src="img/bison.jpg" alt="" loading="lazy"></a>
-          <a class="cs4-pic cs4-card" data-p="1" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%"></a>
-          <a class="cs4-pic cs4-card" data-p="2" href="/work/" tabindex="-1" aria-hidden="true"><img src="img/620-clean.jpg" alt="" loading="lazy"></a>
+          <div class="cs4-pic cs4-card" data-p="1" aria-hidden="true"><video src="video/boon-quick.mp4" poster="img/boon-quick.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cs4-cap"><span class="cs4-capt"><span>02</span><span>Meat &amp; Greet</span></span>Then a pint or dinner, the usual. We get to know each other, find common ground and dig into the problem properly.</span></div>
+          <div class="cs4-pic cs4-card" data-p="2" aria-hidden="true"><video src="video/620-quick.mp4" poster="img/620-quick.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cs4-cap"><span class="cs4-capt"><span>03</span><span>The Graft</span></span>This is where the extra comes in. I build whatever fixes it, hand it over, and it's back to business as usual, just less ordinary.</span></div>
         </div>
         <aside class="cs4-side"><div class="cs4-panel">
           <div class="cs4-pbg" aria-hidden="true"></div>
           <div class="cs4-cols" aria-hidden="true"><i style="--c:#ff8080"></i><i style="--c:#ff9a3c"></i><i style="--c:#c8f06a"></i></div>
-          <div class="cs4-txt in"><p class="cs4-no">01</p><h2>Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">02</p><h2>Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">03</p><h2>620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</h2></div>
-          <nav class="cs4-nav" aria-label="Case studies">
-            <a class="on" href="/work/bison/">↘ Bison Coffee Company</a>
-            <a href="/work/">↘ Brewed by Boon <span>design system &amp; art direction</span></a>
-            <a href="/work/">↘ 620 Tennis <span>Branding &amp; booking automation system</span></a>
-          </nav>
+          <div class="cs4-txt in"><p class="cs4-no">01</p><h2>It starts with a cup of Joe. A quick call or coffee where you tell me what's getting in the way.</h2></div>
+          <div class="cs4-txt"><p class="cs4-no">02</p><h2>Then a pint or dinner, the usual. We get to know each other, find common ground and dig into the problem properly.</h2></div>
+          <div class="cs4-txt"><p class="cs4-no">03</p><h2>This is where the extra comes in. I build whatever fixes it, hand it over, and it's back to business as usual, just less ordinary.</h2></div>
         </div></aside>
       </div>
     </section>
 
     </div>
+    <!-- Case Studies (2 Dec, Joe): their own section under Featured Work, laid out like news posts, three across -->
+    <section class="cs-news" aria-labelledby="csn-t">
+      <div class="csn-head"><h3 id="csn-t">Case Studies</h3><a href="/work/">View all ↘</a></div>
+      <div class="csn-grid">
+        <a class="csn-post" href="/work/bison/"><span class="csn-img"><img src="img/bison.jpg" alt="" loading="lazy"></span><span class="csn-meta"><span>Bison Coffee Company</span><span>Brand site</span></span><span class="csn-h">Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</span><span class="csn-more">Read ↘</span></a>
+        <a class="csn-post" href="/work/"><span class="csn-img"><img src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span><span class="csn-meta"><span>Brewed by Boon</span><span>Design system &amp; art direction</span></span><span class="csn-h">Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</span><span class="csn-more">Coming soon</span></a>
+        <a class="csn-post" href="/work/"><span class="csn-img"><img src="img/620-clean.jpg" alt="" loading="lazy"></span><span class="csn-meta"><span>620 Tennis</span><span>Branding &amp; booking automation</span></span><span class="csn-h">620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</span><span class="csn-more">Coming soon</span></a>
+      </div>
+    </section>
     <div class="cases-tail" aria-hidden="true"></div>
   </section>
 
@@ -143,7 +140,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="main.js?v=20261203x"></script>
+<script src="main.js?v=20261205c"></script>
 <script src="spray.js?v=20261130a" defer></script>
 <script src="notch.js?v=20261201c"></script>
 <script src="booking.js?v=20261130a"></script>
