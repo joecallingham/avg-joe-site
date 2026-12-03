@@ -1491,6 +1491,11 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
 }
 
 /* 3 Dec (Joe): the Case Studies header locks in under Avg / Joe like the About Us bar (same sticky top, cream cap above, same padding and type) */
-.cnp-head{position:sticky;top:var(--hdr,3rem);z-index:4;background:var(--cream);padding:var(--title-t) var(--margin) var(--title-b);font-size:var(--small);line-height:1.4}
+.cnp-head{position:sticky;top:var(--hdr,3rem);z-index:4;background:var(--cream)}   /* keeps its own slim padding (Joe: thin, like it was) */
 .cnp-head::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:var(--hdr,3rem);background:var(--cream)}
 @media (max-width:760px){ .cnp-head{top:3.4rem} .cnp-head::before{height:3.5rem} }
+/* 3 Dec (Joe): desktop, the header holds but the section's top line carries on up with the scroll; the off-white grows behind it until the line leaves the top */
+@media (min-width:761px){
+  .cnp-head::before{height:var(--capH,0px);border-top:1px solid var(--ink);box-sizing:border-box}
+  .cnp-head.cap0::before{display:none}
+}
