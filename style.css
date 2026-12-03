@@ -1489,3 +1489,8 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
   .cs4-panel .cs4-txt .ic{pointer-events:auto}
   .ic-pop{width:46vw;bottom:auto;top:135%;transform:translate(calc(-50% + var(--dx)),-30%) scale(.12);transform-origin:50% 0}   /* opens downward, into the white half */
 }
+
+/* 3 Dec (Joe): the Case Studies header locks in under Avg / Joe like the About Us bar (same sticky top, cream cap above, same padding and type) */
+.cnp-head{position:sticky;top:var(--hdr,3rem);z-index:4;background:var(--cream);padding:var(--title-t) var(--margin) var(--title-b);font-size:var(--small);line-height:1.4}
+.cnp-head::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:var(--hdr,3rem);background:var(--cream)}
+@media (max-width:760px){ .cnp-head{top:3.4rem} .cnp-head::before{height:3.5rem} }

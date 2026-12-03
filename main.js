@@ -464,7 +464,7 @@
     endPx = pxOf(END);
     // a see-through tail after the last case study, so it scrolls all the way up under the held Case Studies bar before the
     // title and bar move off; the footer shows through the tail, exactly as when the section slid up
-    const tail = $('.cases-tail'), mk = null, cbar = $('.cases-over > .sec-title'), bkh = $('.bk-home');
+    const tail = $('.cases-tail'), mk = null, cbar = $('.cases-over > .sec-title') || $('.cnp-head'),   /* 3 Dec: the Case Studies header now holds under Avg / Joe */ bkh = $('.bk-home');
     let T = 0; held = 0;
     if (tail && cbar) { tail.style.height = '0px'; const pinned = (parseFloat(getComputedStyle(cbar).top) || 0) + cbar.offsetHeight - 1; held = pinned; T = Math.max(0, Math.round(el.cases.clientHeight - (bkh && el.cases.contains(bkh) ? bkh.offsetHeight : 0) - pinned)); const lc = [...el.cases.querySelectorAll('article.case')].pop(); if (lc) T += Math.max(0, Math.round(lc.getBoundingClientRect().bottom - tail.getBoundingClientRect().top));   // the last case study's box runs past the tail's start: add that, so all of it clears the bar
       tail.style.height = T + 'px'; }
