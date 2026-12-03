@@ -796,6 +796,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   let raf = 0, h = 0, lOrig = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1, remPx = 16, moreL = 0;
   const split = t => {   // each line of the copy in its own mask
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
+      if (el.querySelector('.ic')) return;   // copy with picture chips keeps its markup
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
       el.innerHTML = el.dataset.src.split(/\s+/).map(w => `<span class="cw">${w}</span>`).join(' ');
       const lines = []; let top = null;
@@ -876,3 +877,20 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   reorder(); setSel(0); pin(); setTimeout(hook, 0); setTimeout(hook, 1500);
 })();
 
+
+// 3 Dec (Joe, after @gregorylalle): picture chips set into the How We Work copy. Hover, focus or tap one and it pops out into a small fanned stack
+// while the rest of the sentence dims; the stack is nudged sideways so it stays inside the white column
+(() => {
+  document.querySelectorAll('.cs4-panel .ic').forEach(ic => {
+    const h2 = ic.closest('h2'), pop = ic.querySelector('.ic-pop'), box = ic.closest('.cs4-panel');
+    const open = on => {
+      if (on) { const r = ic.getBoundingClientRect(), b = box.getBoundingClientRect(), w = pop.offsetWidth, c = r.left + r.width / 2;
+        const left = Math.min(b.right - 56 - w, Math.max(b.left + 24, c - w / 2)); pop.style.setProperty('--dx', (left - (c - w / 2)).toFixed(1) + 'px'); }
+      ic.classList.toggle('open', on); h2.classList.toggle('ic-dim', on); document.documentElement.classList.toggle('ic-open', on);
+    };
+    ic.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') open(true); });
+    ic.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') open(false); });
+    ic.addEventListener('focus', () => open(true)); ic.addEventListener('blur', () => open(false));
+    ic.addEventListener('click', () => open(!ic.classList.contains('open')));
+  });
+})();
