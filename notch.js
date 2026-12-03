@@ -16,6 +16,15 @@
     svg.setAttribute('viewBox', `0 0 ${f(w)} ${f(H)}`); svg.style.width = w + 'px'; svg.style.height = H + 'px';
     svg.firstChild.setAttribute('d', `M0 ${f(B)}C${f(.55 * F)} ${f(B)} ${f(.42 * F)} 0 ${f(F)} 0H${f(w - F)}C${f(w - .42 * F)} 0 ${f(w - .55 * F)} ${f(B)} ${f(w)} ${f(B)}V${f(H)}H0Z`);
   }
-  const start = () => document.querySelectorAll('.notch').forEach(n => { draw(n); new ResizeObserver(() => draw(n)).observe(n); });
+  // 3 Dec (Joe): on desktop the notch is slim and shows only a menu icon; it opens the Book a Call form, and the menu words appear in the notch
+  const menu = () => document.querySelectorAll('#nav .notch').forEach(n => {
+    if (n.querySelector('.nb-menu')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'nb-menu'; b.setAttribute('aria-label', 'Menu and Book a Call');
+    b.setAttribute('aria-controls', 'book'); b.setAttribute('aria-expanded', 'false'); b.innerHTML = '<i></i><i></i><i></i>';
+    b.addEventListener('click', e => { e.preventDefault(); window.AvgBook && AvgBook.open(b); });
+    addEventListener('avgbook', e => b.setAttribute('aria-expanded', String(!!e.detail)));
+    n.appendChild(b);
+  });
+  const start = () => { menu(); document.querySelectorAll('.notch').forEach(n => { draw(n); new ResizeObserver(() => draw(n)).observe(n); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

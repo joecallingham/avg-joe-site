@@ -36,3 +36,17 @@ html.navtop #nav .notch{width:54vw;height:3.75rem;display:grid;grid-template-col
 html.navtop #nav .notch > .nb[data-k="home"],html.navtop #nav .nb-soc{display:none}
 html.navtop #nav .nb{font-size:1.4rem;letter-spacing:-.03em;line-height:1.2}
 html.navtop #nav .nb{font-size:var(--fs-ui,.95rem)}   /* 1 Dec: one small size for Avg, Joe, the notch words and the Case Studies labels */
+/* 3 Dec (Joe): a slimmer notch with only a menu icon. It opens the Book a Call form (dropping down from the top) and, while open, the notch grows
+   back to full height with the menu words (Work, Close / Send, Info) in it. The notch also stays at the top through the home intro */
+html.navtop #nav .notch{height:2.7rem;transition:height .55s cubic-bezier(.22,1,.36,1)}
+html.navtop.bk-on #nav .notch{height:3.75rem}
+.nb-menu{display:none}
+html.navtop .nb-menu{display:grid;align-content:center;gap:5px;position:absolute;left:50%;top:50%;width:3.4rem;height:2.4rem;padding:0 .75rem;margin:0;transform:translate(-50%,-50%);
+  background:none;border:0;cursor:pointer;opacity:1;transition:opacity .3s ease .15s}
+html.navtop .nb-menu i{display:block;height:1.5px;background:#fff;border-radius:1px}
+html.navtop .nb-menu:focus-visible{outline:1.5px solid #fff;outline-offset:2px}
+html.navtop #nav .notch > .nb{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s .25s}
+html.navtop.bk-on #nav .notch > .nb{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease .2s,visibility 0s}
+html.navtop.bk-on .nb-menu{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s .2s}
+html.navtop #nav .notch > .nb[data-k="home"],html.navtop #nav .nb-soc{display:none!important}
+html.navtop.nav-wait #nav{transform:translateX(-50%)}
