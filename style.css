@@ -16,7 +16,7 @@
 @font-face{font-family:"snell";src:url(fonts/snell-regular.woff2) format("woff2");font-display:swap}
 
 :root{
-  --cream:#f1eee7; --notch-bg:#f7f5f1;   /* the notch and bottom bar: a touch lighter than the page cream (26 Nov) */ --ink:#0b0b0b; --white:#fff;
+  --cream:#f1eee7; --notch-bg:#f1eee7;   /* 3 Dec (Joe): every light background is the off-white, so the notch bar matches the page cream */ --ink:#0b0b0b; --white:#fff;
   --frame:.625rem;
   /* grid: one system for the whole site. Content edges sit on --margin; columns are split by --gutter;
      vertical gaps use the --s steps only. Press G on the page to see the grid. */
@@ -461,7 +461,7 @@ html.bk-on .bk{transform:none;visibility:visible;transition:transform .7s cubic-
 .bk-go:disabled{color:rgba(11,11,11,.45);cursor:default}
 .bk-go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* the same form on the home page, under the case studies, on white */
-.bk-home{position:relative;background:#fff;color:var(--ink)}
+.bk-home{position:relative;background:var(--cream);color:var(--ink)}
 .bk-home .bk-body,.bk-home .bk-done{padding:var(--in) var(--margin) calc(var(--in) * 1.5 + 56px)}   /* the bottom clears the notch */
 .bk-home .bk-in input:focus{background:rgba(11,11,11,.04)}
 @media (max-width:760px){.bk-say,.bk-go,.bk-meas,.bk-done-txt{font-size:var(--fs-title)}.bk-big,.bk-form,.bk-done-txt{grid-column:1/-1}.bk-big{margin-bottom:1.6rem}.bk-body,.bk-done{grid-template-columns:1fr}}
@@ -1379,7 +1379,7 @@ html.home-dark .fw7-st{color:var(--cream)}
 
 /* 2 Dec: the column is a white box again (Joe's mock): rounded, held 4px inside the screen with a small dark gap from the picture */
 @media (min-width:761px){
-  html.home-dark .cs4-panel{background:#f4f3f0}
+  html.home-dark .cs4-panel{background:var(--cream)}
   html.home-dark .cs4-panel .cs4-txt h2{color:var(--ink)!important}
   html.home-dark.cs4-lit2 .fw7-no,html.home-dark .fw7-st{color:var(--ink)}
 }
@@ -1480,7 +1480,7 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
   .cs4-body{display:grid;grid-template-columns:1fr}
   .cs4-pics,.cs4-side{grid-area:1/1}
   .cs4-side{display:block!important;position:relative;z-index:3;pointer-events:none}
-  .cs4-panel{position:sticky;top:0;height:100vh;height:100svh;background:#f4f3f0!important;color:var(--ink)}
+  .cs4-panel{position:sticky;top:0;height:100vh;height:100svh;background:var(--cream)!important;color:var(--ink)}
   .cs4-pbg,.cs4-cols,.cs4-panel > .cs4-nav,.cs4-cap{display:none!important}
   .cs4-panel > .cs4-txt{opacity:1;translate:none}
   .cs4-panel .cs4-no{display:flex!important;justify-content:space-between;left:var(--margin);right:var(--margin);top:calc(50% + 18px);font-size:4.2vw;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
@@ -1494,8 +1494,9 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
 .cnp-head{position:sticky;top:var(--hdr,3rem);z-index:4;background:var(--cream)}   /* keeps its own slim padding (Joe: thin, like it was) */
 .cnp-head::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:var(--hdr,3rem);background:var(--cream)}
 @media (max-width:760px){ .cnp-head{top:3.4rem} .cnp-head::before{height:3.5rem} }
-/* 3 Dec (Joe): desktop, the header holds but the section's top line carries on up with the scroll; the off-white grows behind it until the line leaves the top */
+/* 3 Dec (Joe): desktop, every section title (About Us, Case Studies, the project pages' titles) is a slim strip; it holds under Avg / Joe and the
+   section's top line carries on up past it, the off-white growing behind (titles.js sets --capH) */
 @media (min-width:761px){
-  .cnp-head::before{height:var(--capH,0px);border-top:1px solid var(--ink);box-sizing:border-box}
-  .cnp-head.cap0::before{display:none}
+  section > .sec-title,.cnp-head{padding:var(--s2) var(--margin) var(--s1)}
+  section > .sec-title::before,.cnp-head::before{height:var(--capH,1px)!important;border-top:1px solid var(--ink);box-sizing:border-box;background:var(--cream)}
 }

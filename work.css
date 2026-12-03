@@ -103,7 +103,7 @@ html.page{overscroll-behavior:auto;--edge:calc(var(--s2) * .5)}
 .strip{display:flex;gap:var(--frame);overflow-x:auto;overflow-y:hidden;padding:var(--gutter) var(--frame) 0;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
 .strip::-webkit-scrollbar{display:none}
 .strip.dragging{cursor:grabbing}
-.strip img{flex:none;height:26rem;width:auto;max-width:none;pointer-events:none;background:#fff}
+.strip img{flex:none;height:26rem;width:auto;max-width:none;pointer-events:none;background:var(--cream)}
 
 /* ---------- part: cross-fading images ---------- */
 .fader{position:relative;cursor:pointer;aspect-ratio:16/9;overflow:hidden;background:#131f37}

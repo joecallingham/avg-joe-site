@@ -6,8 +6,8 @@
 <title>Figtree — Avg Joe</title>
 <meta name="description" content="Figtree: a brand and website for build-to-rent pricing software. Branding, art direction, motion and web by Avg Joe.">
 <meta name="theme-color" content="#f1eee7">
-<link rel="stylesheet" href="/style.css?v=20261204a">
-<link rel="stylesheet" href="/work.css?v=20261130zq">
+<link rel="stylesheet" href="/style.css?v=20261204c">
+<link rel="stylesheet" href="/work.css?v=20261204c">
 <style>
 /* Figtree only: the hero film with the glowing icon over it, framed site clips, the product illustrations */
 .fg-hero{position:relative;overflow:hidden;background:#f0662a}
@@ -26,13 +26,13 @@
 .fg-side{grid-column:5/span 8;display:flex;flex-direction:column;justify-content:space-between}
 .fg-side .shot{flex:1;min-height:0}
 .fg-ui{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
-.fg-ui figure{margin:0;background:#fff;display:flex;flex-direction:column}
-.fg-ui video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:8%;background:#fff}
+.fg-ui figure{margin:0;background:var(--cream);display:flex;flex-direction:column}
+.fg-ui video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:8%;background:transparent;mix-blend-mode:multiply}
 .fg-ui figcaption{font-size:var(--small);letter-spacing:-.02em;padding:.7rem .9rem;border-top:var(--line)}
 .fg-art{grid-column:1/span 8;display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);align-items:start}
 .fg-art video,.fg-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .fg-leaf{grid-column:9/span 4;display:flex;flex-direction:column;gap:var(--gutter)}
-.fg-leaf video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.fg-leaf video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:transparent;mix-blend-mode:multiply}
 .fg-type{grid-column:1/span 8;aspect-ratio:16/10;display:grid;place-items:center;background:var(--panel);transition:background .6s cubic-bezier(.2,.7,.2,1)}
 .fg-type i{display:block;width:88%;aspect-ratio:2400/1500;background:var(--panel-ink);-webkit-mask:url(/img/work/figtree/type-specimen.png) center/contain no-repeat;mask:url(/img/work/figtree/type-specimen.png) center/contain no-repeat;transition:background .6s cubic-bezier(.2,.7,.2,1)}
 .cs-page .fg-type+.cap,.cs-page .fg-leaf .cap{border-left:var(--line);padding:var(--in) var(--margin);max-width:none;align-self:stretch;grid-column:9/span 4}
@@ -303,6 +303,6 @@
 <script src="/credits.js?v=20261130x"></script>
 <script src="/logos.js?v=7" defer></script>
 <script src="/corners.js?v=3" defer></script>
-<script src="/grid.js?v=3" defer></script>
+<script src="/grid.js?v=3" defer></script><script src="/titles.js?v=1" defer></script>
 </body>
 </html>

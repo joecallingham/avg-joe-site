@@ -902,14 +902,3 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   });
 })();
 
-// 3 Dec (Joe): the Case Studies header's cream cap reaches from the header up to the section's top line, so the line carries on up past the held header
-(() => {
-  const h = document.querySelector('.cnp-head'), c = document.querySelector('.cnp'), cases = document.getElementById('s-cases'); if (!h || !c) return;
-  let raf = 0;
-  const upd = () => { raf = 0; const ht = h.getBoundingClientRect().top, d = ht - c.getBoundingClientRect().top, cap = Math.max(0, Math.min(d, ht + 1));
-    h.style.setProperty('--capH', cap.toFixed(1) + 'px'); h.classList.toggle('cap0', cap < 2); };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); cases && cases.addEventListener('scroll', ask, { passive: true });
-  let hooked = false; const hook = () => { if (hooked || !window.__avg || !__avg.lenis) return; hooked = true; __avg.lenis.on('scroll', ask); };
-  hook(); setTimeout(hook, 0); setTimeout(hook, 1500); upd();
-})();
