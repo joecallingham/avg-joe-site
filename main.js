@@ -796,7 +796,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   let raf = 0, h = 0, lOrig = 0, rise1 = 1, e = 0, sel = 0, order = [], pics = [lead], cur = -1, remPx = 16, moreL = 0;
   const split = t => {   // each line of the copy in its own mask
     t.querySelectorAll('.cs4-no, h2').forEach(el => {
-      if (el.querySelector('.ic')) return;   // copy with picture chips keeps its markup
+      if (el.querySelector('.ic, .cs4-nm')) return;   // copy with picture chips keeps its markup
       if (!el.dataset.src) el.dataset.src = el.textContent.trim();
       el.innerHTML = el.dataset.src.split(/\s+/).map(w => `<span class="cw">${w}</span>`).join(' ');
       const lines = []; let top = null;
@@ -821,7 +821,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));
-    lOrig = H + (PH.matches ? rise1 : rise1 * 0.55 + H * 0.12 + H * 0.65 + H * 0.04);
+    lOrig = H + rise1 * 0.55 + H * 0.12 + H * 0.65 + H * (PH.matches ? 0.3 : 0.04);   // 3 Dec: phones use the same timing (50/50 split)
     lead.style.height = (lOrig + (txts.length - 1) * (H + 1)) + 'px';   // 2 Dec (Joe): one picture only; it holds while the steps' copy scrolls up over it   // a short hold, then the frame comes straight in (no dead zone, Joe 30 Nov)
     remPx = parseFloat(getComputedStyle(R).fontSize);
     moreL = (document.querySelector('.fw7-all') || more).getBoundingClientRect().left;
@@ -830,13 +830,13 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const tick = () => {
     raf = 0;
     const H = innerHeight, W = innerWidth, lr = lead.getBoundingClientRect(), s = -lr.top;
-    e = PH.matches ? 1 : sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
-    film.style.clipPath = PH.matches ? '' : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 0px)`;   // the same frame crops in from the right
-    panel.style.clipPath = PH.matches ? '' : `inset(0px 0px 0px calc(${((1 - e) * 100).toFixed(3)}% + 1px) round 0px)`;
+    e = sm0((s - rise1 * 0.55 - H * 0.12) / (H * 0.65));
+    film.style.clipPath = PH.matches ? `inset(0px 0px ${(e * H / 2).toFixed(1)}px 0px)` : `inset(0px ${(e * W / 3).toFixed(1)}px 0px 0px round 0px)`;   // phones: the picture shrinks to the top half   // the same frame crops in from the right
+    panel.style.clipPath = PH.matches ? `inset(calc(${(100 - e * 50).toFixed(3)}% + 1px) 0px 0px 0px)` : `inset(0px 0px 0px calc(${((1 - e) * 100).toFixed(3)}% + 1px) round 0px)`;   // phones: the white block rises into the bottom half
     R.classList.toggle('fw7-done', e > 0.02); R.classList.toggle('cs4-lit2', e > 0.98);
     R.classList.toggle('cs4-lit', W * (1 - e / 3) < moreL + 4);
     panel.classList.toggle('lit', e > 0.45);
-    const up = PH.matches || e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
+    const up = e > 0.995; panel.classList.toggle('shown', up); more.classList.toggle('shown', up);
     // 2 Dec (Joe): the pictures hold still on the screen and only their frames move, so each frame scrolls up over a still picture with its copy
     pics.forEach(el => { const box = el === lead ? film : el, r = box.getBoundingClientRect(), m = box.querySelector(el === lead ? '.lm.on, video' : 'img, video');
       if (!m || r.bottom < -50 || r.top > H + 50) return;
@@ -845,19 +845,24 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     // when that picture reaches the middle of the screen
     // each step's copy scrolls up as if it rode on a screen-high picture of its own, while the one picture holds behind them
     const fTop = film.getBoundingClientRect().top, v0 = lr.top + lOrig - H;
-    const tops = txts.map((t, i) => Math.min(v0 + i * (H + 1), fTop + i * (H + 1)));
+    let tops = txts.map((t, i) => Math.min(v0 + i * (H + 1), fTop + i * (H + 1)));
     let idx = 0; tops.forEach((t, i) => { if (t <= H * 0.5) idx = i; });
+    if (PH.matches) {   // phones (3 Dec): the steps sit half a screen apart in the white half; each holds, then the next pushes it up
+      const P = Math.min(txts.length - 1, Math.max(0, -v0 / (H + 1))), f = u => -(Math.floor(u) + sm0((u - Math.floor(u) - 0.4) / 0.6));
+      tops = txts.map((t, i) => (H / 2 + 1) * f(P - i) + Math.max(0, fTop));
+      idx = 0; tops.forEach((t, i) => { if (t <= H * 0.25) idx = i; }); }
     txts.forEach((t, i) => { t.style.opacity = '1'; t.style.transform = `translate3d(0,${Math.max(-H, Math.min(H * 1.2, tops[i] || 0)).toFixed(1)}px,0)`; });
     caps.forEach((c, i) => { c.style.transform = `translate3d(0,${Math.max(-H, Math.min(H * 1.2, (tops[i] || 0) - fTop)).toFixed(1)}px,0)`; });
     if (idx !== cur) { cur = idx; txts.forEach((t, i) => t.classList.toggle('in', i === idx)); stl.forEach((x, i) => x.classList.toggle('on', i === idx)); }
     if (fwNo) fwNo.textContent = String(idx + 1).padStart(2, '0');
     // View all is wiped into the step's name by the white column's edge as it comes across
-    if (allEl && stEl) { const edge = W * (1 - e / 3), ar = allEl.getBoundingClientRect(), sr = stEl.getBoundingClientRect();
+    if (allEl && PH.matches) { allEl.style.clipPath = ''; allEl.style.opacity = (1 - sm0(e * 2)).toFixed(3); allEl.style.pointerEvents = e > 0.3 ? 'none' : ''; }
+    else if (allEl && stEl) { allEl.style.opacity = ''; const edge = W * (1 - e / 3), ar = allEl.getBoundingClientRect(), sr = stEl.getBoundingClientRect();
       allEl.style.clipPath = `inset(0 ${Math.max(0, Math.min(ar.width, ar.right - edge)).toFixed(1)}px 0 0)`;
       stEl.style.clipPath = `inset(0 0 0 ${Math.max(0, Math.min(sr.width, edge - sr.left)).toFixed(1)}px)`;
       allEl.style.pointerEvents = e > 0.5 ? 'none' : ''; }
     // the title, 01 and View all ride in near the top of the picture, then stick in the middle while the picture carries on (Joe, 30 Nov)
-    if (ov) { const ovTop = ov.getBoundingClientRect().top, want0 = Math.max(H / 2, lr.top + 4.2 * remPx), lastR = film.getBoundingClientRect(), want = Math.min(want0, (lastR.top + lastR.bottom) / 2); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
+    if (ov) { const ovTop = ov.getBoundingClientRect().top, lastR = film.getBoundingClientRect(), want0 = Math.max(PH.matches ? H * 0.25 : H / 2, lr.top + 4.2 * remPx), want = Math.min(want0, PH.matches ? lastR.top + H / 4 : (lastR.top + lastR.bottom) / 2); ov.style.setProperty('--rowY', (want - (ovTop + H / 2)).toFixed(1) + 'px'); }
     // the title: as the first card slides up past it, its edge wipes "Featured Work" into "Case Studies"
     if (t1 && t2 && pics[1]) { const tr = t1.getBoundingClientRect(), cut = Math.min(tr.height, Math.max(0, pics[1].getBoundingClientRect().top - tr.top));
       t1.style.clipPath = `inset(0 0 ${(tr.height - cut).toFixed(1)}px 0)`; t2.style.clipPath = `inset(${cut.toFixed(1)}px 0 0 0)`; }
@@ -883,7 +888,9 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
 (() => {
   document.querySelectorAll('.cs4-panel .ic').forEach(ic => {
     const h2 = ic.closest('h2'), pop = ic.querySelector('.ic-pop'), box = ic.closest('.cs4-panel');
+    let t0 = 0;
     const open = on => {
+      if (on && !ic.classList.contains('open')) t0 = performance.now();
       if (on) { const r = ic.getBoundingClientRect(), b = box.getBoundingClientRect(), w = pop.offsetWidth, c = r.left + r.width / 2;
         const left = Math.min(b.right - 56 - w, Math.max(b.left + 24, c - w / 2)); pop.style.setProperty('--dx', (left - (c - w / 2)).toFixed(1) + 'px'); }
       ic.classList.toggle('open', on); h2.classList.toggle('ic-dim', on); document.documentElement.classList.toggle('ic-open', on);
@@ -891,6 +898,6 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     ic.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') open(true); });
     ic.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') open(false); });
     ic.addEventListener('focus', () => open(true)); ic.addEventListener('blur', () => open(false));
-    ic.addEventListener('click', () => open(!ic.classList.contains('open')));
+    ic.addEventListener('click', () => { if (performance.now() - t0 < 400) return; open(!ic.classList.contains('open')); });   // a tap focuses (opens) then clicks: don't close it straight away
   });
 })();
