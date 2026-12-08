@@ -262,7 +262,7 @@
     const lines = $$('.big .ln');
     // starting state
     gsap.set(el.avg, P.avg[0]); gsap.set(el.joe, P.joe[0]); gsap.set(el.hero, P.hero[0]);
-    gsap.set(el.line, { x: 0, y: 0, scale: 1, autoAlpha: 1, color: '#0b0b0b' });   // dark on the off-white start (white again once the film fills the screen)
+    gsap.set(el.line, { x: 0, y: 0, scale: 1, autoAlpha: 1, color: '#ffffff' });
     gsap.set(el.slot1, { '--w': 1 });   // the sentence starts in its final position
     gsap.set(el.big, { autoAlpha: 0, y: 0 });
     gsap.set(lines, { autoAlpha: 0, y: P.bigFs * 0.45 });
@@ -278,12 +278,11 @@
     ft(el.avg, P.avg[0], P.avg[1], 0); ft(el.joe, P.joe[0], P.joe[1], 0);
 
     // 1 → 2: the image opens to fill the frame while the sentence closes up over it;
-    //        then Avg (leading) and Joe drop to the bottom
+    //        Avg and Joe rise to the top corners at the same time
     ft(el.hero, P.hero[1], P.hero[2], 1, { duration: EXPAND });
-    ft(el.line, { color: '#0b0b0b' }, { color: '#ffffff' }, 1.1, { duration: 0.25 });
-    const dropDur = 0.96 - (EXPAND + 0.02);                          // the rest of the section after the image opens
-    ft(el.avg, P.avg[1], P.avg[2], 1 + EXPAND + 0.02, { duration: dropDur });    // only once the image is fully open; linear, so it moves 1:1 with the scroll
-    ft(el.joe, P.joe[1], P.joe[2], 1 + EXPAND + 0.05, { duration: dropDur - 0.01 });
+    // 8 Dec (Joe): Avg and Joe rise to the top alongside the image, landing as it finishes opening
+    ft(el.avg, P.avg[1], P.avg[2], 1, { duration: EXPAND });
+    ft(el.joe, P.joe[1], P.joe[2], 1, { duration: EXPAND });
     ft(el.slot1, { '--w': 1 }, { '--w': 0 }, 1, { duration: EXPAND });   // the sentence closes up while the image expands
     tl.set(el.big, { autoAlpha: 1 }, 1.99);
 
