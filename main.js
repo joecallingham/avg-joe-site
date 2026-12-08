@@ -414,6 +414,7 @@
   };
   const EASE_OPEN = bezier(0.35, 0.05, 0.1, 1), EASE_CLOSE = bezier(0.9, 0, 0.65, 0.95), OPEN_T = 1.0, DARK_AT = 0.34;
   function introStart() {
+    return;   // 8 Dec (Joe): no open-and-close of Avg / Joe; a fresh open just glides out to the film (see below)
     if (RM || introTl) return;
     const r = rem();
     gsap.set(introItems, { xPercent: -50, yPercent: -50 });
@@ -775,7 +776,9 @@
     gsap.fromTo('.logo', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: RM ? 0.01 : 1.2, ease: 'power2.out', stagger: 0.12, clearProps: 'filter' });
     if (!SKIP_INTRO && cur > 2) { lenis.scrollTo(0, { immediate: true, force: true }); cur = 0; render(); }
     if (SKIP_INTRO && cur <= 2) { const p = pxOf(2); lenis.scrollTo(p, { immediate: true, force: true }); cur = p; render(); }   // from another page: straight on the film
-    if (cur <= 2) gsap.delayedCall(RM ? 0 : 0.6, () => { if (cur <= 2) introStart(); });
+    // 8 Dec (Joe): a fresh open or refresh: a moment on Avg Joe, then one smooth, slow glide out to the full-bleed film
+    if (autoIntro && cur <= 2) gsap.delayedCall(RM ? 0 : 0.9, () => { if (!autoIntro || cur > 2) return; autoIntro = false;
+      lenis.scrollTo(pxOf(2), { duration: RM ? 0.01 : 3.4, easing: x => -(Math.cos(Math.PI * x) - 1) / 2 }); });
   });
 
   // for testing in the console
