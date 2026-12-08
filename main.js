@@ -397,6 +397,13 @@
   const yOf = n => (n.style.translate || '0px 0px').split(' ')[1] || '0px';   // keep logos.js's footer move (translate y) intact
   const applyGap = () => { el.avg.style.translate = `${(-gapState.s).toFixed(2)}px ${yOf(el.avg)}`; el.joe.style.translate = `${gapState.s.toFixed(2)}px ${yOf(el.joe)}`; };
   let introTl = null, introWait = 0;
+  // 8 Dec (Joe): the intro plays only on a fresh open or a refresh, then glides down to the full-screen film on its own; coming back from another
+  // page of the site (a link or the back button), Home opens straight on the film
+  const NAVT = (performance.getEntriesByType('navigation')[0] || {}).type;
+  const FROM_SITE = (() => { try { return new URL(document.referrer).origin === location.origin; } catch (_) { return false; } })();
+  const SKIP_INTRO = NAVT === 'back_forward' || (FROM_SITE && NAVT !== 'reload');
+  let autoIntro = !SKIP_INTRO;
+  try { history.scrollRestoration = 'manual'; } catch (_) {}   // a refresh starts again from the top (with the intro), not where they were
   /* the open/close ease measured from Joe's AVG_JOE.mp4: cubic-bezier(.35,.05,.1,1) over 1s (fits the video within ~1px);
      closing is the same curve played backwards */
   const bezier = (x1, y1, x2, y2) => x => {
@@ -424,9 +431,11 @@
         .call(() => introDark(false), null, o + '+=' + (OPEN_T + 1.6 + OPEN_T - DARK_AT))   // ...and leaves at the mirrored point on the way back
         .to({}, { duration: 0.45 });
     });
+    if (autoIntro) introTl.call(() => { if (!autoIntro) return; autoIntro = false; if (cur <= 2) lenis.scrollTo(pxOf(2), { duration: 2.6, easing: inOut }); }, null, 'open0+=' + (OPEN_T * 2 + 1.6));
   }
   const introDark = on => document.documentElement.classList.toggle('intro-dark', on);
   function introStop() {
+    autoIntro = false;   // once they've scrolled themselves, the intro never takes over the scroll again
     clearTimeout(introWait);
     if (!introTl) return;
     introTl.kill(); introTl = null;
@@ -764,6 +773,8 @@
     addEventListener('pointerdown', playFilm, { once: true }); addEventListener('wheel', playFilm, { once: true, passive: true });
     requestAnimationFrame(() => requestAnimationFrame(startReveal));
     gsap.fromTo('.logo', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: RM ? 0.01 : 1.2, ease: 'power2.out', stagger: 0.12, clearProps: 'filter' });
+    if (!SKIP_INTRO && cur > 2) { lenis.scrollTo(0, { immediate: true, force: true }); cur = 0; render(); }
+    if (SKIP_INTRO && cur <= 2) { const p = pxOf(2); lenis.scrollTo(p, { immediate: true, force: true }); cur = p; render(); }   // from another page: straight on the film
     if (cur <= 2) gsap.delayedCall(RM ? 0 : 1.1, () => { if (cur <= 2) introStart(); });
   });
 
