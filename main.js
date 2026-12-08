@@ -341,7 +341,7 @@
     const t = tl.time();
     document.documentElement.classList.toggle('nav-wait', t < 1 + EXPAND - 0.02);
     document.documentElement.classList.toggle('big-light', t > 1 + EXPAND + 0.04);   // 8 Dec (Joe): "blending craft & AI" and the capabilities back on off-white
-    document.documentElement.classList.toggle('intro-light', t < 1 + EXPAND + 0.06);   // off-white until the film fills the screen, then black (Joe, 30 Nov)   // off-white from "blending craft & AI" through the categories; it switches while the film fills the screen (Joe, 2 Dec)   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
+    document.documentElement.classList.remove('intro-light');   // 8 Dec (Joe): the opening screen is dark from the start   // off-white until the film fills the screen, then black (Joe, 30 Nov)   // off-white from "blending craft & AI" through the categories; it switches while the film fills the screen (Joe, 2 Dec)   // the notch only comes in once the opening picture has filled the frame (Joe, 30 Nov)
     if (wp.v !== lastWheelV) { lastWheelV = wp.v; layoutWheel(); }        // the wheel only redraws when it turns
     // The frame's size and position come straight from the timeline (no measuring the page).
     const w = gsap.getProperty(el.hero, 'width'), h = gsap.getProperty(el.hero, 'height');
@@ -775,7 +775,7 @@
     gsap.fromTo('.logo', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: RM ? 0.01 : 1.2, ease: 'power2.out', stagger: 0.12, clearProps: 'filter' });
     if (!SKIP_INTRO && cur > 2) { lenis.scrollTo(0, { immediate: true, force: true }); cur = 0; render(); }
     if (SKIP_INTRO && cur <= 2) { const p = pxOf(2); lenis.scrollTo(p, { immediate: true, force: true }); cur = p; render(); }   // from another page: straight on the film
-    if (cur <= 2) gsap.delayedCall(RM ? 0 : 1.1, () => { if (cur <= 2) introStart(); });
+    if (cur <= 2) gsap.delayedCall(RM ? 0 : 0.6, () => { if (cur <= 2) introStart(); });
   });
 
   // for testing in the console
