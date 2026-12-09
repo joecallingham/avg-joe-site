@@ -815,10 +815,7 @@ html.cases-off #s-cases{background:transparent!important}
 }
 /* Chrome on iPhone draws its own grey toolbar under the page (dark mode #343739) and it can't be tinted, so there the notch
    and the form that joins it take that grey instead, and read as one piece with the toolbar */
-@media (prefers-color-scheme:dark){
-  html.crios .notch-fill path{fill:#343739}
-  html.crios .bk{background:#343739}
-}
+/* 9 Dec (Joe): the notch is black on Chrome for iPhone too (no longer matched to Chrome's grey toolbar) */
 html.crios body::after{display:none}   /* Chrome on iPhone shares Safari's engine but not its toolbar tinting: no ink strip there */
 .cases-over > .sec-title::before{display:none!important}   /* the Case Studies bar sits right under the Featured Work title: no cream cap above it (it hid the last picture and made the bar look tall) */
 /* phones, footer: the spare height splits equally above the Studio / Say hello block and below the second divider, so
@@ -1499,4 +1496,18 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
 @media (min-width:761px){
   section > .sec-title,.cnp-head{padding:var(--s2) var(--margin) var(--s1)}
   section > .sec-title::before,.cnp-head::before{height:var(--capH,1px)!important;border-top:1px solid var(--ink);box-sizing:border-box;background:var(--cream)}
+}
+
+/* 9 Dec (Joe): phones get the desktop notch: slim, black, only the menu icon. Tapping it raises the Book a Call form
+   and the notch grows back to full height with the menu words (Work, Close / Send, Info) in it */
+@media (max-width:760px){
+  #nav .notch{height:34px;transition:height .55s cubic-bezier(.22,1,.36,1)}
+  html.bk-on #nav .notch{height:4.9rem}
+  #nav .nb-menu{display:grid;align-content:center;gap:5px;position:absolute;left:50%;top:50%;width:56px;height:34px;padding:0 15px;margin:0;transform:translate(-50%,-50%);
+    background:none;border:0;cursor:pointer;opacity:1;transition:opacity .3s ease .15s;-webkit-tap-highlight-color:transparent}
+  #nav .nb-menu i{display:block;height:1.5px;background:#fff;border-radius:1px}
+  #nav .nb-menu:focus-visible{outline:1.5px solid #fff;outline-offset:2px}
+  #nav .notch > .nb,#nav .notch > .nb-ic{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s .25s}
+  html.bk-on #nav .notch > .nb,html.bk-on #nav .notch > .nb-ic{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease .2s,visibility 0s}
+  html.bk-on #nav .nb-menu{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s .2s}
 }
