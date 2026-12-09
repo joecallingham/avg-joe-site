@@ -56,11 +56,27 @@
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .01 });
   const heroLines = $('.hero [data-lines], .mono-in');
-  $$('[data-lines], [data-rise], .rv').forEach(el => { if (el !== heroLines && !el.closest('.hero-foot, .hero')) io.observe(el); });
+  $$('[data-lines], [data-rise], .rv, .cl-run').forEach(el => { if (el !== heroLines && !el.closest('.hero-foot, .hero')) io.observe(el); });
   // the first screen comes in as the transition sheet lifts
   setTimeout(() => $$('.hero [data-lines], .hero [data-rise], [data-first]').forEach(el => el.classList.add('in')), RM ? 0 : 520);
 
   /* ---------- parallax inside frames (uses `translate`, so it never fights the reveal's scale) ---------- */
+  /* information: the held picture changes to the step crossing the middle of the screen */
+  const stepFr = $('.steps-fr');
+  if (stepFr) {
+    const pics = $$('img', stepFr), steps = $$('.steps-list>li');
+    const stepIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = steps.indexOf(e.target);
+      const prev = pics.find(p => p.classList.contains('on'));
+      if (!pics[i] || prev === pics[i]) return;
+      pics.forEach(p => p.classList.remove('was'));
+      if (prev) { prev.classList.remove('on'); prev.classList.add('was'); }
+      pics[i].classList.add('on');
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(li => stepIO.observe(li));
+  }
+
   /* muted loops play only while on screen, and never under reduced motion */
   if (!RM) $$('video[data-loop]').forEach(v => new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v.parentElement));
   const pars = $$('.par>img, .par>video');
