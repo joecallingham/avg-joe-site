@@ -1517,3 +1517,5 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
 .cnp-head{padding:var(--title-t) var(--margin) var(--title-b)}
 /* 9 Dec (Joe): phones, the case study line is bigger and runs the full width (same size as the Information intro copy) */
 @media (max-width:760px){ .cnp-x{font-size:2.4rem;line-height:1.25;letter-spacing:-.05em;max-width:none} }
+/* 9 Dec (Joe): phones, the wheel description lines up with where the section titles stick (title bar top + its top gap) */
+@media (max-width:760px){#wheel-desc{top:calc(3.4rem + var(--title-t))}}
