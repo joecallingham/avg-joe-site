@@ -1512,3 +1512,6 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
   html.bk-on #nav .notch > .nb,html.bk-on #nav .notch > .nb-ic{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease .2s,visibility 0s}
   html.bk-on #nav .nb-menu{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s .2s}
 }
+
+/* 9 Dec (Joe): the Case Studies bar uses the same title gap as every other section title (it was tighter on phones) */
+.cnp-head{padding:var(--title-t) var(--margin) var(--title-b)}
