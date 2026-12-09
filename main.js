@@ -302,8 +302,9 @@
     ft(more, { autoAlpha: 0 }, { autoAlpha: 1 }, 2.55, { duration: 0.35 });
 
     // 3 → 4: everything but the logo and nav moves up, the wheel comes in spinning
-    const LAG = 0.05;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
-    const LD = [0.78, 0.87, 0.96];   // each line leaves at its own speed (the top one fastest), blurring as it goes (Joe, 30 Nov)
+    const PHN = matchMedia('(max-width:760px)').matches;   // 9 Dec (Joe): on phones the gaps opened too wide as the lines left, so they stay close together there
+    const LAG = PHN ? 0.015 : 0.05;   // each line leaves slightly after the one above starts (Joe, 30 Nov)
+    const LD = PHN ? [0.86, 0.88, 0.9] : [0.78, 0.87, 0.96];   // each line leaves at its own speed (the top one fastest), blurring as it goes (Joe, 30 Nov)
     lines.forEach((ln, i) => { ft(ln, { y: 0 }, { y: -vh }, 3 + i * LAG, { duration: LD[i] || 1 }); ft(ln, { filter: 'blur(0px)' }, { filter: 'blur(14px)' }, 3 + i * LAG, { duration: (LD[i] || 1) * 0.8, ease: 'none' }); });
     ft(more, { y: 0 }, { y: -vh * 0.55 }, 3);                         // trails behind the sentence on the way out (the gap opens up)...
     ft(more, { autoAlpha: 1 }, { autoAlpha: 0 }, 3.12, { duration: 0.3 });   // ...and fades before the wheel settles in
