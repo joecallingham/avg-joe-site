@@ -1,152 +1,167 @@
 <!doctype html>
-<html lang="en" class="home-dark">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avg Joe — a studio putting the extra into ordinary</title>
-<meta name="description" content="Avg Joe is a studio blending craft and AI, putting the extra into ordinary.">
-<meta name="theme-color" content="#f1eee7">
-<link rel="preload" href="img/out-of-office.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=20261209f">
-<script>try{var q=location.search;localStorage.removeItem('navtop');localStorage.removeItem('navTop2');if(/[?&]notop\b/.test(q))localStorage.navTop3='0';if(/[?&]top\b/.test(q))localStorage.removeItem('navTop3');if(localStorage.navTop3!=='0'&&matchMedia('(min-width:761px)').matches){document.documentElement.classList.add('navtop');document.write('<link rel="stylesheet" href="/navtop.css?v=20">')}}catch(e){}</script>
-<script>try{var q=location.search;if(/[?&]fs\b/.test(q))sessionStorage.fs=1;if(/[?&]nofs\b/.test(q))sessionStorage.removeItem('fs');if(sessionStorage.fs)document.write('<link rel="stylesheet" href="/lab/fs.css?v=6"><script src="/lab/fs.js?v=5"><\/script>')}catch(e){}</script>
+<title>Avg Joe — a design studio putting the extra into ordinary</title>
+<meta name="description" content="Avg Joe is a UK design studio. We craft brands by hand and let AI handle the production.">
+<meta name="theme-color" content="#e9e8e4">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/out-of-office.jpg" as="image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/site.css?v=1">
 </head>
-<body>
-<div class="pt" aria-hidden="true"></div>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="pt" aria-hidden="true"><b>Avg Joe</b></div>
 
-<main id="stage">
-  <div id="wheel-bg" class="sprayed" aria-hidden="true"></div>
-
-  <!-- 3. the big sentence, revealed as the image contracts -->
-  <section id="s-big" class="layer" aria-label="What we do">
-    <p class="big">
-      <span class="ln">blending <span class="cycle" id="cy-craft" data-final=",snell-black,avebury,iowan-black,iowan-black">craft</span> <span class="amp">&amp;</span> <span class="ai">AI</span></span>
-      <span class="ln">putting<span id="slot2" class="slot2"></span>the extra</span>
-      <span class="ln">into <img class="swallow" src="img/swallow.png" alt="" width="147" height="97"> ordinary.</span>
-    </p>
-  </section>
-
-  <!-- its own layer, so it moves with the scroll at its own pace, apart from the sentence -->
-  <a id="more" class="more-pill" href="/information/">Find out more ↘</a>
-
-  <!-- 4. services wheel -->
-  <section id="s-wheel" class="layer" aria-label="Services">
-    <div id="wheel"><ul id="wheel-list"></ul></div>
-    <div id="works"></div>
-  </section>
-
-  <!-- 5. case studies (scrolls natively) -->
-  <!-- the footer: sits behind the work and is uncovered as the work slides up at the end -->
-  <footer class="foot layer" id="foot">
-    <p class="foot-mark" aria-label="Extra ordinary"><span class="fm-avg" aria-hidden="true">Extra</span><span class="fm-joe" aria-hidden="true">Ordinary</span></p>
-    <div class="foot-cols">
-      <div class="fc"><h3>Studio</h3><p>Based in the UK</p><p><time class="foot-time">--:--</time> here right now</p></div>
-      <div class="fc"><h3>Say hello</h3><p><a href="mailto:letschat@joecallingham.com">letschat@joecallingham.com</a><br><a href="https://wa.me/447542068942" target="_blank" rel="noopener">WhatsApp ↗</a><br><a href="https://www.instagram.com/avgjoe.studio/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
-      <div class="fc"><h3>Pages</h3><p><a href="/work/">Work</a><br><a href="/information/">Information</a><br><a href="/">Studio</a></p></div>
-      <div class="fc fc-side"><h3>Good to know</h3><p>We tell you where AI was used.<br>Your data stays yours.<br>If it's better by hand, it's done by hand.</p></div>
-      <section class="bk-home foot-bk fc" aria-label="Book a call">
-      <div class="bk-body"></div>
-      <div class="bk-done" hidden><h2 class="bk-big">Thanks.</h2><p class="bk-done-txt"></p></div>
-      </section>
-      <div class="foot-base"><p class="foot-tag">Avg Joe never lets the robot have the last word.</p><p class="foot-c">© 2026 Avg Joe</p></div>
-    </div>
-  </footer>
-
-  <section id="s-cases" class="layer" aria-label="Work">
-    <!-- featured work: the title holds, the projects stack beneath it like the Work page -->
-    <div class="fw-wrap">
-    <!-- 2 Dec (Joe): Featured Work is a showreel (the Bison edit for now). The white column comes in from the right with step 01 already on it, and
-         View all is wiped into the step's name by the column's edge; then each step's picture scrolls up with its copy riding on it.
-         Featured Work (3 Dec, Joe): framed full-screen pictures scroll up under a held layer of white type (title, number, View all, project list);
-         then the case studies follow: the framed film crops in from the right to reveal its copy. The held layer carries through both -->
-    <div class="fw7-ov">
-      <i class="fw7-frame" aria-hidden="true"></i>
-      <h3 class="fw7-title">How We Work</h3>
-      <p class="fw7-no">01</p>
-      <a class="fw7-all" href="/work/">View all ↘</a>
-      <p class="fw7-st" aria-hidden="true"><span class="on">The Natter</span><span>Meat &amp; Greet</span><span>The Graft</span></p>
-    </div>
-    <!-- the big pair, like the footer, with a sprayed doodle between; it holds while three projects slide up beneath it on the left, and Good to know stays still on the right -->
-    <!-- Case Studies (1 Dec, Joe): the film fills the screen while "Case Studies" and View more rise to the middle; the frame crops in from the right to three
-         columns, uncovering the right column (number, copy, list of studies); then the pictures scroll up with no gaps and the copy changes line by line -->
-    <section class="cs4" aria-label="How we work">
-      <div class="cs4-head"><h3 class="cs4-title">How We Work</h3></div>
-      <div class="cs4-head cs4-head2"><a class="cs4-more" href="/work/">View all ↘</a></div>
-      <div class="cs4-body">
-        <div class="cs4-pics">
-          <div class="cs4-pic cs4-lead"><a class="fwp-in" href="/work/" tabindex="-1" aria-hidden="true">
-            <video class="lm on" data-p="0" src="video/bison-wakeup.mp4" poster="img/bison-wakeup.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cs4-cap"><span class="cs4-capt"><span>01</span><span>The Natter</span></span>It starts with a cup of Joe. A quick call or coffee where you tell me what's getting in the way.</span><span class="cs4-cap"><span class="cs4-capt"><span>02</span><span>Meat &amp; Greet</span></span>Then a pint or dinner, the usual. We get to know each other, find common ground and dig into the problem properly.</span><span class="cs4-cap"><span class="cs4-capt"><span>03</span><span>The Graft</span></span>This is where the extra comes in. I build whatever fixes it, hand it over, and it's back to business as usual, just less ordinary.</span>
-          </a></div>
-        </div>
-        <aside class="cs4-side"><div class="cs4-panel">
-          <div class="cs4-pbg" aria-hidden="true"></div>
-          <div class="cs4-cols" aria-hidden="true"><i style="--c:#ff8080"></i><i style="--c:#ff9a3c"></i><i style="--c:#c8f06a"></i></div>
-          <div class="cs4-txt in"><p class="cs4-no">01<span class="cs4-nm">The Natter</span></p><h2>It starts with a cup of Joe <span class="ic" tabindex="0" role="img" aria-label="Coffee"><span class="ic-t"><img src="img/work/bison/cup.jpg" alt="" loading="lazy"></span><span class="ic-pop" aria-hidden="true"><img src="img/work/bison/cup.jpg" alt="" loading="lazy"><img src="img/boon-van.jpg" alt="" loading="lazy"><img src="img/work/bison/bag.jpg" alt="" loading="lazy"></span></span>. A quick call or coffee where you tell me what's getting in the way.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">02<span class="cs4-nm">Meat &amp; Greet</span></p><h2>Then a pint or dinner, the usual. We get to know each other <span class="ic" tabindex="0" role="img" aria-label="Getting to know each other"><span class="ic-t"><img src="img/portrait.jpg" alt="" loading="lazy"></span><span class="ic-pop" aria-hidden="true"><img src="img/portrait.jpg" alt="" loading="lazy"><img src="img/ai-desk.jpg" alt="" loading="lazy"><img src="img/mushroom.jpg" alt="" loading="lazy"></span></span>, find common ground and dig into the problem properly.</h2></div>
-          <div class="cs4-txt"><p class="cs4-no">03<span class="cs4-nm">The Graft</span></p><h2>This is where the extra comes in. I build whatever fixes it <span class="ic" tabindex="0" role="img" aria-label="Work we've built"><span class="ic-t"><img src="img/inhouse-guides.jpg" alt="" loading="lazy"></span><span class="ic-pop" aria-hidden="true"><img src="img/inhouse-guides.jpg" alt="" loading="lazy"><img src="img/620.jpg" alt="" loading="lazy"><img src="img/boon-sign.jpg" alt="" loading="lazy"></span></span>, hand it over, and it's back to business as usual, just less ordinary.</h2></div>
-        </div></aside>
-      </div>
-    </section>
-
-    </div>
-    <!-- Case Studies (2 Dec, Joe): the footer's look (cream, small type, headed columns) in three columns, each a news post -->
-    <section class="cnp" aria-labelledby="cnp-t">
-      <div class="cnp-head"><h3 id="cnp-t">Case Studies</h3><a href="/work/">View all ↘</a></div>
-      <div class="cnp-cols">
-        <a class="cnp-post" href="/work/bison/"><span class="cnp-img"><img src="img/bison.jpg" alt="" loading="lazy"></span><span class="cnp-meta"><span>Branding</span><span>Brand site</span></span><span class="cnp-t">Bison Coffee Company</span><span class="cnp-x">Nobody opens the brand PDF. So we turn your guidelines into a site your whole team actually uses: logos to grab, colours to copy, rules they can find in seconds.</span><span class="cnp-more">Read ↘</span></a>
-        <a class="cnp-post" href="/work/"><span class="cnp-img"><img src="img/boon-sign.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span><span class="cnp-meta"><span>Design system</span><span>Design system &amp; art direction</span></span><span class="cnp-t">Brewed by Boon</span><span class="cnp-x">Brewed by Boon wanted a community built on coffee you can trust. So we crafted a brand worth gathering around, and tools that roll out its menus, posters and ads every week.</span><span class="cnp-more">Coming soon</span></a>
-        <a class="cnp-post" href="/work/"><span class="cnp-img"><img src="img/620-clean.jpg" alt="" loading="lazy"></span><span class="cnp-meta"><span>Automation</span><span>Branding &amp; booking automation</span></span><span class="cnp-t">620 Tennis</span><span class="cnp-x">620 Tennis wanted more time coaching. So we gave them a brand worth seeing and an automated system that promotes their camps for them.</span><span class="cnp-more">Coming soon</span></a>
-      </div>
-    </section>
-    <div class="cases-tail" aria-hidden="true"></div>
-  </section>
-
-  <!-- the one image that travels through the first three steps -->
-  <div id="hero" aria-hidden="true"><video data-src="video/out-of-office.mp4" data-src-phone="video/out-of-office-m.mp4" poster="img/out-of-office.jpg" autoplay muted loop playsinline preload="auto" width="1600" height="900"></video></div>
-
-  <!-- 1–2. the small sentence -->
-  <section id="s-line" class="layer" aria-label="Intro">
-    <p class="line">a <span class="cycle" id="cy-studio" data-final="postoni,avebury,snell-black,iowan-black-italic,gilroy-heavy,gilroy-heavy">studio</span> putting<br class="mbr"> the<span id="slot1" class="slot1"></span> extra<br class="mbr"> into ordinary</p>
-  </section>
-</main>
-
-<div id="scroll-space" aria-hidden="true"></div>
-<div id="veil" aria-hidden="true"></div>
-<div id="grid-ov" class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-<div id="intro-bg" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true">
-  <svg class="globe" viewBox="0 0 100 76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
-    <ellipse cx="50" cy="38" rx="47" ry="35"/><ellipse cx="50" cy="38" rx="19" ry="35"/>
-    <path d="M50 3V73M3 38H97M9 19.5Q50 28 91 19.5M9 56.5Q50 48 91 56.5"/>
-  </svg>
-  <img class="bird" src="img/swallow.png" alt="">
-  <img class="pic" src="img/portrait.jpg" alt="">
-</div>
-<a id="logo-avg" class="logo" href="#top" aria-label="Avg Joe, back to start">Avg</a>
-<a id="logo-joe" class="logo" href="#top" aria-hidden="true" tabindex="-1">Joe</a>
-
-<nav id="nav" aria-label="Main">
-  <div class="notch">
-    <a class="nb nb-x here" href="/" data-k="home" aria-current="page">Studio</a>
-    <a class="nb" href="/work/" data-k="work">Work</a>
-    <a class="nb on" href="#book" data-k="studio" data-say="Book a Call" aria-haspopup="dialog" aria-controls="book" aria-expanded="false"><span class="say">Book a Call</span><span class="nb-chev" aria-hidden="true"><svg viewBox="0 0 48 14"><path d="M3 3l21 8 21-8"/></svg></span></a>
-    <a class="nb" href="/information/" data-k="info">Info</a>
-    <span class="nb-x nb-soc"><a class="nb-ic" href="https://www.instagram.com/avgjoe.studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a><a class="nb-ic" href="https://wa.me/447542068942" target="_blank" rel="noopener" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a></span>
+<header class="hd">
+  <div class="grid">
+    <p class="hd-c hd-1">A design studio putting<br>the extra into ordinary</p>
+    <p class="hd-c hd-2"><span class="hd-place">Based in the UK<br></span><time class="clock">--:--</time> here now</p>
+    <nav class="hd-c hd-nav" aria-label="Main"><a class="ul" href="/work/">Work</a>, <a class="ul" href="/information/">Info<span class="x">rmation</span></a>, <button class="ul" type="button" data-book>Book<span class="x"> a call</span></button></nav>
   </div>
-</nav>
+</header>
+<a id="logo-avg" class="logo" href="/" aria-label="Avg Joe, home"><span>Avg</span></a>
+<a id="logo-joe" class="logo" href="/" aria-hidden="true" tabindex="-1"><span>Joe</span></a>
+
+<div class="page">
+<main id="main">
+
+  <!-- the line performed: a film opens up between "Extra" and "ordinary" -->
+  <section class="hero" aria-label="Intro">
+    <div class="hero-pin">
+      <div class="hero-film" data-dark>
+        <img src="/img/out-of-office.jpg" alt="" width="1920" height="1080">
+        <video muted loop playsinline preload="metadata" poster="/img/out-of-office.jpg" aria-label="A short film from the studio">
+          <source src="/video/out-of-office-m.mp4" type="video/mp4" media="(max-width:760px)">
+          <source src="/video/out-of-office.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="hero-txt">
+      <h1 class="t-mega" data-lines>
+        <span class="sr">Avg Joe: </span>
+        <span class="l1"><span class="ln" style="--i:0"><span class="w-extra">Extra</span></span><span class="slot" aria-hidden="true"></span></span>
+        <span class="l2 ln" style="--i:1"><span class="w-ord">ordinary.</span></span>
+      </h1>
+      <div class="hero-foot grid" data-rise style="--d:700ms">
+        <p class="meta" style="--i:0">By hand<br><span class="soft">Ideas, design, every decision</span></p>
+        <p class="meta" style="--i:1">By AI<br><span class="soft">Production and automation</span></p>
+        <p class="meta" style="--i:2">For<br><span class="soft">Bison, Figtree, 620 Tennis, Boon</span></p>
+        <div class="hero-say" style="--i:3">
+          <p>Avg Joe is a design studio in the UK. We craft brands by hand and let AI handle the production.</p>
+          <button class="btn" type="button" data-book>Book a call <svg class="arw" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 3v5.5H3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about sec" aria-labelledby="about-h">
+    <div class="grid">
+      <dl class="facts" data-rise>
+        <div style="--i:0"><dt>Based in</dt><dd>The UK, working everywhere</dd></div>
+        <div style="--i:1"><dt>Done by hand</dt><dd>Ideas, design and every decision</dd></div>
+        <div style="--i:2"><dt>Done by AI</dt><dd>Production, roll-outs and the admin</dd></div>
+        <div style="--i:3"><dt>Right now</dt><dd><time class="clock">--:--</time> in the studio</dd></div>
+      </dl>
+      <div class="body" data-rise>
+        <h2 id="about-h" class="t-big" style="--i:0">Hands-on, allergic to jargon.</h2>
+        <p style="--i:1">Avg Joe is a small studio that blends proper craft with smart AI, so businesses can get back to what they do best.</p>
+        <p class="soft" style="--i:2">No account managers, no forty-slide decks. You work with the people doing the work: we design it, AI builds it and keeps it running.</p>
+        <a class="btn more" href="/information/" style="--i:3">About the studio <svg class="arw" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 3v5.5H3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+      <div class="strip">
+        <figure class="rv par" style="--ar:4/5"><img src="/img/work/bison-new/rider.jpg" alt="A cyclist on a mountain road carrying a Bison coffee" width="1669" height="2400" loading="lazy"></figure>
+        <figure class="rv par" style="--ar:3/4"><img src="/img/boon-sign.jpg" alt="The Boon sign lit red" width="2200" height="1004" loading="lazy"></figure>
+        <figure class="rv par" style="--ar:16/11"><img src="/img/work/figtree-insitu/billboard-street.jpg" alt="A Figtree billboard over a city street" width="1920" height="1260" loading="lazy"></figure>
+        <figure class="rv par" style="--ar:1"><img src="/img/620-clean.jpg" alt="Kids at a 620 Tennis multicamp" width="1800" height="1800" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" aria-labelledby="works-h">
+    <div class="works-head">
+      <h2 id="works-h" class="t-mid">Selected work</h2>
+      <a class="t-small ul" href="/work/">Full index <svg class="arw" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 3v5.5H3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </div>
+    <div class="works-run">
+      <div class="works-frame" aria-hidden="true">
+        <img src="/img/work/bison-new/cup_cyclist.jpg" alt="" loading="lazy">
+        <img src="/img/work/figtree-insitu/taxi.jpg" alt="" loading="lazy">
+        <img src="/img/620-clean.jpg" alt="" loading="lazy">
+        <img src="/img/boon-van.jpg" alt="" loading="lazy">
+        <img src="/img/the-hunna-hero.jpg" alt="" loading="lazy">
+        <img src="/img/download-hero.jpg" alt="" loading="lazy">
+        <p class="works-facts" aria-hidden="true"><span class="wf-a">Brand and brand site</span><span class="wf-b">Case study</span></p>
+      </div>
+      <ol class="names">
+        <li data-a="Brand and brand site" data-b="Case study"><a class="t-big smear" href="/work/bison/">Bison Coffee</a></li>
+        <li data-a="Brand and product site" data-b="Case study"><a class="t-big smear" href="/work/figtree/">Figtree</a></li>
+        <li data-a="Brand and booking automation" data-b="Coming soon"><a class="t-big smear soon" href="/work/">620 Tennis</a></li>
+        <li data-a="Design system, art direction" data-b="Coming soon"><a class="t-big smear soon" href="/work/">Brewed by Boon</a></li>
+        <li data-a="Tour artwork" data-b="Coming soon"><a class="t-big smear soon" href="/work/">The Hunna</a></li>
+        <li data-a="Festival content" data-b="Coming soon"><a class="t-big smear soon" href="/work/">Download</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="how sec" aria-labelledby="how-h">
+    <div class="grid">
+      <h2 id="how-h" class="t-big" data-lines><span class="ln"><span>How we work</span></span></h2>
+      <figure class="p1 rv par"><img src="/img/work/bison-new/pack.jpg" alt="A Bison coffee cup and pack on a table" width="2400" height="1883" loading="lazy" style="object-position:22% 50%"></figure>
+      <div class="t1 tx" data-rise><h3 style="--i:0">The Natter</h3><p style="--i:1"><b>It starts with a cup of Joe.</b> A quick call or coffee where you tell us what's getting in the way.</p></div>
+      <figure class="p2 rv par"><img src="/img/boon-van.jpg" alt="People gathered round the Boon coffee van" width="1400" height="1311" loading="lazy"></figure>
+      <div class="t2 tx" data-rise><h3 style="--i:0">Meat &amp; Greet</h3><p style="--i:1"><b>Then a pint or dinner, the usual.</b> We get to know each other, find common ground and dig into the problem properly.</p></div>
+      <figure class="p3 rv par"><img src="/img/mushroom.jpg" alt="Tattooed hands working on a giant mushroom model" width="2800" height="1489" loading="lazy"></figure>
+      <div class="t3 tx" data-rise><h3 style="--i:0">The Graft</h3><p style="--i:1"><b>This is where the extra comes in.</b> We build whatever fixes it, hand it over, and it's back to business as usual, just less ordinary.</p></div>
+    </div>
+  </section>
+
+  <section class="svc dark" data-dark aria-labelledby="svc-h">
+    <h2 id="svc-h" class="t-mid">What we do</h2>
+    <ul>
+      <li><span class="nm t-big smear">Strategy</span><span class="dt">Audience and market first, so every call has a reason</span></li>
+      <li><span class="nm t-big smear">Branding</span><span class="dt">A name, a mark and a voice people remember</span></li>
+      <li><span class="nm t-big smear">Identity</span><span class="dt">Logo, type, colour and imagery in one kit</span></li>
+      <li><span class="nm t-big smear">Design</span><span class="dt">Systems that grow with you</span></li>
+      <li><span class="nm t-big smear">Art direction</span><span class="dt">Every shoot, campaign and drop from one hand</span></li>
+      <li class="ai"><span class="nm t-big smear">AI production</span><span class="dt">We direct every frame, AI produces it</span></li>
+      <li><span class="nm t-big smear">Packaging</span><span class="dt">Structure, print and the moment it's opened</span></li>
+      <li><span class="nm t-big smear">Digital</span><span class="dt">Sites, apps and the admin behind them</span></li>
+    </ul>
+  </section>
+
+</main>
+</div>
+
+<footer class="ft" id="foot" data-dark>
+  <div class="ft-in">
+    <div class="grid ft-top">
+      <h2 class="t-big">Got something<br>ordinary?</h2>
+      <div class="go"><button class="btn red" type="button" data-book>Book a call <svg class="arw" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 3v5.5H3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="btn inv" href="https://wa.me/447542068942" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+      <div class="links">
+        <p class="meta">Say hello</p>
+        <a class="ul" href="https://wa.me/447542068942" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="ul" href="https://www.instagram.com/avgjoe.studio/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="ul" href="/work/">Work</a>
+        <a class="ul" href="/information/">Information</a>
+      </div>
+    </div>
+    <a class="ft-mail smear" href="mailto:letschat@joecallingham.com">letschat@joecallingham.com</a>
+    <div class="grid ft-mid">
+      <p class="meta">Good to know<b>We tell you where AI was used.</b></p>
+      <p class="meta">&nbsp;<b>Your data stays yours.</b></p>
+      <div class="note"><p>If it's better by hand, it's done by hand. Avg Joe never lets the robot have the last word.</p></div>
+    </div>
+    <p class="ft-base"><span>© 2026 Avg Joe</span><span><time class="clock">--:--</time> in the UK</span><a href="#main" class="ul to-top">Back to top</a></p>
+  </div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="main.js?v=20261209c"></script>
-<script src="spray.js?v=20261130a" defer></script>
-<script src="notch.js?v=20261203m"></script>
-<script src="booking.js?v=20261130a"></script>
-<script src="transition.js?v=20261130x"></script>
-<script src="footer.js?v=20261130x"></script>
-<script src="credits.js?v=20261130x"></script>
+<script src="/site.js?v=1"></script>
 <script src="/logos.js?v=7" defer></script>
-<script src="/corners.js?v=4" defer></script>
-<script src="/grid.js?v=3" defer></script><script src="/titles.js?v=1" defer></script>
 </body>
 </html>
