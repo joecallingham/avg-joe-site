@@ -1501,9 +1501,10 @@ html.ic-open .fw7-no,html.ic-open .fw7-st{opacity:.15}
 /* 9 Dec (Joe): phones get the desktop notch: slim, black, only the menu icon. Tapping it raises the Book a Call form
    and the notch grows back to full height with the menu words (Work, Close / Send, Info) in it */
 @media (max-width:760px){
-  #nav .notch{height:34px;transition:height .55s cubic-bezier(.22,1,.36,1)}
-  html.bk-on #nav .notch{height:4.9rem}
-  #nav .nb-menu{display:grid;align-content:center;gap:5px;position:absolute;left:50%;top:50%;width:56px;height:34px;padding:0 15px;margin:0;transform:translate(-50%,-50%);
+  /* the whole shape on screen: both feet land on the screen's edges, so the curves keep their proportions (FLANK in notch.js) and nothing is cut off */
+  #nav .notch{width:100vw;height:46px;padding-left:76px!important;padding-right:76px!important;transition:height .55s cubic-bezier(.22,1,.36,1)}
+  html.bk-on #nav .notch{height:52px}
+  #nav .nb-menu{display:grid;align-content:center;gap:5px;position:absolute;left:50%;top:50%;width:56px;height:46px;padding:0 15px;margin:0;transform:translate(-50%,-50%);
     background:none;border:0;cursor:pointer;opacity:1;transition:opacity .3s ease .15s;-webkit-tap-highlight-color:transparent}
   #nav .nb-menu i{display:block;height:1.5px;background:#fff;border-radius:1px}
   #nav .nb-menu:focus-visible{outline:1.5px solid #fff;outline-offset:2px}
