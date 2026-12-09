@@ -834,8 +834,8 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
   const pin = () => {
     const H = innerHeight; h = head.getBoundingClientRect().height; sec.style.setProperty('--fwt', h.toFixed(2) + 'px');
     rise1 = Math.max(1, H - h - (parseFloat(getComputedStyle(head).top) || 0));
-    lOrig = H + rise1 * 0.55 + H * 0.12 + H * 0.65 + H * (PH.matches ? 0.3 : 0.04);   // 3 Dec: phones use the same timing (50/50 split)
-    lead.style.height = (lOrig + (txts.length - 1) * (H + 1)) + 'px';   // 2 Dec (Joe): one picture only; it holds while the steps' copy scrolls up over it   // a short hold, then the frame comes straight in (no dead zone, Joe 30 Nov)
+    lOrig = H + rise1 * 0.55 + H * 0.12 + H * 0.65 + H * (PH.matches ? 0.1 : 0.04);   // 9 Dec: shorter still hold on phones (was 0.3, felt sticky). 3 Dec: phones use the same timing (50/50 split)
+    lead.style.height = (lOrig + (txts.length - 1) * (PH.matches ? H / 2 + 1 : H + 1)) + 'px';   // 9 Dec (Joe: sticky on phones): a phone step takes as much scroll as it moves, so the copy tracks the finger 1:1   // 2 Dec (Joe): one picture only; it holds while the steps' copy scrolls up over it   // a short hold, then the frame comes straight in (no dead zone, Joe 30 Nov)
     remPx = parseFloat(getComputedStyle(R).fontSize);
     moreL = (document.querySelector('.fw7-all') || more).getBoundingClientRect().left;
     txts.forEach(split); tick();
@@ -861,7 +861,7 @@ window.__winClip = (el, rightPx = 4) => { const r = el.getBoundingClientRect(), 
     let tops = txts.map((t, i) => Math.min(v0 + i * (H + 1), fTop + i * (H + 1)));
     let idx = 0; tops.forEach((t, i) => { if (t <= H * 0.5) idx = i; });
     if (PH.matches) {   // phones (3 Dec): the steps sit half a screen apart in the white half; each holds, then the next pushes it up
-      const P = Math.min(txts.length - 1, Math.max(0, -v0 / (H + 1))), f = u => -(Math.floor(u) + sm0((u - Math.floor(u) - 0.4) / 0.6));
+      const P = Math.min(txts.length - 1, Math.max(0, -v0 / (H / 2 + 1))), f = u => -u;   // 9 Dec: no hold-then-push; the steps move with the scroll
       tops = txts.map((t, i) => (H / 2 + 1) * f(P - i) + Math.max(0, fTop));
       idx = 0; tops.forEach((t, i) => { if (t <= H * 0.25) idx = i; }); }
     txts.forEach((t, i) => { t.style.opacity = '1'; t.style.transform = `translate3d(0,${Math.max(-H, Math.min(H * 1.2, tops[i] || 0)).toFixed(1)}px,0)`; });
