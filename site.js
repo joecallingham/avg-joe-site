@@ -61,6 +61,8 @@
   setTimeout(() => $$('.hero [data-lines], .hero [data-rise], [data-first]').forEach(el => el.classList.add('in')), RM ? 0 : 520);
 
   /* ---------- parallax inside frames (uses `translate`, so it never fights the reveal's scale) ---------- */
+  /* muted loops play only while on screen, and never under reduced motion */
+  if (!RM) $$('video[data-loop]').forEach(v => new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v.parentElement));
   const pars = $$('.par>img, .par>video');
 
   /* ---------- hero: the film opens between "Extra" and "ordinary." ---------- */
@@ -180,6 +182,36 @@
   document.fonts && document.fonts.ready.then(measure);
   addEventListener('load', measure);
   measure(); requestAnimationFrame(loop);
+
+  /* ---------- work: the index (red row, a picture that follows the pointer, filters) ---------- */
+  const ix = $('.ix-t');
+  if (ix) {
+    const rows = $$('tbody tr', ix), peek = $('.ix-peek'), pim = peek && $('img', peek);
+    let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py, on = false;
+    rows.forEach(r => {
+      const a = $('a', r);
+      r.addEventListener('click', e => { if (a && !e.target.closest('a')) a.click(); });
+      r.addEventListener('mouseenter', () => { if (pim) { if (pim.getAttribute('src') !== r.dataset.img) pim.src = r.dataset.img; peek.classList.add('on'); on = true; } });
+      r.addEventListener('mouseleave', () => { peek && peek.classList.remove('on'); on = false; });
+    });
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    const follow = () => {
+      if (peek) { px = lerp(px, tx, .16); py = lerp(py, ty, .16); const w = peek.offsetWidth, h = peek.offsetHeight;
+        const x = Math.min(innerWidth - w - 16, px + 28), y = clamp(py - h / 2, 16, innerHeight - h - 16);
+        peek.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${((tx - px) * .03).toFixed(2)}deg)`; }
+      requestAnimationFrame(follow);
+    };
+    if (!RM) requestAnimationFrame(follow);
+    const btns = $$('.ix-filter button'), none = $('.ix-none');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      const f = b.dataset.f; let n = 0;
+      rows.forEach(r => { const show = f === 'all' || r.dataset.f.split(' ').includes(f); r.classList.toggle('off', !show); if (show) n++; });
+      if (none) none.hidden = n > 0;
+      const sup = $('.ix-n'); if (sup) sup.textContent = n;
+      if (!RM && window.gsap) gsap.fromTo(rows.filter(r => !r.classList.contains('off')), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, stagger: .04, ease: 'expo.out' });
+    }));
+  }
 
   /* ---------- page transitions: an ink sheet with the next page's name ---------- */
   const pt = $('.pt');
