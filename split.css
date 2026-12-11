@@ -1,0 +1,123 @@
+/* The split system (11 Dec, Joe: every page "exactly like" the Edward Hugo template). One black frame round everything and
+   one gap (--frame) between every block. Pages are built from:
+   .head      a title band: the page's name huge along the bottom (lists), or a number and a centred title (case studies)
+   .row       two square halves: words on a colour (.tile.txt) beside a picture, film or live part (.tile.pic / .tile.mod)
+   .row.full  one full-width picture
+   .row.cta   one full-width tile of words (the close before the footer)
+   A case study tints its frame with the project's colour (--frame-bg on <html>). */
+html.split-page{--frame-bg:var(--ink);--on-frame:var(--cream);--tile-pad:1.45rem 2rem;--fs-huge:13.4vw;background:var(--frame-bg)}
+html.split-page body{background:var(--frame-bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.split{display:grid;gap:var(--frame);padding:0 var(--frame) var(--frame)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--frame)}
+.tile{position:relative;aspect-ratio:1;overflow:hidden;margin:0;display:block;min-width:0}
+.row.full > .tile{grid-column:1 / -1;aspect-ratio:1420 / 818}
+.row.full.wide > .tile{aspect-ratio:1420 / 640}
+
+/* ---------- a picture or film filling its block; a slow push in on hover ---------- */
+.tile.pic > img,.tile.pic > video,.tile.pic > a > img,.tile.pic > a > video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.tile.pic.contain{background:var(--tile,#fff)}
+.tile.pic.contain > img,.tile.pic.contain > video{object-fit:contain;padding:6%}
+@media (hover:hover){.row:hover .tile.pic:not(.contain) > img,.row:hover .tile.pic:not(.contain) > video,.row:hover .tile.pic > a > img{transform:scale(1.03)}}
+.tile .credit{position:absolute;right:1rem;bottom:.8rem;font-size:var(--fs-ui,.95rem);color:#fff;text-transform:uppercase;letter-spacing:.01em}
+.tile .credit.on-light{color:var(--ink)}
+
+/* ---------- words on a colour: a label at the top, the big words in the middle, the link at the foot ---------- */
+.tile.txt{display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center;padding:var(--tile-pad);background:var(--tile,var(--cream));color:var(--on,var(--ink))}
+.tl-lab,.tl-foot{font-size:var(--fs-ui,.95rem);line-height:1.2;letter-spacing:.01em;text-transform:uppercase}
+.tl-lab{margin-bottom:auto}
+.tl-foot{margin-top:auto;padding:.4rem 0}
+a.tl-foot,.tile.txt a .tl-foot,a.tile.txt .tl-foot,button.tl-foot{background:linear-gradient(currentColor,currentColor) 0 calc(100% - .2rem)/0 1px no-repeat;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
+button.tl-foot{border:0;color:inherit;font:inherit;font-size:var(--fs-ui,.95rem);cursor:pointer;background-color:transparent}
+@media (hover:hover){a.tl-foot:hover,button.tl-foot:hover,a.tile.txt:hover .tl-foot{background-size:100% 1px}}
+.tl-big{font-size:var(--fs-display);font-weight:500;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;max-width:8.5em;text-wrap:balance}
+.tl-name{font-size:var(--fs-head);max-width:7em;line-height:.92}
+.tl-mid{font-size:var(--fs-title);line-height:.95;letter-spacing:-.045em;text-transform:uppercase;max-width:11em;text-wrap:balance}
+.tl-big .cycle{text-transform:none}
+.tl-big .amp{font-size:1.25em}
+.tl-x{max-width:24em;font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.02em;text-wrap:pretty}
+.tl-x + .tl-x{margin-top:-.4rem}
+.tl-x a,.tl-facts a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.tl-n{font-size:var(--fs-ui,.95rem);letter-spacing:.01em}
+.tile.txt.left{align-items:flex-start;text-align:left}
+.tile.txt.left .tl-lab{align-self:center}
+.tile.txt.left .tl-foot{align-self:center}
+
+/* facts (client, year, what we did) as centred pairs */
+.tl-facts{display:grid;gap:.9rem;font-size:var(--fs-sm);line-height:1.25;letter-spacing:-.02em}
+.tl-facts dt{font-size:var(--fs-ui,.95rem);letter-spacing:.01em;text-transform:uppercase;opacity:.7}
+.tl-facts dd{margin:.15rem 0 0}
+
+/* a list of big lines */
+.tl-list{font-size:2.6rem;line-height:1;letter-spacing:-.045em;text-transform:uppercase}
+.tl-list li+li{margin-top:.12em}
+
+/* numbered steps */
+.tl-steps{list-style:none;display:grid;gap:2.2rem;max-width:30rem}
+.tl-steps li{display:grid;justify-items:center;gap:.5rem}
+.st-n{font-size:var(--fs-ui,.95rem);letter-spacing:.01em}
+.st-t{font-size:var(--fs-title);line-height:.95;letter-spacing:-.045em;text-transform:uppercase}
+.st-x{font-size:var(--fs-sm);line-height:1.3;letter-spacing:-.02em;max-width:22em}
+.tl-steps.tight{gap:1.4rem}
+.tl-steps.tight .st-t{font-size:2.1rem}
+
+/* ---------- the title bands ---------- */
+.head{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 12rem);min-height:calc(100svh - 12rem);padding:0 var(--frame) var(--frame);color:var(--on-frame)}
+.head-title{font-size:var(--fs-huge);font-weight:500;line-height:.78;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;margin:0 0 -.02em}
+.head-sub{position:absolute;left:var(--frame);right:var(--frame);top:calc(var(--hdr,3.3rem) + 2rem);display:flex;justify-content:space-between;font-size:var(--fs-ui,.95rem);letter-spacing:.01em;text-transform:uppercase}
+.head.cs{justify-content:center;align-items:center;text-align:center;min-height:0;padding:calc(var(--hdr,3.3rem) + 4rem) var(--frame) 4rem;gap:1.4rem}
+.head.cs .head-title{font-size:var(--fs-display);line-height:.9;letter-spacing:-.05em;white-space:normal;max-width:11em;margin:0;text-wrap:balance}
+
+/* ---------- a live part filling its half (logo, type tester, 3D model, cross-fader, drag strip) ---------- */
+.tile.mod{background:var(--panel,#fff)}
+.tile.mod > .panel,.tile.mod > .fader-wrap,.tile.mod > .fader-wrap > .fader{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0}
+.tile.mod .fader img{width:100%;height:100%;object-fit:cover}
+.tile.mod .fader-count{position:absolute;right:1rem;bottom:.8rem;z-index:2;font-size:var(--fs-ui,.95rem);color:#fff}
+.tile.txt .chips{justify-content:center}
+.tile.txt .ctl{width:100%;max-width:26rem}
+.row.full > .tile.strip-tile{aspect-ratio:auto;background:var(--tile,var(--cream));padding:var(--tile-pad);display:flex;flex-direction:column;gap:1.4rem}
+.strip-tile .tl-lab{align-self:center;margin:0}
+.strip-tile .strip{margin:0}
+
+/* ---------- the close: one full-width tile before the footer ---------- */
+.row.cta > .tile{grid-column:1 / -1;aspect-ratio:auto;min-height:27.2vw;justify-content:center}
+
+/* the footer sits in the frame too */
+html.split-page .foot{margin:0 var(--frame) var(--frame)}
+
+:where(.tile,.foot,.head) :is(a,button):focus-visible,a.tile:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html.split-page .logo{color:#fff;mix-blend-mode:difference}
+
+/* ---------- phones: one column, each picture above its words ---------- */
+@media (max-width:760px){
+  html.split-page{--tile-pad:3rem 1.8rem;--fs-huge:17vw}
+  .row{grid-template-columns:1fr}
+  .row > .pic,.row > .mod{order:-1}
+  .tile.txt{aspect-ratio:auto;min-height:calc(100vw - 2 * var(--frame))}
+  .row.full > .tile,.row.full.wide > .tile{aspect-ratio:4 / 5}
+  .row.cta > .tile{aspect-ratio:auto}
+  .tl-list{font-size:3.6rem}
+  .tl-steps{gap:2.6rem}
+  .head{min-height:60svh}
+  .head.cs{padding-top:7rem}
+}
+@media (prefers-reduced-motion:reduce){.tile.pic img,.tile.pic video{transition:none}}
+
+/* ---------- case-study pieces ---------- */
+.tl-ov{font-size:2.15rem;max-width:15em}
+.tile.txt.dense{gap:1rem}
+.tile.txt.dense .tl-x{font-size:1.1rem}
+.tile.txt .tt-ctl{width:100%;max-width:28rem;display:grid;gap:.2rem;text-align:left}
+.tile.mod .tt-stage{display:grid;place-items:center;padding:6%}
+.tile.mod .tt-text{text-align:center}
+.tile.pic.fg-site{background:#efe9e3}
+.tile.pic.fg-site > video{object-fit:contain;padding:7%;border-radius:0}
+.tile.pic.fg-glow{background:#f0662a}
+.tile.pic.fg-glow > video,.tile.pic.fg-glow > img.poster{position:absolute;inset:0}
+.tile.pic.fg-glow > .fg-icon{width:clamp(9rem,30%,22rem);height:auto;object-fit:contain}
+.row.full > .tile.ui-tile{aspect-ratio:auto;background:var(--tile);padding:var(--frame)}
+.ui-tile .fg-ui{gap:var(--frame)}
+.ui-tile .fg-ui figcaption{border-top:0;text-align:center;text-transform:uppercase;font-size:var(--fs-ui,.95rem);letter-spacing:.01em}
+.tile.pic.contain > video{mix-blend-mode:normal}
+html.split-cs .head-title,html.split-cs .head .tl-n{color:var(--on-frame)}
